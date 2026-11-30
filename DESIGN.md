@@ -22,7 +22,7 @@ websites** in the (fictional) Hullbridge neighbourhood, always with the parent's
 
 Three promises (the pitch):
 
-1. **Your family's data stays in your browser.** No Hearth server. Data goes only to the AI provider *you* choose.
+1. **Your family's data stays on your computer.** Hearth runs locally (`data/hearth.db`, ARC-PRIV-001), with no cloud server. Data goes only to the AI provider *you* choose.
 2. **Nothing is booked, bought or sent without your tap.** Bookings and orders happen in the business's own window, where you type your details.
 3. **You see exactly what left.** A privacy receipt lists every request sent to another site.
 
@@ -36,7 +36,7 @@ Three promises (the pitch):
 | Real retailers and booking portals | **11 fictional Hullbridge partner sites**, built by us | Real sites have no agent networks and block browser calls (CORS) |
 | Autonomous spending and messaging | **Draft, propose, one tap** | Irreversible actions require approval |
 | About 12 chained agents | **4 agents in Hearth**; chains become site code | Cost, latency, runtime limits |
-| Shared family memory | **One parent, one browser**, with JSON export/import | No server in the MVP |
+| Shared family memory | **One household on one computer**, with JSON export/import | Local only in the MVP (ARC-HOST-001) |
 | "Recalled?" check | **Dropped** | It covers U.S. and Canadian recalls, not the UK |
 
 ---
