@@ -1,0 +1,653 @@
+{
+ "id": "paws",
+ "name": "Hullbridge Paws",
+ "tagline": "Boarding, grooming and a pet shop for Hullbridge pets",
+ "businessKind": "pet care business",
+ "slotKind": "stay",
+ "address": "Fictional address, Hullbridge",
+ "phone": "01632 960105",
+ "email": "hello@paws.example",
+ "demoNote": "Demo prices. This business is fictional.",
+ "hours": [
+  {
+   "weekday": "Mon",
+   "open": "08:00",
+   "close": "18:00"
+  },
+  {
+   "weekday": "Tue",
+   "open": "08:00",
+   "close": "18:00"
+  },
+  {
+   "weekday": "Wed",
+   "open": "08:00",
+   "close": "18:00"
+  },
+  {
+   "weekday": "Thu",
+   "open": "08:00",
+   "close": "18:00"
+  },
+  {
+   "weekday": "Fri",
+   "open": "08:00",
+   "close": "18:00"
+  },
+  {
+   "weekday": "Sat",
+   "open": "08:00",
+   "close": "18:00"
+  },
+  {
+   "weekday": "Sun",
+   "open": "10:00",
+   "close": "12:00"
+  }
+ ],
+ "closedDates": [
+  "2026-12-25"
+ ],
+ "categories": [
+  {
+   "id": "dog",
+   "label": "Dog"
+  },
+  {
+   "id": "cat",
+   "label": "Cat"
+  },
+  {
+   "id": "small_dog",
+   "label": "Small dog"
+  },
+  {
+   "id": "large_dog",
+   "label": "Large dog"
+  }
+ ],
+ "services": [
+  {
+   "id": "dog_boarding",
+   "name": "Dog boarding",
+   "pricesP": {
+    "dog": 2800
+   },
+   "categories": [
+    "dog"
+   ],
+   "stay": {
+    "units": [
+     {
+      "id": "k1",
+      "name": "Kennel 1",
+      "sleeps": 1
+     },
+     {
+      "id": "k2",
+      "name": "Kennel 2",
+      "sleeps": 1
+     },
+     {
+      "id": "k3",
+      "name": "Kennel 3",
+      "sleeps": 1
+     },
+     {
+      "id": "k4",
+      "name": "Kennel 4",
+      "sleeps": 1
+     },
+     {
+      "id": "k5",
+      "name": "Kennel 5",
+      "sleeps": 1
+     },
+     {
+      "id": "k6",
+      "name": "Kennel 6",
+      "sleeps": 1
+     },
+     {
+      "id": "k7",
+      "name": "Kennel 7",
+      "sleeps": 1
+     },
+     {
+      "id": "k8",
+      "name": "Kennel 8",
+      "sleeps": 1
+     },
+     {
+      "id": "k9",
+      "name": "Family kennel 9",
+      "sleeps": 2
+     },
+     {
+      "id": "k10",
+      "name": "Family kennel 10",
+      "sleeps": 2
+     }
+    ],
+    "minNights": 2,
+    "maxNights": 14,
+    "changeoverDays": [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thu",
+     "Fri",
+     "Sat",
+     "Sun"
+    ],
+    "checkIn": "14:00",
+    "checkOut": "11:00"
+   },
+   "notes": "Per night, at least 2 nights. Vaccinations must be up to date."
+  },
+  {
+   "id": "cat_boarding",
+   "name": "Cat boarding",
+   "pricesP": {
+    "cat": 1800
+   },
+   "categories": [
+    "cat"
+   ],
+   "stay": {
+    "units": [
+     {
+      "id": "c1",
+      "name": "Cat pen 1",
+      "sleeps": 1
+     },
+     {
+      "id": "c2",
+      "name": "Cat pen 2",
+      "sleeps": 1
+     },
+     {
+      "id": "c3",
+      "name": "Cat pen 3",
+      "sleeps": 1
+     },
+     {
+      "id": "c4",
+      "name": "Cat pen 4",
+      "sleeps": 1
+     },
+     {
+      "id": "c5",
+      "name": "Cat pen 5",
+      "sleeps": 1
+     },
+     {
+      "id": "c6",
+      "name": "Cat pen 6",
+      "sleeps": 1
+     }
+    ],
+    "minNights": 1,
+    "maxNights": 14,
+    "changeoverDays": [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thu",
+     "Fri",
+     "Sat",
+     "Sun"
+    ],
+    "checkIn": "14:00",
+    "checkOut": "11:00"
+   },
+   "notes": "Per night."
+  },
+  {
+   "id": "grooming",
+   "name": "Grooming",
+   "slotKind": "appointment",
+   "durationMin": 60,
+   "pricesP": {
+    "small_dog": 3500,
+    "large_dog": 5000
+   },
+   "categories": [
+    "small_dog",
+    "large_dog"
+   ],
+   "resources": [
+    "groomer_jo",
+    "groomer_ash"
+   ],
+   "notes": "Bath, dry, trim and nails."
+  }
+ ],
+ "resources": [
+  {
+   "id": "groomer_jo",
+   "label": "Jo"
+  },
+  {
+   "id": "groomer_ash",
+   "label": "Ash"
+  }
+ ],
+ "policies": [
+  {
+   "title": "Boarding",
+   "text": "Dogs and cats must be vaccinated and treated for fleas. Bring your pet's own food if they're on a special diet."
+  },
+  {
+   "title": "Health",
+   "text": "We sell non-prescription flea and worming treatments only. For prescription medicines or treatment, please see your vet."
+  },
+  {
+   "title": "Cancellations",
+   "text": "Cancel boarding up to 48 hours before check-in. This is a demo site: nothing is charged."
+  }
+ ],
+ "rules": {
+  "bookAheadDays": 90,
+  "minNoticeHours": 24,
+  "maxPerBooking": 1
+ },
+ "cannotDo": [
+  "vet treatment",
+  "prescription medicines",
+  "pet taxi"
+ ],
+ "sampleQueries": [
+  "What does dog boarding cost a night?",
+  "Is a kennel free for 5 nights from next Friday?",
+  "Can you groom a large dog on Saturday morning?",
+  "Do you sell flea treatment for dogs, and what does it cost?",
+  "Can you take my dog to the vet?"
+ ],
+ "seedBusyRate": 0.3,
+ "shop": {
+  "categories": [
+   {
+    "id": "dog_food",
+    "label": "Dog food"
+   },
+   {
+    "id": "cat_food",
+    "label": "Cat food"
+   },
+   {
+    "id": "treats",
+    "label": "Treats"
+   },
+   {
+    "id": "health",
+    "label": "Flea and worming"
+   },
+   {
+    "id": "accessories",
+    "label": "Accessories"
+   }
+  ],
+  "products": [
+   {
+    "id": "dog_food_chicken_2kg",
+    "name": "Adult dog food, chicken and rice, 2kg",
+    "category": "dog_food",
+    "priceP": 1050,
+    "unit": "bag",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null,
+    "keywords": [
+     "kibble"
+    ]
+   },
+   {
+    "id": "dog_food_salmon_2kg",
+    "name": "Adult dog food, salmon and potato, 2kg",
+    "category": "dog_food",
+    "priceP": 1150,
+    "unit": "bag",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null,
+    "keywords": [
+     "kibble"
+    ]
+   },
+   {
+    "id": "puppy_food_2kg",
+    "name": "Puppy food, chicken, 2kg",
+    "category": "dog_food",
+    "priceP": 1100,
+    "unit": "bag",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null,
+    "keywords": [
+     "kibble"
+    ]
+   },
+   {
+    "id": "senior_dog_food_2kg",
+    "name": "Senior dog food, turkey, 2kg",
+    "category": "dog_food",
+    "priceP": 1150,
+    "unit": "bag",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null,
+    "keywords": [
+     "kibble"
+    ]
+   },
+   {
+    "id": "dog_food_wet_6",
+    "name": "Wet dog food, beef, 6 trays",
+    "category": "dog_food",
+    "priceP": 650,
+    "unit": "pack",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null
+   },
+   {
+    "id": "cat_food_dry_1_5kg",
+    "name": "Adult cat food, chicken, 1.5kg",
+    "category": "cat_food",
+    "priceP": 850,
+    "unit": "bag",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null,
+    "keywords": [
+     "biscuits"
+    ]
+   },
+   {
+    "id": "cat_food_wet_12",
+    "name": "Wet cat food, fish selection, 12 pouches",
+    "category": "cat_food",
+    "priceP": 700,
+    "unit": "pack",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null
+   },
+   {
+    "id": "kitten_food_1_5kg",
+    "name": "Kitten food, 1.5kg",
+    "category": "cat_food",
+    "priceP": 900,
+    "unit": "bag",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null
+   },
+   {
+    "id": "dog_chews_10",
+    "name": "Dental chews for dogs, 10",
+    "category": "treats",
+    "priceP": 450,
+    "unit": "pack",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null,
+    "keywords": [
+     "dog treats"
+    ]
+   },
+   {
+    "id": "training_treats",
+    "name": "Training treats, chicken, 200g",
+    "category": "treats",
+    "priceP": 350,
+    "unit": "bag",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null,
+    "keywords": [
+     "dog treats"
+    ]
+   },
+   {
+    "id": "cat_treats",
+    "name": "Cat treats, salmon, 60g",
+    "category": "treats",
+    "priceP": 250,
+    "unit": "pack",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null
+   },
+   {
+    "id": "flea_dog_3",
+    "name": "Flea spot-on for dogs, 3 doses",
+    "category": "health",
+    "priceP": 1400,
+    "unit": "pack",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 12,
+    "variants": null,
+    "keywords": [
+     "flea treatment",
+     "fleas"
+    ]
+   },
+   {
+    "id": "flea_cat_3",
+    "name": "Flea spot-on for cats, 3 doses",
+    "category": "health",
+    "priceP": 1200,
+    "unit": "pack",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 12,
+    "variants": null,
+    "keywords": [
+     "flea treatment",
+     "fleas"
+    ]
+   },
+   {
+    "id": "wormer_dog",
+    "name": "Worming tablets for dogs, 2",
+    "category": "health",
+    "priceP": 900,
+    "unit": "pack",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 10,
+    "variants": null,
+    "keywords": [
+     "worming",
+     "wormer"
+    ]
+   },
+   {
+    "id": "wormer_cat",
+    "name": "Worming tablets for cats, 2",
+    "category": "health",
+    "priceP": 850,
+    "unit": "pack",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 10,
+    "variants": null,
+    "keywords": [
+     "worming",
+     "wormer"
+    ]
+   },
+   {
+    "id": "dog_shampoo",
+    "name": "Gentle dog shampoo, 250ml",
+    "category": "health",
+    "priceP": 600,
+    "unit": "bottle",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null,
+    "keywords": [
+     "grooming"
+    ]
+   },
+   {
+    "id": "dog_lead",
+    "name": "Dog lead, 1.2m",
+    "category": "accessories",
+    "priceP": 800,
+    "unit": "each",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null,
+    "keywords": [
+     "leash"
+    ]
+   },
+   {
+    "id": "dog_bed_medium",
+    "name": "Dog bed, medium",
+    "category": "accessories",
+    "priceP": 2500,
+    "unit": "each",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 5,
+    "variants": null
+   },
+   {
+    "id": "cat_scratcher",
+    "name": "Cat scratching post",
+    "category": "accessories",
+    "priceP": 1500,
+    "unit": "each",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 6,
+    "variants": null
+   },
+   {
+    "id": "poo_bags_120",
+    "name": "Poo bags, 120",
+    "category": "accessories",
+    "priceP": 400,
+    "unit": "pack",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null
+   },
+   {
+    "id": "dog_ball",
+    "name": "Rubber ball for dogs",
+    "category": "accessories",
+    "priceP": 300,
+    "unit": "each",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null,
+    "keywords": [
+     "toy"
+    ]
+   },
+   {
+    "id": "cat_toy_mice",
+    "name": "Cat toy mice, 3",
+    "category": "accessories",
+    "priceP": 250,
+    "unit": "pack",
+    "tags": [],
+    "allergens": [],
+    "mayContain": [],
+    "stock": 20,
+    "variants": null,
+    "keywords": [
+     "toy"
+    ]
+   }
+  ],
+  "delivery": {
+   "feeP": 299,
+   "freeOverP": 3000,
+   "minOrderP": 1000,
+   "aheadDays": 7,
+   "sameDayCutoff": "10:00",
+   "slots": [
+    {
+     "weekday": "Mon",
+     "start": "12:00",
+     "end": "16:00",
+     "capacity": 8
+    },
+    {
+     "weekday": "Tue",
+     "start": "12:00",
+     "end": "16:00",
+     "capacity": 8
+    },
+    {
+     "weekday": "Wed",
+     "start": "12:00",
+     "end": "16:00",
+     "capacity": 8
+    },
+    {
+     "weekday": "Thu",
+     "start": "12:00",
+     "end": "16:00",
+     "capacity": 8
+    },
+    {
+     "weekday": "Fri",
+     "start": "12:00",
+     "end": "16:00",
+     "capacity": 8
+    }
+   ]
+  },
+  "options": {
+   "giftWrapP": null
+  },
+  "rules": {
+   "maxQtyPerLine": 10,
+   "maxLines": 20
+  }
+ }
+}

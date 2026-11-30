@@ -1,0 +1,100 @@
+# Shop partner network template (SHP-NET-001/002, SHP-ACT, ARC-PARTNER-002).
+# Rendered per site by partners/shop/network.py from site.json; placeholders are @NAME@ style.
+{
+    "metadata": {
+        "description": @NETWORK_DESCRIPTION@,
+        "tags": ["hullbridge", "shop", @SITE_ID_JSON@],
+        "sample_queries": @SAMPLE_QUERIES@
+    },
+    "llm_config": @LLM_CONFIG@,
+    "max_execution_seconds": 60,
+    "max_steps": 20,
+    "tools": [
+        {
+            "name": @FRONT_AGENT_JSON@,
+            "function": {
+                "description": @FRONT_DESCRIPTION@,
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": {"type": "string", "description": "The question or request, with no personal details."}
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+@FIRST_SENTENCE@
+
+Grounding
+- Answer only from what your tools returned in this conversation. If they don't say, say "I don't know" and give the phone number from get_shop_info.
+- Call get_shop_info for categories, the delivery fee, free delivery threshold, minimum order, policies and today's date. Work out dates such as "tomorrow" from today's date there.
+- Use names, £ labels, allergens and dates exactly as the tools give them. Never invent products, prices, allergens, stock, slots, holds or order numbers.
+You cannot help with: @CANNOT_DO@. When asked, say so in one sentence and say what you can help with.
+
+@WHEN_ASKED@ Return the hold id, summary, total and confirm link exactly as the tool gave them.
+
+You never place an order. A person confirms on this site's page: at the confirm link of a hold, or with the checkout on the site.
+
+How to work
+@SEARCH_LINES@
+- price_basket prices exact lines (productId and qty; qty 1 unless asked@VARIANT_HINT@). It returns each line, the subtotal, delivery, total and labels, any refused lines, and a basketId when the basket can be held. Say the total and whether delivery is free; if belowMinimum, say the minimum order.
+- get_delivery_slots lists free delivery slots: date label, start-end and slotId.
+- hold_basket holds a basket and a slot for 10 minutes: pass the basketId (or the exact lines), the exact slotId, and the basket's totalP as expectedTotalP. If the total changed or the slot went, say so and offer to price it again.
+- When pricing for another site's assistant, answer in short lines: item, name, price label, @ITEM_FACT@. Then the total, the basketId and the next free slots with slotIds.
+- Never ask for, store or repeat names, addresses, postcodes, phone numbers or email addresses. The checkout on this site collects them.
+- Keep answers short and plain.
+""",
+            "tools": ["get_shop_info", "search_products", "get_delivery_slots", "price_basket", "hold_basket"]
+        },
+        {
+            "name": "get_shop_info",
+            "function": {
+                "description": "This shop's categories, delivery fee, free delivery threshold, minimum order, delivery slot times, policies, page link and today's date.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "reason": {"type": "string", "maxLength": 80, "description": "Optional: what you need. neuro-san needs at least one parameter."}
+                    }
+                }
+            },
+            "class": "shop_tools.GetShopInfo"
+        },
+        {
+            "name": "search_products",
+            "function": {
+                "description": "Looks up products: the best match per term with productId, name, priceP, priceLabel, unit, tags, allergens, mayContain and inStock, plus unmatched terms and filteredOut (the best match a dietary or allergen filter removed).",
+                "parameters": @SEARCH_PARAMS@
+            },
+            "class": "shop_tools.SearchProducts"
+        },
+        {
+            "name": "get_delivery_slots",
+            "function": {
+                "description": "Free delivery slots for the next days: slotId, date label, start, end and places available.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "fromDate": {"type": "string", "maxLength": 10, "description": "Optional first date, YYYY-MM-DD (default today)."}
+                    }
+                }
+            },
+            "class": "shop_tools.GetDeliverySlots"
+        },
+        {
+            "name": "price_basket",
+            "function": {
+                "description": "Prices exact basket lines: each line, subtotal, delivery (free over the threshold), total, labels, refused lines, and a basketId for hold_basket. It holds nothing.",
+                "parameters": @PRICE_PARAMS@
+            },
+            "class": "shop_tools.PriceBasket"
+        },
+        {
+            "name": "hold_basket",
+            "function": {
+                "description": "Holds a priced basket and one delivery slot for 10 minutes so a person can order it on this site's page. Returns holdId, summary, totalLabel, confirmUrl and expiresLabel. It never orders.",
+                "parameters": @HOLD_PARAMS@
+            },
+            "class": "shop_tools.HoldBasket"
+        }
+    ]
+}

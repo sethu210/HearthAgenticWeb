@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirm your order · {{NAME}}</title>
+  <link rel="stylesheet" href="/common/base.css">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/common/partner.css">
+</head>
+<body>
+  <div class="demo-banner" role="note">{{BANNER}}</div>
+  <header class="site-header hero">
+    <h1>{{NAME}}</h1>
+    <p>Confirm a basket held for you</p>
+  </header>
+  <main id="main">
+    <section class="card" aria-labelledby="confirm-title">
+      <h2 id="confirm-title" tabindex="-1">Confirm your order</h2>
+      <div id="hold-view"><p class="muted">Loading the held basket…</p></div>
+
+      <form id="confirm-form" class="grid-form" novalidate hidden>
+        <h3 class="span-all">Delivery details</h3>
+        <p class="span-all muted">These stay with {{NAME}}. They are not sent to any assistant.</p>
+        <label>Full name <input name="name" autocomplete="name" maxlength="60" required></label>
+        <label>Address line <input name="address" autocomplete="address-line1" maxlength="100" required></label>
+        <label>Postcode <input name="postcode" autocomplete="postal-code" maxlength="8" required></label>
+        <label>Phone <span class="muted">(optional)</span> <input name="phone" type="tel" autocomplete="tel" maxlength="20"></label>
+        <label class="span-all">Delivery notes <span class="muted">(optional, up to 200 characters)</span>
+          <textarea name="notes" maxlength="200" rows="2"></textarea></label>
+        <p class="muted span-all">No card details: this is a demo shop and nothing is charged.</p>
+        <p class="form-error span-all" role="alert" data-error></p>
+        <div class="form-actions span-all">
+          <button type="submit" class="button" id="order-button">Place order</button>
+          <button type="button" class="button button-quiet" id="decline-button">Don't order</button>
+        </div>
+      </form>
+      <div id="result" role="status" tabindex="-1"></div>
+      <p><a href="/">Go to {{NAME}}</a></p>
+    </section>
+  </main>
+  <script type="module" src="{{ASSETS}}/confirm.js"></script>
+</body>
+</html>

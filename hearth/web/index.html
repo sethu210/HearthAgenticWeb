@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearth · family organiser</title>
+  <link rel="stylesheet" href="/common/base.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-row">
+      <div>
+        <h1>Hearth</h1>
+        <p>Your family organiser</p>
+      </div>
+      <p id="assistant-status" class="status" role="status">Checking the assistant…</p>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#today">Today</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#money">Money</a>
+      <a href="#family">Family</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#assistant">Assistant</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#settings">Settings</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="first-run" class="card" aria-labelledby="first-run-title" hidden>
+      <h2 id="first-run-title" tabindex="-1">Welcome to Hearth</h2>
+      <p>Hearth keeps school dates, appointments, bills, renewals, birthdays and trips in one place,
+        on this computer. Start with an empty household, or explore with a fictional demo family.</p>
+      <div class="buttons">
+        <button type="button" id="first-run-empty">Start empty</button>
+        <button type="button" id="first-run-demo" class="secondary">Load demo family</button>
+      </div>
+    </section>
+
+    <section id="today" aria-labelledby="today-title" hidden>
+      <h2 id="today-title" tabindex="-1">Today</h2>
+      <div class="module-body"></div>
+    </section>
+    <section id="calendar" aria-labelledby="calendar-title" hidden>
+      <h2 id="calendar-title" tabindex="-1">Calendar</h2>
+      <div class="module-body"></div>
+    </section>
+    <section id="money" aria-labelledby="money-title" hidden>
+      <h2 id="money-title" tabindex="-1">Money</h2>
+      <div class="module-body"></div>
+    </section>
+    <section id="family" aria-labelledby="family-title" hidden>
+      <h2 id="family-title" tabindex="-1">Family</h2>
+      <div class="module-body"></div>
+    </section>
+    <section id="occasions" aria-labelledby="occasions-title" hidden>
+      <h2 id="occasions-title" tabindex="-1">Occasions</h2>
+      <div class="module-body"></div>
+    </section>
+    <section id="assistant" aria-labelledby="assistant-title" hidden>
+      <h2 id="assistant-title" tabindex="-1">Ask Hearth</h2>
+      <div class="card">
+        <div data-chat data-placeholder="Ask about your week, paste a school letter, or plan meals"
+             data-greeting="Hi, I'm Hearth. I can tell you what's coming up, turn school letters into calendar items, find check-ups and clubs, and plan and price your shopping with Hullbridge businesses. You always confirm bookings and orders yourself."></div>
+        <p class="muted">Your messages, and the site data the assistant reads, are sent to the AI provider this site uses
+          (<span data-provider-host>unknown</span>).</p>
+      </div>
+    </section>
+    <section id="privacy" aria-labelledby="privacy-title" hidden>
+      <h2 id="privacy-title" tabindex="-1">Privacy</h2>
+      <div class="module-body"></div>
+    </section>
+    <section id="settings" aria-labelledby="settings-title" hidden>
+      <h2 id="settings-title" tabindex="-1">Settings</h2>
+      <div class="module-body"></div>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <h2 id="confirm-title" class="visually-hidden">Please confirm</h2>
+    <p class="confirm-message"></p>
+    <div class="buttons">
+      <button type="button" class="confirm-yes danger">Yes, continue</button>
+      <button type="button" class="confirm-no secondary">Cancel</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/common/chat.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

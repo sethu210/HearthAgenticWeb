@@ -1,0 +1,11 @@
+/* Hullbridge Larder theme (PTN-2). White on #2f5d1f is 7.8:1 (PLT-A11Y-001). */
+:root {
+  --primary: #2f5d1f;
+  --on-primary: #ffffff;
+  --bg: #f7f6ef;
+  --surface: #ffffff;
+  --text: #1e2418;
+  --muted: #545c4a;
+  --border: #d6d9c6;
+  --accent-soft: #edf2e2;
+}

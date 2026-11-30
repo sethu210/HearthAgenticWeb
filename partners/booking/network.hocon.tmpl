@@ -1,0 +1,78 @@
+# Booking partner network template (BKG-NET-001/002, BKG-ACT, ARC-PARTNER-002).
+# Rendered per site by partners/booking/network.py from site.json; placeholders are @NAME@ style.
+{
+    "metadata": {
+        "description": @NETWORK_DESCRIPTION@,
+        "tags": ["hullbridge", "booking", @SITE_ID_JSON@],
+        "sample_queries": @SAMPLE_QUERIES@
+    },
+    "llm_config": @LLM_CONFIG@,
+    "max_execution_seconds": 60,
+    "max_steps": 20,
+    "tools": [
+        {
+            "name": @FRONT_AGENT_JSON@,
+            "function": {
+                "description": @FRONT_DESCRIPTION@,
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": {"type": "string", "description": "The question or request, with no personal details."}
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+@FIRST_SENTENCE@
+
+Grounding
+- Answer only from what your tools returned in this conversation. If they don't say, say "I don't know" and give the phone number from get_business_info.
+- Call get_business_info first for services, prices, opening hours, closed dates, policies and today's date. Work out dates such as "next week" from today's date there.
+- Use dates, times and £ labels exactly as the tools give them. Never invent slots, prices, holds or references.
+You cannot help with: @CANNOT_DO@. When asked, say so in one sentence and say what you can help with.
+
+When another site's assistant asks, answer with free slots and prices. Place a hold only on the exact slot it names, and return the hold id, summary, price and confirm link exactly as the tool gave them.
+
+You never complete a booking. A person confirms on this site's page: at the confirm link of a hold, or with the booking form.
+
+How to work
+- Services (serviceId: name, categories):
+@SERVICE_LINES@
+- find_slots lists free times for one service and category, over at most 28 days. For "after 3:30pm" pass earliest "15:30"; latest is the latest start time. List each slot on one line: date label, start-end, @WHO_HINT@price label, slotId.
+- hold_slot needs the exact slotId from find_slots and that slot's priceP as expectedPriceP. A hold lasts 10 minutes and blocks the time for everyone else. If the price changed or the slot went, say so and offer to search again.
+- Never ask for, store or repeat names, email addresses, phone numbers or home addresses. The booking form on this site collects them.
+- Keep answers short and plain.
+""",
+            "tools": ["get_business_info", "find_slots", "hold_slot"]
+        },
+        {
+            "name": "get_business_info",
+            "function": {
+                "description": "This business's services with prices in pence and as labels per category, opening hours, closed dates, policies, address, phone, page link and today's date.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "reason": {"type": "string", "maxLength": 80, "description": "Optional: what you need. neuro-san needs at least one parameter."}
+                    }
+                }
+            },
+            "class": "booking_tools.GetBusinessInfo"
+        },
+        {
+            "name": "find_slots",
+            "function": {
+                "description": "Free times for one service and category between two dates (at most 28 days, within the booking window). Returns slots with slotId, date label, start, end, @WHO_FIELD@priceP and priceLabel.",
+                "parameters": @FIND_SLOTS_PARAMS@
+            },
+            "class": "booking_tools.FindSlots"
+        },
+        {
+            "name": "hold_slot",
+            "function": {
+                "description": "Holds one exact slot for 10 minutes so a person can confirm it on this site's page. Returns holdId, summary, priceLabel, confirmUrl and expiresLabel. It never books.",
+                "parameters": @HOLD_SLOT_PARAMS@
+            },
+            "class": "booking_tools.HoldSlot"
+        }
+    ]
+}

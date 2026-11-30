@@ -1,0 +1,11 @@
+/* Hullbridge Leisure theme (PTN-3). White on #1d4e89 is 8.4:1 (PLT-A11Y-001). */
+:root {
+  --primary: #1d4e89;
+  --on-primary: #ffffff;
+  --bg: #f3f7fc;
+  --surface: #ffffff;
+  --text: #14202e;
+  --muted: #4a5868;
+  --border: #c8d6e8;
+  --accent-soft: #e2ecf8;
+}

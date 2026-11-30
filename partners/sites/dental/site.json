@@ -1,0 +1,75 @@
+{
+  "id": "dental",
+  "name": "Hullbridge Family Dental",
+  "tagline": "Friendly family dentistry for all ages",
+  "businessKind": "dental practice",
+  "slotKind": "appointment",
+  "address": "Fictional address, Hullbridge",
+  "phone": "01632 960101",
+  "email": "hello@dental.example",
+  "demoNote": "Demo prices. This practice is fictional, and real NHS dental charges are different.",
+  "hours": [
+    { "weekday": "Mon", "open": "08:30", "close": "17:30" },
+    { "weekday": "Tue", "open": "08:30", "close": "17:30" },
+    { "weekday": "Wed", "open": "08:30", "close": "17:30" },
+    { "weekday": "Thu", "open": "08:30", "close": "19:00" },
+    { "weekday": "Fri", "open": "08:30", "close": "17:30" },
+    { "weekday": "Sat", "open": "09:00", "close": "12:00" }
+  ],
+  "closedDates": ["2026-12-25", "2026-12-26", "2026-12-28", "2027-01-01", "2027-03-26", "2027-03-29"],
+  "categories": [
+    { "id": "child", "label": "Child (under 18)" },
+    { "id": "adult", "label": "Adult" }
+  ],
+  "services": [
+    {
+      "id": "check_up", "name": "Check-up", "durationMin": 20,
+      "pricesP": { "child": 0, "adult": 2950 },
+      "categories": ["child", "adult"],
+      "resources": ["dr_patel", "dr_hughes"],
+      "notes": "Bring a list of any medicines. Children under 16 come with a parent or carer."
+    },
+    {
+      "id": "hygienist_clean", "name": "Hygienist clean", "durationMin": 30,
+      "pricesP": { "adult": 5500 },
+      "categories": ["adult"],
+      "resources": ["jess_moore"],
+      "notes": "A scale and polish with advice on brushing and flossing."
+    },
+    {
+      "id": "fluoride_varnish", "name": "Child fluoride varnish", "durationMin": 10,
+      "pricesP": { "child": 0 },
+      "categories": ["child"],
+      "resources": ["jess_moore"],
+      "notes": "Helps protect children's teeth. No eating or drinking for 30 minutes afterwards."
+    },
+    {
+      "id": "emergency", "name": "Emergency appointment", "durationMin": 20,
+      "pricesP": { "child": 2500, "adult": 4500 },
+      "categories": ["child", "adult"],
+      "resources": ["dr_patel", "dr_hughes"],
+      "notes": "For pain, swelling or a broken tooth. For severe swelling or bleeding that won't stop, call 999 or NHS 111."
+    }
+  ],
+  "resources": [
+    { "id": "dr_patel", "label": "Dr Priya Patel" },
+    { "id": "dr_hughes", "label": "Dr Tom Hughes" },
+    { "id": "jess_moore", "label": "Hygienist Jess Moore" }
+  ],
+  "policies": [
+    { "title": "Cancellations", "text": "Please give us 24 hours' notice if you can't come, so someone else can have the time." },
+    { "title": "Running late", "text": "If you're more than 10 minutes late we may need to give you a new time." },
+    { "title": "Children", "text": "Children under 16 must come with a parent or carer." },
+    { "title": "Holds", "text": "A time held by an assistant is kept for 10 minutes. It is only booked when you confirm it on this site." }
+  ],
+  "rules": { "bookAheadDays": 28, "minNoticeHours": 2, "maxPerBooking": 1 },
+  "cannotDo": ["orthodontics or braces", "cosmetic whitening", "home visits", "NHS registration questions"],
+  "sampleQueries": [
+    "What does a check-up cost for a child?",
+    "Any child check-up slots after 3:30pm next week?",
+    "Hold the first free hygienist slot next Monday for an adult.",
+    "Are you open on Saturdays?",
+    "Can you do braces?"
+  ],
+  "seedBusyRate": 0.35
+}

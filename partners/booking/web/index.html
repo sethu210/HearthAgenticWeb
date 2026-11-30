@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{NAME}}</title>
+  <link rel="stylesheet" href="/common/base.css">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/common/partner.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="demo-banner" role="note">{{BANNER}}</div>
+  <header class="site-header hero">
+    <h1>{{NAME}}</h1>
+    <p>{{TAGLINE}}</p>
+    <nav aria-label="On this page" class="hero-nav">
+      <a href="#book-title">Book</a> <a href="#prices-title">Prices</a> <a href="#hours-title">Opening hours</a>
+      <a href="#find-title">Find my booking</a> <a href="#ask-title">Ask us</a>{{OTHER_NAV}}
+    </nav>
+  </header>
+  <main id="main">
+    <p id="load-error" class="form-error" role="alert" hidden>This page couldn't load its details. Please refresh, or call us on {{PHONE}}.</p>
+
+    <section class="card" aria-labelledby="prices-title">
+      <h2 id="prices-title">Services and prices</h2>
+      <div id="prices"><p class="muted">Loading…</p></div>
+      <p id="demo-note" class="muted" hidden></p>
+    </section>
+
+    <section class="card" aria-labelledby="book-title">
+      <h2 id="book-title" tabindex="-1">Book</h2>
+      <form id="search-form" class="grid-form" novalidate>
+        <label>Service <select id="service" name="serviceId" required></select></label>
+        <label>Who for <select id="category" name="category" required></select></label>
+        <label>From <input id="from" name="fromDate" type="date" required></label>
+        <label>To <input id="to" name="toDate" type="date" required></label>
+        <label>Earliest start <span class="muted">(optional)</span> <input id="earliest" name="earliest" type="time" step="300"></label>
+        <label id="age-field" hidden>Child's age <input id="age" name="age" type="number" min="0" max="17" inputmode="numeric"></label>
+        <label id="nights-field" hidden>Nights <input id="nights" name="nights" type="number" min="1" max="14" inputmode="numeric"></label>
+        <div class="form-actions"><button type="submit" class="button">Find times</button></div>
+      </form>
+      <p id="search-status" class="status-line" role="status" aria-live="polite"></p>
+      <fieldset id="slot-list" class="slot-list" hidden>
+        <legend>Pick a time</legend>
+        <div id="slots"></div>
+        <p id="slots-more" class="muted" hidden>More times are available: narrow the dates or set an earliest time.</p>
+      </fieldset>
+
+      <form id="details-form" class="grid-form" novalidate hidden>
+        <h3 class="span-all">Your details</h3>
+        <p id="chosen" class="span-all chosen"></p>
+        <label>Full name <input name="name" autocomplete="name" maxlength="60" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Phone <span class="muted">(optional)</span> <input name="phone" type="tel" autocomplete="tel" maxlength="20"></label>
+        <label class="span-all">Notes <span class="muted">(optional, up to 200 characters)</span>
+          <textarea name="notes" maxlength="200" rows="2"></textarea></label>
+        <p class="form-error span-all" role="alert" data-error></p>
+        <div class="form-actions span-all"><button type="submit" class="button">Book this time</button></div>
+      </form>
+
+      <div id="booked" class="success" role="status" tabindex="-1" hidden></div>
+    </section>
+
+    <section class="card" aria-labelledby="hours-title">
+      <h2 id="hours-title">Opening hours and policies</h2>
+      <div class="two-col">
+        <div>
+          <table class="hours"><caption class="visually-hidden">Opening hours</caption><tbody id="hours"></tbody></table>
+          <div id="closed"></div>
+        </div>
+        <div id="policies"></div>
+      </div>
+      <p id="contact" class="muted"></p>
+    </section>
+
+    <section class="card" aria-labelledby="find-title">
+      <h2 id="find-title">Find my booking</h2>
+      <form id="find-form" class="grid-form" novalidate>
+        <label>Booking reference <input name="ref" autocomplete="off" maxlength="12" placeholder="e.g. HFD-1234" required></label>
+        <label>Last name <input name="lastName" autocomplete="family-name" maxlength="60" required></label>
+        <div class="form-actions"><button type="submit" class="button">Find booking</button></div>
+      </form>
+      <div id="found" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="ask-title">
+      <h2 id="ask-title">Ask {{NAME}}</h2>
+      <p id="assistant-status" class="status" role="status">Checking the assistant…</p>
+      <div data-chat data-placeholder="Ask about prices, opening hours or free times"
+           data-greeting="Hello! I can tell you about our services, prices and opening hours, and find free times. To book, use the form above."></div>
+      <p class="muted">Your messages, and the site data the assistant reads, are sent to the AI provider this site uses
+        (<span data-provider-host>unknown</span>). Please don't type names or contact details in the chat.</p>
+    </section>
+  </main>
+  <dialog id="cancel-dialog" aria-labelledby="cancel-title">
+    <h2 id="cancel-title">Cancel this booking?</h2>
+    <p class="cancel-summary"></p>
+    <div class="form-actions">
+      <button type="button" class="button button-danger" id="cancel-yes">Cancel booking</button>
+      <button type="button" class="button button-quiet" id="cancel-no">Keep it</button>
+    </div>
+  </dialog>
+  <script type="module" src="/assets/booking.js"></script>
+  <script type="module" src="/common/chat.js"></script>
+</body>
+</html>

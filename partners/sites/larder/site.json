@@ -1,0 +1,1926 @@
+{
+ "id": "larder",
+ "name": "Hullbridge Larder",
+ "tagline": "Your local grocer, delivered",
+ "businessKind": "grocer",
+ "address": "Fictional address, Hullbridge",
+ "phone": "01632 960102",
+ "email": "orders@larder.example",
+ "demoNote": "Demo prices and stock. This shop is fictional and nothing is delivered.",
+ "seedBusyRate": 0.3,
+ "categories": [
+  {
+   "id": "fruit_veg",
+   "label": "Fruit and veg"
+  },
+  {
+   "id": "bakery",
+   "label": "Bakery"
+  },
+  {
+   "id": "dairy",
+   "label": "Dairy, eggs and chilled"
+  },
+  {
+   "id": "pantry",
+   "label": "Food cupboard"
+  },
+  {
+   "id": "meat_fish",
+   "label": "Meat and fish"
+  },
+  {
+   "id": "frozen",
+   "label": "Frozen"
+  },
+  {
+   "id": "household",
+   "label": "Household"
+  }
+ ],
+ "products": [
+  {
+   "id": "bananas_5",
+   "name": "Bananas, pack of 5",
+   "category": "fruit_veg",
+   "priceP": 85,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "fruit"
+   ]
+  },
+  {
+   "id": "apples_6",
+   "name": "Apples, pack of 6",
+   "category": "fruit_veg",
+   "priceP": 160,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "fruit"
+   ]
+  },
+  {
+   "id": "easy_peelers_600g",
+   "name": "Easy peeler oranges 600g",
+   "category": "fruit_veg",
+   "priceP": 150,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "fruit",
+    "satsuma",
+    "clementine"
+   ]
+  },
+  {
+   "id": "carrots_1kg",
+   "name": "Carrots 1kg",
+   "category": "fruit_veg",
+   "priceP": 60,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "potatoes_2kg",
+   "name": "Potatoes 2kg",
+   "category": "fruit_veg",
+   "priceP": 145,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "sweet_potatoes_1kg",
+   "name": "Sweet potatoes 1kg",
+   "category": "fruit_veg",
+   "priceP": 130,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "onions_1kg",
+   "name": "Brown onions 1kg",
+   "category": "fruit_veg",
+   "priceP": 90,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "mixed_peppers_3",
+   "name": "Mixed peppers, pack of 3",
+   "category": "fruit_veg",
+   "priceP": 150,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "broccoli_350g",
+   "name": "Broccoli 350g",
+   "category": "fruit_veg",
+   "priceP": 65,
+   "unit": "each",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "baby_spinach_200g",
+   "name": "Baby spinach 200g",
+   "category": "fruit_veg",
+   "priceP": 135,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "tomatoes_6",
+   "name": "Salad tomatoes, pack of 6",
+   "category": "fruit_veg",
+   "priceP": 95,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "mushrooms_300g",
+   "name": "Chestnut mushrooms 300g",
+   "category": "fruit_veg",
+   "priceP": 125,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "courgettes_2",
+   "name": "Courgettes, pack of 2",
+   "category": "fruit_veg",
+   "priceP": 110,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "garlic_3",
+   "name": "Garlic, 3 bulbs",
+   "category": "fruit_veg",
+   "priceP": 75,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "lemons_3",
+   "name": "Lemons, pack of 3",
+   "category": "fruit_veg",
+   "priceP": 90,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "cucumber",
+   "name": "Cucumber",
+   "category": "fruit_veg",
+   "priceP": 70,
+   "unit": "each",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "avocados_2",
+   "name": "Ripe avocados, pack of 2",
+   "category": "fruit_veg",
+   "priceP": 175,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 3,
+   "variants": null
+  },
+  {
+   "id": "butternut_squash",
+   "name": "Butternut squash",
+   "category": "fruit_veg",
+   "priceP": 120,
+   "unit": "each",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "red_onions_3",
+   "name": "Red onions, pack of 3",
+   "category": "fruit_veg",
+   "priceP": 70,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "fresh_coriander",
+   "name": "Fresh coriander 30g",
+   "category": "fruit_veg",
+   "priceP": 70,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "herbs"
+   ]
+  },
+  {
+   "id": "wholemeal_loaf",
+   "name": "Wholemeal loaf 800g",
+   "category": "bakery",
+   "priceP": 135,
+   "unit": "each",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "mayContain": [
+    "sesame"
+   ],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "bread"
+   ]
+  },
+  {
+   "id": "white_loaf",
+   "name": "White sliced loaf 800g",
+   "category": "bakery",
+   "priceP": 110,
+   "unit": "each",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "mayContain": [
+    "sesame"
+   ],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "bread"
+   ]
+  },
+  {
+   "id": "gluten_free_loaf",
+   "name": "Gluten-free brown loaf 400g",
+   "category": "bakery",
+   "priceP": 250,
+   "unit": "each",
+   "tags": [
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [
+    "eggs"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "bread"
+   ]
+  },
+  {
+   "id": "tortilla_wraps_8",
+   "name": "Plain tortilla wraps, pack of 8",
+   "category": "bakery",
+   "priceP": 125,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "wrap"
+   ]
+  },
+  {
+   "id": "wholemeal_pitta_6",
+   "name": "Wholemeal pitta, pack of 6",
+   "category": "bakery",
+   "priceP": 85,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "mayContain": [
+    "sesame"
+   ],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "bread"
+   ]
+  },
+  {
+   "id": "garlic_naan_2",
+   "name": "Garlic naan, pack of 2",
+   "category": "bakery",
+   "priceP": 120,
+   "unit": "pack",
+   "tags": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "bread"
+   ]
+  },
+  {
+   "id": "crumpets_6",
+   "name": "Crumpets, pack of 6",
+   "category": "bakery",
+   "priceP": 75,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "burger_buns_4",
+   "name": "Seeded burger buns, pack of 4",
+   "category": "bakery",
+   "priceP": 110,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten",
+    "sesame"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "bread",
+    "roll"
+   ]
+  },
+  {
+   "id": "gluten_free_wraps_4",
+   "name": "Gluten-free wraps, pack of 4",
+   "category": "bakery",
+   "priceP": 225,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "tortilla",
+    "wrap"
+   ]
+  },
+  {
+   "id": "whole_milk_4pt",
+   "name": "Whole milk 2.27 litres (4 pints)",
+   "category": "dairy",
+   "priceP": 155,
+   "unit": "each",
+   "tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "semi_skimmed_milk_4pt",
+   "name": "Semi-skimmed milk 2.27 litres (4 pints)",
+   "category": "dairy",
+   "priceP": 155,
+   "unit": "each",
+   "tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "oat_drink_1l",
+   "name": "Oat drink 1 litre",
+   "category": "dairy",
+   "priceP": 140,
+   "unit": "each",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "milk alternative",
+    "dairy-free milk"
+   ]
+  },
+  {
+   "id": "soya_drink_1l",
+   "name": "Soya drink 1 litre",
+   "category": "dairy",
+   "priceP": 130,
+   "unit": "each",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [
+    "soya"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "milk alternative",
+    "dairy-free milk"
+   ]
+  },
+  {
+   "id": "mature_cheddar_400g",
+   "name": "Mature cheddar 400g",
+   "category": "dairy",
+   "priceP": 325,
+   "unit": "each",
+   "tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "cheese"
+   ]
+  },
+  {
+   "id": "mozzarella_125g",
+   "name": "Mozzarella 125g",
+   "category": "dairy",
+   "priceP": 75,
+   "unit": "each",
+   "tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "cheese"
+   ]
+  },
+  {
+   "id": "halloumi_225g",
+   "name": "Halloumi 225g",
+   "category": "dairy",
+   "priceP": 250,
+   "unit": "each",
+   "tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "cheese"
+   ]
+  },
+  {
+   "id": "paneer_226g",
+   "name": "Paneer 226g",
+   "category": "dairy",
+   "priceP": 260,
+   "unit": "each",
+   "tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "cheese"
+   ]
+  },
+  {
+   "id": "dairy_free_cheese_200g",
+   "name": "Dairy-free grated cheddar-style alternative 200g",
+   "category": "dairy",
+   "priceP": 250,
+   "unit": "each",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "cheese",
+    "vegan cheese"
+   ]
+  },
+  {
+   "id": "greek_yoghurt_500g",
+   "name": "Greek-style natural yoghurt 500g",
+   "category": "dairy",
+   "priceP": 120,
+   "unit": "each",
+   "tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "yogurt"
+   ]
+  },
+  {
+   "id": "coconut_yoghurt_400g",
+   "name": "Dairy-free coconut yoghurt 400g",
+   "category": "dairy",
+   "priceP": 175,
+   "unit": "each",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "yogurt"
+   ]
+  },
+  {
+   "id": "butter_250g",
+   "name": "Salted butter 250g",
+   "category": "dairy",
+   "priceP": 225,
+   "unit": "each",
+   "tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "sunflower_spread_500g",
+   "name": "Dairy-free sunflower spread 500g",
+   "category": "dairy",
+   "priceP": 160,
+   "unit": "each",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "butter",
+    "margarine"
+   ]
+  },
+  {
+   "id": "single_cream_300ml",
+   "name": "Single cream 300ml",
+   "category": "dairy",
+   "priceP": 110,
+   "unit": "each",
+   "tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "eggs_6",
+   "name": "Free-range eggs, 6 medium",
+   "category": "dairy",
+   "priceP": 150,
+   "unit": "box",
+   "tags": [
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [
+    "eggs"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "firm_tofu_400g",
+   "name": "Firm tofu 400g",
+   "category": "dairy",
+   "priceP": 175,
+   "unit": "each",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [
+    "soya"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "houmous_200g",
+   "name": "Classic houmous 200g",
+   "category": "dairy",
+   "priceP": 90,
+   "unit": "each",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [
+    "sesame"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "hummus",
+    "dip"
+   ]
+  },
+  {
+   "id": "penne_500g",
+   "name": "Penne pasta 500g",
+   "category": "pantry",
+   "priceP": 70,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "spaghetti_500g",
+   "name": "Spaghetti 500g",
+   "category": "pantry",
+   "priceP": 70,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "pasta"
+   ]
+  },
+  {
+   "id": "gluten_free_fusilli_500g",
+   "name": "Gluten-free fusilli pasta 500g",
+   "category": "pantry",
+   "priceP": 150,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "lasagne_sheets_250g",
+   "name": "Lasagne sheets 250g",
+   "category": "pantry",
+   "priceP": 95,
+   "unit": "box",
+   "tags": [
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "pasta"
+   ]
+  },
+  {
+   "id": "basmati_rice_1kg",
+   "name": "Basmati rice 1kg",
+   "category": "pantry",
+   "priceP": 230,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "risotto_rice_500g",
+   "name": "Risotto rice 500g",
+   "category": "pantry",
+   "priceP": 160,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "arborio"
+   ]
+  },
+  {
+   "id": "passata_500g",
+   "name": "Passata 500g",
+   "category": "pantry",
+   "priceP": 95,
+   "unit": "each",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "tomato sauce"
+   ]
+  },
+  {
+   "id": "chopped_tomatoes_400g",
+   "name": "Chopped tomatoes 400g",
+   "category": "pantry",
+   "priceP": 55,
+   "unit": "tin",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "tinned tomatoes"
+   ]
+  },
+  {
+   "id": "red_lentils_500g",
+   "name": "Red split lentils 500g",
+   "category": "pantry",
+   "priceP": 120,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "chickpeas_400g",
+   "name": "Chickpeas in water 400g",
+   "category": "pantry",
+   "priceP": 60,
+   "unit": "tin",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "kidney_beans_400g",
+   "name": "Red kidney beans 400g",
+   "category": "pantry",
+   "priceP": 55,
+   "unit": "tin",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "beans"
+   ]
+  },
+  {
+   "id": "black_beans_400g",
+   "name": "Black beans 400g",
+   "category": "pantry",
+   "priceP": 70,
+   "unit": "tin",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "beans"
+   ]
+  },
+  {
+   "id": "baked_beans_415g",
+   "name": "Baked beans in tomato sauce 415g",
+   "category": "pantry",
+   "priceP": 65,
+   "unit": "tin",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "sweetcorn_326g",
+   "name": "Sweetcorn 326g",
+   "category": "pantry",
+   "priceP": 70,
+   "unit": "tin",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "corn"
+   ]
+  },
+  {
+   "id": "coconut_milk_400ml",
+   "name": "Coconut milk 400ml",
+   "category": "pantry",
+   "priceP": 110,
+   "unit": "tin",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "veg_stock_cubes_10",
+   "name": "Vegetable stock cubes, pack of 10",
+   "category": "pantry",
+   "priceP": 60,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [
+    "celery"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "stock"
+   ]
+  },
+  {
+   "id": "olive_oil_500ml",
+   "name": "Olive oil 500ml",
+   "category": "pantry",
+   "priceP": 450,
+   "unit": "bottle",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "oil"
+   ]
+  },
+  {
+   "id": "peanut_butter_340g",
+   "name": "Smooth peanut butter 340g",
+   "category": "pantry",
+   "priceP": 180,
+   "unit": "jar",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [
+    "peanuts"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "tikka_paste_190g",
+   "name": "Tikka masala curry paste 190g",
+   "category": "pantry",
+   "priceP": 150,
+   "unit": "jar",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [
+    "mustard"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "curry"
+   ]
+  },
+  {
+   "id": "korma_sauce_500g",
+   "name": "Korma curry sauce 500g",
+   "category": "pantry",
+   "priceP": 165,
+   "unit": "jar",
+   "tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "allergens": [
+    "milk",
+    "tree_nuts"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "curry"
+   ]
+  },
+  {
+   "id": "soy_sauce_150ml",
+   "name": "Soy sauce 150ml",
+   "category": "pantry",
+   "priceP": 95,
+   "unit": "bottle",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "soya",
+    "gluten"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "egg_noodles_300g",
+   "name": "Medium egg noodles 300g",
+   "category": "pantry",
+   "priceP": 110,
+   "unit": "pack",
+   "tags": [
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "rice_noodles_300g",
+   "name": "Rice noodles 300g",
+   "category": "pantry",
+   "priceP": 120,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "porridge_oats_1kg",
+   "name": "Porridge oats 1kg",
+   "category": "pantry",
+   "priceP": 110,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "granola_500g",
+   "name": "Fruit and seed granola 500g",
+   "category": "pantry",
+   "priceP": 225,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "mayContain": [
+    "peanuts",
+    "tree_nuts"
+   ],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "cereal"
+   ]
+  },
+  {
+   "id": "cornflakes_500g",
+   "name": "Cornflakes 500g",
+   "category": "pantry",
+   "priceP": 150,
+   "unit": "box",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "cereal"
+   ]
+  },
+  {
+   "id": "plain_flour_1_5kg",
+   "name": "Plain flour 1.5kg",
+   "category": "pantry",
+   "priceP": 90,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "tuna_chunks_145g",
+   "name": "Tuna chunks in spring water 145g",
+   "category": "pantry",
+   "priceP": 120,
+   "unit": "tin",
+   "tags": [
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [
+    "fish"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "taco_spice_30g",
+   "name": "Mild taco spice mix 30g",
+   "category": "pantry",
+   "priceP": 60,
+   "unit": "pack",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "fajita",
+    "seasoning"
+   ]
+  },
+  {
+   "id": "chicken_breast_500g",
+   "name": "Chicken breast fillets 500g",
+   "category": "meat_fish",
+   "priceP": 425,
+   "unit": "pack",
+   "tags": [
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "beef_mince_500g",
+   "name": "Beef mince 5% fat 500g",
+   "category": "meat_fish",
+   "priceP": 400,
+   "unit": "pack",
+   "tags": [
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "pork_sausages_8",
+   "name": "Pork sausages, pack of 8",
+   "category": "meat_fish",
+   "priceP": 275,
+   "unit": "pack",
+   "tags": [
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten",
+    "sulphites"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "salmon_fillets_2",
+   "name": "Salmon fillets, 2 x 120g",
+   "category": "meat_fish",
+   "priceP": 450,
+   "unit": "pack",
+   "tags": [
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [
+    "fish"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "smoked_haddock_250g",
+   "name": "Smoked haddock fillets 250g",
+   "category": "meat_fish",
+   "priceP": 375,
+   "unit": "pack",
+   "tags": [
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [
+    "fish"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "garden_peas_1kg",
+   "name": "Frozen garden peas 1kg",
+   "category": "frozen",
+   "priceP": 125,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "mixed_veg_1kg",
+   "name": "Frozen mixed vegetables 1kg",
+   "category": "frozen",
+   "priceP": 130,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "fish_fingers_10",
+   "name": "Cod fish fingers, pack of 10",
+   "category": "frozen",
+   "priceP": 225,
+   "unit": "box",
+   "tags": [
+    "dairy_free"
+   ],
+   "allergens": [
+    "fish",
+    "gluten"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "veggie_sausages_6",
+   "name": "Vegetarian sausages, pack of 6",
+   "category": "frozen",
+   "priceP": 225,
+   "unit": "box",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten",
+    "soya"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "bean_burgers_4",
+   "name": "Bean burgers, pack of 4",
+   "category": "frozen",
+   "priceP": 200,
+   "unit": "box",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "dairy_free"
+   ],
+   "allergens": [
+    "gluten",
+    "celery",
+    "mustard"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "oven_chips_1_5kg",
+   "name": "Oven chips 1.5kg",
+   "category": "frozen",
+   "priceP": 200,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "margherita_pizza",
+   "name": "Margherita pizza 300g",
+   "category": "frozen",
+   "priceP": 175,
+   "unit": "each",
+   "tags": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "king_prawns_150g",
+   "name": "Cooked king prawns 150g",
+   "category": "frozen",
+   "priceP": 300,
+   "unit": "pack",
+   "tags": [
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [
+    "crustaceans"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "mixed_berries_500g",
+   "name": "Frozen mixed berries 500g",
+   "category": "frozen",
+   "priceP": 250,
+   "unit": "bag",
+   "tags": [
+    "vegan",
+    "vegetarian",
+    "gluten_free",
+    "dairy_free"
+   ],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "fruit"
+   ]
+  },
+  {
+   "id": "vanilla_ice_cream_1l",
+   "name": "Vanilla ice cream 1 litre",
+   "category": "frozen",
+   "priceP": 200,
+   "unit": "tub",
+   "tags": [
+    "vegetarian",
+    "gluten_free"
+   ],
+   "allergens": [
+    "milk",
+    "eggs"
+   ],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "washing_up_liquid",
+   "name": "Washing-up liquid 450ml",
+   "category": "household",
+   "priceP": 95,
+   "unit": "bottle",
+   "tags": [],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "kitchen_roll_2",
+   "name": "Kitchen roll, 2 rolls",
+   "category": "household",
+   "priceP": 175,
+   "unit": "pack",
+   "tags": [],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "toilet_roll_9",
+   "name": "Toilet roll, 9 rolls",
+   "category": "household",
+   "priceP": 400,
+   "unit": "pack",
+   "tags": [],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "bin_bags_20",
+   "name": "Bin bags, roll of 20",
+   "category": "household",
+   "priceP": 150,
+   "unit": "roll",
+   "tags": [],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null
+  },
+  {
+   "id": "laundry_liquid_24",
+   "name": "Non-bio laundry liquid, 24 washes",
+   "category": "household",
+   "priceP": 450,
+   "unit": "bottle",
+   "tags": [],
+   "allergens": [],
+   "mayContain": [],
+   "stock": 40,
+   "variants": null,
+   "keywords": [
+    "washing liquid"
+   ]
+  }
+ ],
+ "delivery": {
+  "feeP": 350,
+  "freeOverP": 4000,
+  "minOrderP": 1500,
+  "aheadDays": 7,
+  "sameDayCutoff": "12:00",
+  "slots": [
+   {
+    "weekday": "Mon",
+    "start": "16:00",
+    "end": "18:00",
+    "capacity": 6
+   },
+   {
+    "weekday": "Mon",
+    "start": "18:00",
+    "end": "20:00",
+    "capacity": 6
+   },
+   {
+    "weekday": "Tue",
+    "start": "16:00",
+    "end": "18:00",
+    "capacity": 6
+   },
+   {
+    "weekday": "Tue",
+    "start": "18:00",
+    "end": "20:00",
+    "capacity": 6
+   },
+   {
+    "weekday": "Wed",
+    "start": "16:00",
+    "end": "18:00",
+    "capacity": 6
+   },
+   {
+    "weekday": "Wed",
+    "start": "18:00",
+    "end": "20:00",
+    "capacity": 6
+   },
+   {
+    "weekday": "Thu",
+    "start": "16:00",
+    "end": "18:00",
+    "capacity": 6
+   },
+   {
+    "weekday": "Thu",
+    "start": "18:00",
+    "end": "20:00",
+    "capacity": 6
+   },
+   {
+    "weekday": "Fri",
+    "start": "16:00",
+    "end": "18:00",
+    "capacity": 6
+   },
+   {
+    "weekday": "Fri",
+    "start": "18:00",
+    "end": "20:00",
+    "capacity": 6
+   },
+   {
+    "weekday": "Sat",
+    "start": "16:00",
+    "end": "18:00",
+    "capacity": 6
+   },
+   {
+    "weekday": "Sat",
+    "start": "18:00",
+    "end": "20:00",
+    "capacity": 6
+   }
+  ]
+ },
+ "options": {
+  "giftWrapP": null
+ },
+ "policies": [
+  {
+   "title": "Allergens",
+   "text": "Every product lists the UK 14 allergens it contains, and any it may contain. Always check the label when your delivery arrives."
+  },
+  {
+   "title": "Substitutions",
+   "text": "We never substitute. If an item runs out after you order, we leave it out and you aren't charged for it."
+  },
+  {
+   "title": "Delivery",
+   "text": "Two-hour slots, Monday to Saturday, to Hullbridge addresses. Same-day orders close at 12:00. Delivery is £3.50, free over £40. The minimum order is £15."
+  },
+  {
+   "title": "Payment",
+   "text": "This is a demo shop: nothing is charged. We don't take cash on delivery."
+  }
+ ],
+ "rules": {
+  "maxQtyPerLine": 20,
+  "maxLines": 30
+ },
+ "cannotDo": [
+  "alcohol",
+  "prescriptions",
+  "cash on delivery",
+  "same-day orders after 12:00"
+ ],
+ "sampleQueries": [
+  "What does gluten-free pasta cost?",
+  "Price penne, passata, peppers and cheddar, and say which contain milk.",
+  "Is the granola safe for someone with a peanut allergy?",
+  "Which delivery slots are free tomorrow evening?",
+  "Can I pay cash on delivery?"
+ ]
+}

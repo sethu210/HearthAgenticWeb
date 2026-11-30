@@ -1,0 +1,41 @@
+# Connectivity check network, one per server (T-005).
+# Rendered by scripts/build.py: @SERVER@ and @LLM_CONFIG@ are replaced.
+{
+    "metadata": {
+        "description": "Connectivity check for the @SERVER@ neuro-san server.",
+        "tags": ["ops"],
+        "sample_queries": ["ping"]
+    },
+    "llm_config": @LLM_CONFIG@,
+    "max_execution_seconds": 60,
+    "tools": [
+        {
+            "name": "ping_assistant",
+            "function": {
+                "description": "Answers a connectivity check for the @SERVER@ server."
+            },
+            "instructions": """
+You are a connectivity check for the @SERVER@ server.
+Always call the server_time tool once, then reply in one sentence:
+"pong from @SERVER@ at <label>", using the label the tool returned.
+""",
+            "tools": ["server_time"]
+        },
+        {
+            "name": "server_time",
+            "function": {
+                "description": "Returns the server name and the current Europe/London time as ISO and a label.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "reason": {
+                            "type": "string",
+                            "description": "Optional short note on why the time is needed."
+                        }
+                    }
+                }
+            },
+            "class": "ping_tools.ServerTime"
+        }
+    ]
+}

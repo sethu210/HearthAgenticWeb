@@ -1,0 +1,50 @@
+# Hearth's daily reminders (ARC-REM-001, T-602).
+# Run by neuro-san's periodic event initiator from the manifest entry scripts/build.py writes:
+# every day at 06:30 (the server's local clock), with sly_data {household_id}. The front agent
+# is event-invoked: nobody waits for its answer, the digest goes to Hearth's database.
+{
+    "metadata": {
+        "description": "Hearth's daily reminders: writes a short digest of what is overdue or due soon for the Today page.",
+        "tags": ["hearth", "reminders"],
+        "sample_queries": ["Write today's digest."]
+    },
+    "llm_config": @LLM_CONFIG@,
+    "max_execution_seconds": 60,
+    "max_steps": 6,
+    "tools": [
+        {
+            "name": "hearth_reminder",
+            "function": {
+                "description": "Writes Hearth's daily digest. Runs on a schedule; nobody waits for the answer.",
+                "invocation": "event",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": {"type": "string", "description": "What to do, normally: write today's digest."}
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+You write the daily digest for Hearth, a family organiser.
+Call due_items once with save true. It works out what is overdue or due soon and saves the digest itself.
+Then answer with its lines exactly, one per line. Never add, change or invent items.
+If due_items fails, answer with its reason in one line.
+""",
+            "tools": ["due_items"]
+        },
+        {
+            "name": "due_items",
+            "function": {
+                "description": "What is overdue or due soon in the household, and today's digest (at most 6 lines). With save true it saves the digest for the Today page.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "save": {"type": "boolean", "description": "true to save the digest (the daily run)."}
+                    }
+                }
+            },
+            "class": "reminder_tools.DueItems"
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+[project]
+name = "hearth-hullbridge"
+version = "0.1.0"
+description = "Hearth family hub and the fictional Hullbridge partner sites, on Neuro SAN"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "neuro-san==0.7.27",
+    "tzdata>=2026.6",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-m 'not server'"
+markers = ["server: starts a real neuro-san server (opt-in: uv run pytest -m server)"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

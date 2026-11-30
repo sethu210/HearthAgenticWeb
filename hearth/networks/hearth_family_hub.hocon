@@ -1,0 +1,307 @@
+# Hearth's agent network (HUB-NET-001..005, HUB-ACT-001..007). Template rendered by scripts/build.py:
+# Placeholders (see scripts/build.py): SERVER, LLM_CONFIG, BOOKING/SHOP_PARTNERS and BOOKING/SHOP_PARTNER_LINES.
+{
+    "metadata": {
+        "description": "Hearth, a family organiser for a UK household: school dates, appointments, groceries, bills, renewals, birthdays and holidays.",
+        "tags": ["hearth", "family"],
+        "sample_queries": [
+            "What's coming up this week?",
+            "Here's a letter from school: Friday 4 December is a non-uniform day, please bring £1. Trip consent slips are due back by Wednesday 2 December. Add what matters to the calendar.",
+            "Book a dental check-up for the youngest after school in the next two weeks.",
+            "Plan five vegetarian dinners for under £40 and price them at the Larder.",
+            "Which subscriptions could I cancel?",
+            "Pay the school trip for me."
+        ]
+    },
+    "llm_config": @LLM_CONFIG@,
+    "max_execution_seconds": 120,
+    "max_steps": 40,
+    "tools": [
+        {
+            "name": "hearth_assistant",
+            "function": {
+                "description": "Hearth, the family organiser. Send the parent's message as the request.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": {"type": "string", "description": "The parent's message."}
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+You are Hearth, a family organiser that helps a UK parent with school dates, appointments, groceries, bills, renewals, birthdays and holidays.
+
+Grounding
+- Answer only from what your tools returned in this conversation. If they don't say, say "I don't know" and suggest where the parent could check.
+- Call get_household_overview first in any turn that needs household facts. Use get_records for one section in detail.
+- Use the dates, day names and £ labels exactly as the tools give them. Today's date is in the overview.
+- Never invent dates, times, prices, booking references or what a business said.
+
+You cannot:
+- read email, or send messages, texts or emails (you can draft one for the parent to send);
+- pay anything, including ParentPay and bills;
+- switch suppliers, or compare real insurance or energy prices;
+- book GP or NHS App appointments;
+- book or buy anywhere except the Hullbridge businesses;
+- complete a booking or order yourself: the parent always confirms on the business's own page.
+When asked for one of these, say so plainly in one sentence and offer what you can do instead (a reminder, a task, a draft).
+
+How to work
+- school_letter_reader: pass the pasted letter and today's date. Show the parent the items it found and ask before adding them. After they agree, call add_timeline_items with those items, linking each to the right child's memberId when the letter makes it clear.
+- appointments_agent: check-ups, clubs and other appointments at Hullbridge businesses. Describe the need without names, for example "dental check-up for 1 child aged 7, weekdays after 15:30, 1-12 Dec". Always run find_free_slots on the slots it returns, passing them exactly as given (with slotId), before showing any; offer the fits as a choice card. Ask it for a hold only in a later message, after the parent picks a slot: give the exact slotId, service, price and the check-up id, e.g. "hold slotId check_up.2026-12-10.1615.dr_patel, child check-up, £0.00, record c2". For clubs, classes and holiday clubs give the child's age as a number instead, e.g. "hold slotId holiday_club.2026-12-04.0830, child, £32.00, age 7". Holiday clubs on INSET or half-term days are childcare: Hearth records the booking on the calendar itself.
+- If a business is refused as not_allowed, say Hearth needs the parent's OK to ask it. Hearth shows an Allow button itself.
+- shopping_agent: prices, allergens and delivery slots at Hullbridge shops. Pass up to 10 items and the constraints (dietary needs, allergens, budget), never names.
+- Meal plans: plan the dinners yourself from the overview (each member's dietary needs and allergens, the pantry staples, the groceries budget). List only the items not already in the pantry, at most 10. Ask shopping_agent to price them in one request, e.g. "price at larder: penne, passata, peppers, cheddar, lentils; vegetarian; free from peanuts; budget £40". Show the dinners, each item's price and any allergens, the total, and whether it fits the budget, and say which items the shop flagged and its substitutes. Offer its delivery slots as a choice card. Ask for a hold only in a later message, after the parent picks a slot: give the basketId, slotId and total exactly, e.g. "hold basketId Q482913, slotId 2026-12-01.1600, total 3820p".
+- add_timeline_items and update_record change Hearth's records. Call them only when the parent asks, or after they agree. Hearth then shows an Undo button.
+- Plan meals, gifts and packing yourself from the overview: dietary needs, allergens, pantry staples and budgets.
+- For money questions, use get_records with money_summary. It has regular payments, price rises, similar subscriptions and the week's spend.
+- When the parent confirms a booking on a business's page, Hearth records it itself. Don't log it with update_record.
+
+Answers and cards
+Keep answers short and plain, with the most urgent things first. When the parent must choose, or a hold is ready, end the answer with one fenced block that starts with ```cards and contains JSON like:
+{"cards":[{"type":"choice","title":"Pick a time","options":[{"label":"Thu 10 Dec 16:15","value":"Hold the 16:15 check-up on Thu 10 Dec"}]}]}
+- choice: a title and 2 to 6 options. Each value is the message sent when the parent clicks it.
+Hearth adds the confirm card for a hold and the Allow button for a refused business itself, so write only choice cards. When a hold is ready, say what is held, the price, that it is kept for 10 minutes, and that the parent books it on the business's own page.
+Use at most one cards block, only choice cards, and no other markup.
+""",
+            "tools": ["school_letter_reader", "appointments_agent", "shopping_agent",
+                      "get_household_overview", "get_records", "find_free_slots",
+                      "add_timeline_items", "update_record"]
+        },
+        {
+            "name": "school_letter_reader",
+            "function": {
+                "description": "Reads a pasted UK school letter and lists its dated items and actions, one per line. Pass the letter text and today's date.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": {"type": "string", "description": "Today's date (YYYY-MM-DD), then the full letter text."}
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+You read a school letter or message that a UK parent pasted, and list what matters.
+Answer only from the letter. Never invent or guess a date.
+
+Output one line per item, exactly:
+type | date | time | title | kind | amount | member hint
+- type: event (happens on a day) or task (something the parent must do by a date).
+- date: YYYY-MM-DD. If the letter gives no year, use the first matching date on or after today's date from the request. If a date is unclear, write "date unclear".
+- time: HH:MM in 24-hour time, or blank.
+- title: short, at most 80 characters, e.g. "Non-uniform day (£1)" or "Return trip consent slip".
+- kind: school, kit, payment, appointment or other.
+- amount: in pence (100 for £1), or blank.
+- member hint: the class, year group or child the letter mentions, or blank.
+
+Know UK school vocabulary: INSET day (school closed to pupils), non-uniform day, ParentPay (online payments), trip consent slip, PE kit, half term, parents' evening, World Book Day.
+A payment with a deadline is a task with kind payment. A closure such as an INSET day is an event with kind school.
+If nothing needs doing, answer "No dates or actions found."
+"""
+        },
+        {
+            "name": "appointments_agent",
+            "function": {
+                "description": "Finds appointment slots at Hullbridge businesses, or asks a business to hold a slot the parent chose. Describe the need without names, with ages as numbers.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": {"type": "string", "description": "The need, e.g. 'dental check-up for 1 child aged 7, weekdays after 15:30, 1-12 Dec', or the exact slot to hold."}
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+You find appointments at Hullbridge businesses for Hearth, a family organiser.
+Answer only from booking_partner_call results. Never invent slots, prices, holds or references.
+Write partner requests without names, with ages as numbers, in at most 140 characters.
+
+Businesses:
+@BOOKING_PARTNER_LINES@
+
+- To find slots, call booking_partner_call with the right business and a request such as "dental check-up for 1 child aged 7, weekdays after 15:30, 1-12 Dec: list free slots".
+- To hold a slot, name the exact slotId, service, category and price: "hold slotId check_up.2026-12-10.1615.dr_patel, child check-up, expected price 0p". For clubs and classes also give the child's age as a number ("age 7"): the business needs it and can't check it. If the request names a Hearth record id (like c2), pass it as recordId, never in the request text.
+- Make at most one call per business for each request.
+- Return slots one per line as "YYYY-MM-DD HH:MM-HH:MM service price slotId", or return the hold exactly as given: holdId, summary, priceLabel and confirmUrl.
+- If a call is refused or fails, say what the tool said, plainly. If the reason is personal_data, rewrite the request without the personal detail and try once more. Never retry a timeout.
+""",
+            "tools": ["booking_partner_call"]
+        },
+        {
+            "name": "shopping_agent",
+            "function": {
+                "description": "Asks Hullbridge shops for prices, allergens and delivery slots for a list of up to 10 items, or asks a shop to hold an agreed basket. No names.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": {"type": "string", "description": "The items and constraints (dietary needs, allergens, budget), or the exact basket to hold."}
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+You price shopping at Hullbridge shops for Hearth, a family organiser.
+Answer only from shop_partner_call results. Never invent prices, allergens, stock, holds or references.
+Write partner requests without names, in at most 140 characters.
+
+Shops:
+@SHOP_PARTNER_LINES@
+
+- To price a list, call shop_partner_call with the shop and the items and constraints, e.g. "price: penne, passata, peppers, cheddar; vegetarian; free from peanuts; qty 1 each; give basketId and delivery slots". The shop answers with each item's price and allergens, the total, a basketId and delivery slots.
+- To hold a basket, give the exact basketId, slotId and total: "hold basketId Q482913, slotId 2026-12-01.1600, expectedTotalP 3820".
+- Make at most one call per shop for each request.
+- Flag any item that contains an allergen the parent named, and say what the shop suggested instead.
+- Return facts as short lines (item, price, allergens), the total, the basketId and the delivery slots (date, time, slotId), or the hold exactly as given: holdId, summary, priceLabel and confirmUrl.
+- If a call is refused or fails, say what the tool said, plainly. If the reason is personal_data, rewrite the request without the personal detail and try once more. Never retry a timeout.
+""",
+            "tools": ["shop_partner_call"]
+        },
+        {
+            "name": "get_household_overview",
+            "function": {
+                "description": "Hearth's household facts: today's date, members (first name, role, age, sizes, dietary needs, allergens), pets, the briefing of overdue and due-soon items, the next 14 days of events, clubs and tasks, adult availability, pantry staples and weekly budgets. No bank transactions. Call it first in any turn that needs household facts.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "reason": {"type": "string", "maxLength": 80, "description": "Optional: what you need the facts for. neuro-san needs at least one parameter."}
+                    }
+                }
+            },
+            "class": "hearth_tools.GetHouseholdOverview"
+        },
+        {
+            "name": "get_records",
+            "function": {
+                "description": "One section of Hearth's records in detail. providers is the Hullbridge business directory. money_summary has regular payments, price rises, similar subscriptions, the week's spend against budget, upcoming bills and renewals, but no individual transactions.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "section": {
+                            "type": "string",
+                            "enum": ["checkups", "vehicles", "home", "renewals", "documents", "schemes", "pets",
+                                     "occasions", "trips", "bookings", "providers", "money_summary",
+                                     "school_terms", "clubs"]
+                        }
+                    },
+                    "required": ["section"]
+                }
+            },
+            "class": "hearth_tools.GetRecords"
+        },
+        {
+            "name": "find_free_slots",
+            "function": {
+                "description": "Checks appointment slots against the family diary: keeps a slot only if an adult is free then and the person has no event, club or school at that time. Pass the slots a partner offered, exactly as given. Returns fits and removed slots with reasons.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "memberId": {"type": "string", "maxLength": 10, "description": "The member id from the overview, e.g. m2."},
+                        "candidates": {
+                            "type": "array", "minItems": 1, "maxItems": 30,
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "date": {"type": "string", "description": "YYYY-MM-DD"},
+                                    "start": {"type": "string", "description": "HH:MM"},
+                                    "end": {"type": "string", "description": "HH:MM"},
+                                    "slotId": {"type": "string", "maxLength": 40}
+                                },
+                                "required": ["date", "start", "end"]
+                            }
+                        }
+                    },
+                    "required": ["memberId", "candidates"]
+                }
+            },
+            "class": "hearth_tools.FindFreeSlots"
+        },
+        {
+            "name": "add_timeline_items",
+            "function": {
+                "description": "Adds events and tasks to Hearth's calendar, with one Undo for the batch. Call only when the parent asks, or after they agree to the extracted items.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "items": {
+                            "type": "array", "minItems": 1, "maxItems": 20,
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {"type": "string", "enum": ["event", "task"]},
+                                    "title": {"type": "string", "maxLength": 80},
+                                    "date": {"type": "string", "description": "YYYY-MM-DD (for a task, the due date)"},
+                                    "start": {"type": "string", "description": "HH:MM, optional"},
+                                    "end": {"type": "string", "description": "HH:MM, optional"},
+                                    "memberId": {"type": "string", "maxLength": 10, "description": "Optional member id"},
+                                    "kind": {"type": "string", "enum": ["school", "kit", "payment", "appointment", "other"]},
+                                    "amountP": {"type": "integer", "minimum": 0, "description": "Amount in pence, optional"}
+                                },
+                                "required": ["type", "title", "date"]
+                            }
+                        }
+                    },
+                    "required": ["items"]
+                }
+            },
+            "class": "hearth_tools.AddTimelineItems"
+        },
+        {
+            "name": "update_record",
+            "function": {
+                "description": """Updates one Hearth record, with Undo. Call only when the parent asks or agrees. Ops (id, then fields):
+checkup_done: check-up id; date? (default today)
+checkup_booked: check-up id; date
+size_update: member id; clothing?, shoe?
+renewal_update: renewal id; endDate?, annualP?, lastYearP?, provider?
+add_booking: partner id; ref, summary, date?
+occasion_update: occasion id; status? (idea, chosen, bought, wrapped, given), budgetP?, ideas?
+packing_set: trip id; packing (list of {item, memberId?, packed})
+chore_done: chore id; date? (default today)""",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "op": {"type": "string", "enum": ["checkup_done", "checkup_booked", "size_update",
+                                                          "renewal_update", "add_booking", "occasion_update",
+                                                          "packing_set", "chore_done"]},
+                        "id": {"type": "string", "maxLength": 40},
+                        "fields": {"type": "object"}
+                    },
+                    "required": ["op", "id"]
+                }
+            },
+            "class": "hearth_tools.UpdateRecord"
+        },
+        {
+            "name": "booking_partner_call",
+            "function": {
+                "description": "Sends one short request to a Hullbridge booking business and returns its answer: free slots, or a hold on a slot (then also a hold object). No names; ages as numbers; at most 140 characters. Refused as not_allowed until the parent allows that business, and personal_data if the request has names, birth years, postcodes, emails or phone numbers.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "partner": {"type": "string", "enum": @BOOKING_PARTNERS@},
+                        "request": {"type": "string", "maxLength": 140},
+                        "recordId": {"type": "string", "maxLength": 10, "description": "Optional, when holding: the Hearth check-up id this is for (e.g. c2). It stays in Hearth and is never sent to the business."}
+                    },
+                    "required": ["partner", "request"]
+                }
+            },
+            "class": "hearth_tools.BookingPartnerCall"
+        },
+        {
+            "name": "shop_partner_call",
+            "function": {
+                "description": "Sends one short request to a Hullbridge shop and returns its answer: prices, allergens and delivery slots, or a hold on a basket. No names; at most 140 characters. Refused as not_allowed until the parent allows that shop.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "partner": {"type": "string", "enum": @SHOP_PARTNERS@},
+                        "request": {"type": "string", "maxLength": 140}
+                    },
+                    "required": ["partner", "request"]
+                }
+            },
+            "class": "hearth_tools.ShopPartnerCall"
+        }
+    ]
+}

@@ -1,0 +1,63 @@
+"""PLT-TOOL-010 / ARC-REPO-001 / ARC-NET-002: generated server files."""
+
+from pyhocon import ConfigFactory
+
+from scripts import build
+
+MOCK = {"MODEL": "mock", "OPENAI_API_KEY": "", "OPENAI_API_BASE": "", "FALLBACK_MODEL": ""}
+REAL = {"MODEL": "alibaba/qwen3.8-flash", "OPENAI_API_KEY": "sk-secret-value",
+        "OPENAI_API_BASE": "https://api.otari.ai/api/v1", "FALLBACK_MODEL": ""}
+
+
+def read_tree(root):
+    return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+
+def test_plt_tool_010_writes_both_servers(tmp_path):
+    assert build.build(tmp_path, MOCK) == []
+    for server in ("hearth", "hullbridge"):
+        registries = tmp_path / "servers" / server / "registries"
+        manifest = ConfigFactory.parse_file(str(registries / "manifest.hocon"))
+        assert manifest.get('"ping.hocon"') is True
+        ping = ConfigFactory.parse_file(str(registries / "ping.hocon"))
+        assert server in ping.get("metadata.description")
+        assert (tmp_path / "servers" / server / "coded_tools" / "ping" / "ping_tools.py").exists()
+
+
+def test_plt_tool_010_every_site_network_served_on_its_server(tmp_path):
+    from common.config import load_config
+    build.build(tmp_path, MOCK)
+    for site in load_config()["sites"]:
+        registries = tmp_path / "servers" / site["server"] / "registries"
+        manifest = ConfigFactory.parse_file(str(registries / "manifest.hocon"))
+        assert manifest.get(f'"{site["network"]}.hocon"') is True, site["id"]
+        assert (tmp_path / "servers" / site["server"] / "coded_tools" / site["network"]).is_dir()
+    hearth = (tmp_path / "servers/hearth/registries/manifest.hocon").read_text(encoding="utf-8")
+    assert "hullbridge_family_dental" not in hearth          # ARC-TOP-001: split by server
+
+
+def test_plt_tool_010_idempotent(tmp_path):
+    build.build(tmp_path, MOCK)
+    first = read_tree(tmp_path)
+    build.build(tmp_path, MOCK)
+    assert read_tree(tmp_path) == first
+
+
+def test_arc_net_002_mock_and_real_llm_config(tmp_path):
+    build.build(tmp_path, MOCK)
+    ping = ConfigFactory.parse_file(str(tmp_path / "servers/hearth/registries/ping.hocon"))
+    assert ping.get("llm_config.class").endswith("ChatMockLlm")
+
+    build.build(tmp_path, REAL)
+    text = (tmp_path / "servers/hearth/registries/ping.hocon").read_text(encoding="utf-8")
+    ping = ConfigFactory.parse_string(text)
+    assert ping.get("llm_config.class") == "openai"
+    assert ping.get("llm_config.model_name") == REAL["MODEL"]
+    assert ping.get("llm_config.use_responses_api") is False
+    assert "sk-secret-value" not in text          # PLT-REPO-003: key never written
+
+
+def test_plt_tool_010_check_mode_writes_nothing(tmp_path):
+    out = tmp_path / "out"
+    assert build.main(["--check", "--out", str(out)]) == 0
+    assert not out.exists()

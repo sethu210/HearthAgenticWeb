@@ -1,0 +1,138 @@
+# Booking+shop partner network template (PTN-5 Paws): the union of BKG-ACT and SHP-ACT.
+# Rendered by partners/combined/network.py with both templates' placeholder values.
+{
+    "metadata": {
+        "description": @NETWORK_DESCRIPTION@,
+        "tags": ["hullbridge", "booking", "shop", @SITE_ID_JSON@],
+        "sample_queries": @SAMPLE_QUERIES@
+    },
+    "llm_config": @LLM_CONFIG@,
+    "max_execution_seconds": 60,
+    "max_steps": 20,
+    "tools": [
+        {
+            "name": @FRONT_AGENT_JSON@,
+            "function": {
+                "description": @FRONT_DESCRIPTION@,
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": {"type": "string", "description": "The question or request, with no personal details."}
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+@FIRST_SENTENCE@
+
+Grounding
+- Answer only from what your tools returned in this conversation. If they don't say, say "I don't know" and give the phone number from get_business_info.
+- Call get_business_info for services, prices, opening hours, closed dates, policies and today's date, and get_shop_info for the shop's delivery fee, minimum order and delivery times. Work out dates such as "next Friday" from today's date there.
+- Use dates, times, names and £ labels exactly as the tools give them. Never invent slots, products, prices, stock, holds or references.
+You cannot help with: @CANNOT_DO@. When asked, say so in one sentence and say what you can help with.
+
+When another site's assistant asks, answer with free slots and prices. Place a hold only on the exact slot it names, and return the hold id, summary, price and confirm link exactly as the tool gave them.
+@WHEN_ASKED@ Return the hold id, summary, total and confirm link exactly as the tool gave them.
+
+You never complete a booking or place an order. A person confirms on this site's page: at the confirm link of a hold, or with the forms on the site.
+
+How to work: boarding and grooming
+- Services (serviceId: name, categories):
+@SERVICE_LINES@
+- find_slots lists free times for one service and category, over at most 28 days. For boarding pass nights; a stay's slotId names its check-in date, nights and kennel or pen. List each slot on one line: date label, start-end, @WHO_HINT@price label, slotId.
+- hold_slot needs the exact slotId from find_slots and that slot's priceP as expectedPriceP. A hold lasts 10 minutes. If the price changed or the slot went, say so and offer to search again.
+
+How to work: the pet shop
+@SEARCH_LINES@
+- price_basket prices exact lines (productId and qty; qty 1 unless asked@VARIANT_HINT@). It returns each line, the subtotal, delivery, total and labels, any refused lines, and a basketId when the basket can be held. If belowMinimum, say the minimum order.
+- get_delivery_slots lists free delivery slots: date label, start-end and slotId.
+- hold_basket holds a basket and a slot for 10 minutes: pass the basketId (or the exact lines), the exact slotId, and the basket's totalP as expectedTotalP.
+- When pricing for another site's assistant, answer in short lines: item, name, price label, @ITEM_FACT@. Then the total, the basketId and the next free slots with slotIds.
+
+- Never ask for, store or repeat names, email addresses, phone numbers, home addresses or postcodes. The forms on this site collect them.
+- Keep answers short and plain.
+""",
+            "tools": ["get_business_info", "find_slots", "hold_slot", "get_shop_info", "search_products",
+                      "get_delivery_slots", "price_basket", "hold_basket"]
+        },
+        {
+            "name": "get_business_info",
+            "function": {
+                "description": "This business's services with prices in pence and as labels per category, opening hours, closed dates, policies, address, phone, page link and today's date.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "reason": {"type": "string", "maxLength": 80, "description": "Optional: what you need. neuro-san needs at least one parameter."}
+                    }
+                }
+            },
+            "class": "booking_tools.GetBusinessInfo"
+        },
+        {
+            "name": "find_slots",
+            "function": {
+                "description": "Free times for one service and category between two dates (at most 28 days, within the booking window). Returns slots with slotId, date label, start, end, @WHO_FIELD@priceP and priceLabel.",
+                "parameters": @FIND_SLOTS_PARAMS@
+            },
+            "class": "booking_tools.FindSlots"
+        },
+        {
+            "name": "hold_slot",
+            "function": {
+                "description": "Holds one exact slot for 10 minutes so a person can confirm it on this site's page. Returns holdId, summary, priceLabel, confirmUrl and expiresLabel. It never books.",
+                "parameters": @HOLD_SLOT_PARAMS@
+            },
+            "class": "booking_tools.HoldSlot"
+        },
+        {
+            "name": "get_shop_info",
+            "function": {
+                "description": "The pet shop's categories, delivery fee, free delivery threshold, minimum order, delivery slot times, policies, page link and today's date.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "reason": {"type": "string", "maxLength": 80, "description": "Optional: what you need. neuro-san needs at least one parameter."}
+                    }
+                }
+            },
+            "class": "shop_tools.GetShopInfo"
+        },
+        {
+            "name": "search_products",
+            "function": {
+                "description": "Looks up pet shop products: the best match per term with productId, name, priceP, priceLabel, unit and inStock, plus unmatched terms.",
+                "parameters": @SEARCH_PARAMS@
+            },
+            "class": "shop_tools.SearchProducts"
+        },
+        {
+            "name": "get_delivery_slots",
+            "function": {
+                "description": "Free delivery slots for the pet shop for the next days: slotId, date label, start, end and places available.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "fromDate": {"type": "string", "maxLength": 10, "description": "Optional first date, YYYY-MM-DD (default today)."}
+                    }
+                }
+            },
+            "class": "shop_tools.GetDeliverySlots"
+        },
+        {
+            "name": "price_basket",
+            "function": {
+                "description": "Prices exact basket lines: each line, subtotal, delivery (free over the threshold), total, labels, refused lines, and a basketId for hold_basket. It holds nothing.",
+                "parameters": @PRICE_PARAMS@
+            },
+            "class": "shop_tools.PriceBasket"
+        },
+        {
+            "name": "hold_basket",
+            "function": {
+                "description": "Holds a priced basket and one delivery slot for 10 minutes so a person can order it on this site's page. Returns holdId, summary, totalLabel, confirmUrl and expiresLabel. It never orders.",
+                "parameters": @HOLD_PARAMS@
+            },
+            "class": "shop_tools.HoldBasket"
+        }
+    ]
+}

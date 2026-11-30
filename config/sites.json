@@ -1,0 +1,155 @@
+{
+  "host": "127.0.0.1",
+  "servers": {
+    "hearth": {
+      "port": 8200
+    },
+    "hullbridge": {
+      "port": 8300
+    }
+  },
+  "sites": [
+    {
+      "id": "hearth",
+      "kind": "hub",
+      "name": "Hearth",
+      "tier": "mvp",
+      "port": 8080,
+      "server": "hearth",
+      "network": "hearth_family_hub",
+      "frontAgent": "hearth_assistant"
+    },
+    {
+      "id": "dental",
+      "kind": "booking",
+      "name": "Hullbridge Family Dental",
+      "tier": "mvp",
+      "port": 8101,
+      "server": "hullbridge",
+      "network": "hullbridge_family_dental",
+      "frontAgent": "hullbridge_dental_assistant",
+      "refPrefix": "HFD",
+      "phone": "01632 960101"
+    },
+    {
+      "id": "larder",
+      "kind": "shop",
+      "name": "Hullbridge Larder",
+      "tier": "mvp",
+      "port": 8102,
+      "server": "hullbridge",
+      "network": "hullbridge_larder",
+      "frontAgent": "hullbridge_larder_assistant",
+      "refPrefix": "HLA",
+      "phone": "01632 960102"
+    },
+    {
+      "id": "leisure",
+      "kind": "booking",
+      "name": "Hullbridge Leisure",
+      "tier": "tier2",
+      "port": 8103,
+      "server": "hullbridge",
+      "network": "hullbridge_leisure",
+      "frontAgent": "hullbridge_leisure_assistant",
+      "refPrefix": "HLE",
+      "phone": "01632 960103"
+    },
+    {
+      "id": "outfitters",
+      "kind": "shop",
+      "name": "Hullbridge Outfitters",
+      "tier": "tier2",
+      "port": 8104,
+      "server": "hullbridge",
+      "network": "hullbridge_outfitters",
+      "frontAgent": "hullbridge_outfitters_assistant",
+      "refPrefix": "HOU",
+      "phone": "01632 960104"
+    },
+    {
+      "id": "paws",
+      "kind": "booking+shop",
+      "name": "Hullbridge Paws",
+      "tier": "tier2",
+      "port": 8105,
+      "server": "hullbridge",
+      "network": "hullbridge_paws",
+      "frontAgent": "hullbridge_paws_assistant",
+      "refPrefix": "HPA",
+      "phone": "01632 960105"
+    },
+    {
+      "id": "littlenest",
+      "kind": "booking",
+      "name": "Little Nest Childcare",
+      "tier": "tier3",
+      "port": 8106,
+      "server": "hullbridge",
+      "network": "little_nest_childcare",
+      "frontAgent": "little_nest_assistant",
+      "refPrefix": "LNC",
+      "phone": "01632 960106"
+    },
+    {
+      "id": "motors",
+      "kind": "booking",
+      "name": "Hullbridge Motors",
+      "tier": "tier3",
+      "port": 8107,
+      "server": "hullbridge",
+      "network": "hullbridge_motors",
+      "frontAgent": "hullbridge_motors_assistant",
+      "refPrefix": "HMO",
+      "phone": "01632 960107"
+    },
+    {
+      "id": "homeservices",
+      "kind": "booking",
+      "name": "Hullbridge Home Services",
+      "tier": "tier3",
+      "port": 8108,
+      "server": "hullbridge",
+      "network": "hullbridge_home_services",
+      "frontAgent": "hullbridge_home_assistant",
+      "refPrefix": "HHS",
+      "phone": "01632 960108"
+    },
+    {
+      "id": "eyecare",
+      "kind": "booking",
+      "name": "Hullbridge Eyecare",
+      "tier": "tier3",
+      "port": 8109,
+      "server": "hullbridge",
+      "network": "hullbridge_eyecare",
+      "frontAgent": "hullbridge_eyecare_assistant",
+      "refPrefix": "HEY",
+      "phone": "01632 960109"
+    },
+    {
+      "id": "cuts",
+      "kind": "booking",
+      "name": "Hullbridge Cuts",
+      "tier": "tier3",
+      "port": 8110,
+      "server": "hullbridge",
+      "network": "hullbridge_cuts",
+      "frontAgent": "hullbridge_cuts_assistant",
+      "refPrefix": "HCU",
+      "phone": "01632 960110"
+    },
+    {
+      "id": "cottages",
+      "kind": "booking",
+      "name": "Hullbridge Cottages",
+      "tier": "tier3",
+      "port": 8111,
+      "server": "hullbridge",
+      "network": "hullbridge_cottages",
+      "frontAgent": "hullbridge_cottages_assistant",
+      "refPrefix": "HCO",
+      "phone": "01632 960111"
+    }
+  ]
+}

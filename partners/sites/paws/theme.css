@@ -1,0 +1,11 @@
+/* Hullbridge Paws theme (PTN-5). White on #7a3e12 is 8.3:1 (PLT-A11Y-001). */
+:root {
+  --primary: #7a3e12;
+  --on-primary: #ffffff;
+  --bg: #fbf7f2;
+  --surface: #ffffff;
+  --text: #2a1d12;
+  --muted: #5f5145;
+  --border: #e3d5c6;
+  --accent-soft: #f5ebe0;
+}

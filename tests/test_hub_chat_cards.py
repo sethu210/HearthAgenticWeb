@@ -1,0 +1,114 @@
+"""HUB-CHAT-002 / ARC-CHAT-002: card parsing and validation; HUB-OPS-003 changes event."""
+
+import json
+
+import httpx
+from fastapi.testclient import TestClient
+
+from common.cards import extract_cards, partner_directory
+from common.config import load_config
+from hearth import ops
+from hearth.gateway import create_app
+from hearth.store import Store
+
+PARTNERS = partner_directory(load_config())
+ORIGIN = "http://127.0.0.1:8080"
+
+
+def answer(cards_json: str, text: str = "Here are the times.") -> str:
+    return f"{text}\n```cards\n{cards_json}\n```"
+
+
+def test_hub_chat_002_choice_card_parsed_and_block_removed():
+    text, cards = extract_cards(answer(json.dumps({"cards": [{"type": "choice", "title": "Pick a time", "options": [
+        {"label": "Thu 10 Dec 16:15", "value": "Hold the 16:15 slot"}]}]})), PARTNERS)
+    assert text == "Here are the times."
+    assert cards == [{"type": "choice", "title": "Pick a time",
+                      "options": [{"label": "Thu 10 Dec 16:15", "value": "Hold the 16:15 slot"}]}]
+
+
+def test_hub_chat_002_confirm_url_must_be_partner_origin():
+    good = {"type": "confirm", "partner": "dental", "holdId": "H1", "summary": "Check-up Thu 10 Dec 16:15",
+            "priceLabel": "£0.00", "confirmUrl": "http://127.0.0.1:8101/confirm?hold=H1"}
+    _, cards = extract_cards(answer(json.dumps({"cards": [good]})), PARTNERS)
+    assert cards[0]["partnerName"] == "Hullbridge Family Dental"
+    for url in ("http://127.0.0.1:8102/confirm?hold=H1",          # another partner
+                "https://evil.example/confirm?hold=H1",
+                "http://127.0.0.1:8101.evil.example/x",
+                "javascript:alert(1)"):
+        _, cards = extract_cards(answer(json.dumps({"cards": [{**good, "confirmUrl": url}]})), PARTNERS)
+        assert cards == [], url
+
+
+def test_hub_chat_002_invalid_cards_dropped():
+    raw = {"cards": [
+        {"type": "allow", "partner": "dental"},
+        {"type": "allow", "partner": "hearth"},                    # the hub isn't a partner
+        {"type": "html", "body": "<script>"},
+        {"type": "choice", "title": "x", "options": []},
+        {"type": "choice", "title": "x", "options": [{"label": "a"}]},
+    ]}
+    _, cards = extract_cards(answer(json.dumps(raw)), PARTNERS)
+    assert cards == [{"type": "allow", "partner": "dental", "partnerName": "Hullbridge Family Dental"}]
+    text, cards = extract_cards(answer("{not json"), PARTNERS)
+    assert cards == [] and text == "Here are the times."
+    assert extract_cards("No cards here.", PARTNERS) == ("No cards here.", [])
+
+
+def ndjson(*messages) -> bytes:
+    return "".join(json.dumps({"response": m}) + "\n" for m in messages).encode()
+
+
+def test_hub_ops_003_gateway_reports_assistant_writes(tmp_path):
+    store = Store(tmp_path / "chat.db")
+    ops.load_demo(store, "default")
+
+    def fake_server(request: httpx.Request) -> httpx.Response:
+        sly = json.loads(request.content)["sly_data"]
+        assert sly["household_id"] == "default" and sly["allowed_partners"] == [] and sly["turn_id"]
+        ops.add_timeline_items(store, "default", [{"type": "task", "title": "Consent slip", "date": "2026-12-02"}])
+        body = ndjson({"type": "AGENT_FRAMEWORK", "text": answer(json.dumps({"cards": [{"type": "choice", "title": "Anything else?", "options": [{"label": "No", "value": "No thanks"}]}]}), "Added it."), "chat_context": {"x": 1}})
+        return httpx.Response(200, content=body, headers={"content-type": "application/json-lines"})
+
+    client = TestClient(create_app(db_path=tmp_path / "chat.db", watch=False, transport=httpx.MockTransport(fake_server)),
+                        base_url=ORIGIN)
+    response = client.post("/api/chat", json={"text": "add it", "sessionId": "session-1234"}, headers={"Origin": ORIGIN})
+    events = [(block.split("\n")[0][7:], json.loads(block.split("\n")[1][6:]))
+              for block in response.text.strip().split("\n\n")]
+    assert events[0] == ("changes", {"items": [{"undoId": "u1", "label": "Added 1 item"}]})
+    assert events[1] == ("answer", {"text": "Added it.", "cards": [
+        {"type": "choice", "title": "Anything else?", "options": [{"label": "No", "value": "No thanks"}]}]})
+
+
+def test_arc_hitl_002_gateway_adds_confirm_and_allow_cards_from_relay(tmp_path):
+    """T-403: cards come from what the relay recorded in this turn, not from model text."""
+    store = Store(tmp_path / "chat.db")
+    ops.load_demo(store, "default")
+    real = "ab" * 16
+
+    def fake_server(request: httpx.Request) -> httpx.Response:
+        turn = json.loads(request.content)["sly_data"]["turn_id"]
+        store.add_watch({"holdId": real, "householdId": "default", "partner": "dental", "turnId": turn,
+                         "summary": "Check-up, Child (under 18): Thu 10 Dec 2026 16:15–16:35", "priceLabel": "£0.00",
+                         "confirmUrl": f"http://127.0.0.1:8101/confirm?hold={real}", "dateIso": "2026-12-10"})
+        ops.append_receipt(store, "default", {"partner": "leisure", "requestText": "swim", "outcome": "refused",
+                                              "reason": "not_allowed", "turn": turn})
+        ops.append_receipt(store, "default", {"partner": "motors", "requestText": "mot", "outcome": "refused",
+                                              "reason": "not_allowed", "turn": "an-older-turn"})
+        stale = {"type": "confirm", "partner": "dental", "holdId": "cd" * 16, "summary": "made up",
+                 "priceLabel": "£1.00", "confirmUrl": "http://127.0.0.1:8101/confirm?hold=" + "cd" * 16}
+        body = ndjson({"type": "AGENT_FRAMEWORK", "text": answer(json.dumps({"cards": [stale]}), "Held it.")})
+        return httpx.Response(200, content=body, headers={"content-type": "application/json-lines"})
+
+    client = TestClient(create_app(db_path=tmp_path / "chat.db", watch=False,
+                                   transport=httpx.MockTransport(fake_server)), base_url=ORIGIN)
+    response = client.post("/api/chat", json={"text": "hold it", "sessionId": "session-1234"}, headers={"Origin": ORIGIN})
+    events = [(block.split("\n")[0][7:], json.loads(block.split("\n")[1][6:]))
+              for block in response.text.strip().split("\n\n")]
+    cards = next(d for e, d in events if e == "answer")["cards"]
+    assert cards == [
+        {"type": "confirm", "partner": "dental", "holdId": real, "partnerName": "Hullbridge Family Dental",
+         "summary": "Check-up, Child (under 18): Thu 10 Dec 2026 16:15–16:35", "priceLabel": "£0.00",
+         "confirmUrl": f"http://127.0.0.1:8101/confirm?hold={real}"},
+        {"type": "allow", "partner": "leisure", "partnerName": "Hullbridge Leisure"},
+    ]

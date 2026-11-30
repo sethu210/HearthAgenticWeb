@@ -1,0 +1,99 @@
+{
+  "id": "leisure",
+  "name": "Hullbridge Leisure",
+  "tagline": "Swimming, football and holiday clubs for Hullbridge families",
+  "businessKind": "leisure centre",
+  "slotKind": "session",
+  "address": "Fictional address, Hullbridge",
+  "phone": "01632 960103",
+  "email": "bookings@leisure.example",
+  "demoNote": "Demo prices. This leisure centre is fictional.",
+  "hours": [
+    { "weekday": "Mon", "open": "07:00", "close": "21:00" },
+    { "weekday": "Tue", "open": "07:00", "close": "21:00" },
+    { "weekday": "Wed", "open": "07:00", "close": "21:00" },
+    { "weekday": "Thu", "open": "07:00", "close": "21:00" },
+    { "weekday": "Fri", "open": "07:00", "close": "21:00" },
+    { "weekday": "Sat", "open": "08:00", "close": "18:00" },
+    { "weekday": "Sun", "open": "09:00", "close": "17:00" }
+  ],
+  "closedDates": ["2026-12-25", "2027-01-01"],
+  "categories": [
+    { "id": "child", "label": "Child" },
+    { "id": "family", "label": "Family" }
+  ],
+  "services": [
+    {
+      "id": "holiday_club", "name": "Holiday Club", "pricesP": { "child": 3200 }, "categories": ["child"],
+      "childcare": true,
+      "session": {
+        "capacity": 20, "ageMin": 4, "ageMax": 11, "onDates": "demo_school_closures",
+        "sessions": [
+          { "weekday": "Mon", "start": "08:30", "end": "16:30" },
+          { "weekday": "Tue", "start": "08:30", "end": "16:30" },
+          { "weekday": "Wed", "start": "08:30", "end": "16:30" },
+          { "weekday": "Thu", "start": "08:30", "end": "16:30" },
+          { "weekday": "Fri", "start": "08:30", "end": "16:30" }
+        ]
+      },
+      "notes": "Runs on Hullbridge school INSET and half-term days, ages 4 to 11. Bring a packed lunch."
+    },
+    {
+      "id": "swim_stage_1", "name": "Swimming lessons, stage 1", "pricesP": { "child": 6500 }, "categories": ["child"],
+      "session": { "capacity": 8, "courseWeeks": 10, "ageMin": 4, "ageMax": 11,
+                   "sessions": [{ "weekday": "Sat", "start": "09:00", "end": "09:40" }] },
+      "notes": "A 10-week course: all ten Saturday lessons are booked together."
+    },
+    {
+      "id": "swim_stage_2", "name": "Swimming lessons, stage 2", "pricesP": { "child": 6500 }, "categories": ["child"],
+      "session": { "capacity": 8, "courseWeeks": 10, "ageMin": 4, "ageMax": 11,
+                   "sessions": [{ "weekday": "Sat", "start": "09:45", "end": "10:25" }] },
+      "notes": "A 10-week course: all ten Saturday lessons are booked together."
+    },
+    {
+      "id": "swim_stage_3", "name": "Swimming lessons, stage 3", "pricesP": { "child": 6500 }, "categories": ["child"],
+      "session": { "capacity": 8, "courseWeeks": 10, "ageMin": 5, "ageMax": 11,
+                   "sessions": [{ "weekday": "Sat", "start": "10:30", "end": "11:10" }] },
+      "notes": "A 10-week course: all ten Saturday lessons are booked together."
+    },
+    {
+      "id": "swim_stage_4", "name": "Swimming lessons, stage 4", "pricesP": { "child": 6500 }, "categories": ["child"],
+      "session": { "capacity": 8, "courseWeeks": 10, "ageMin": 6, "ageMax": 11,
+                   "sessions": [{ "weekday": "Sat", "start": "11:15", "end": "11:55" }] },
+      "notes": "A 10-week course: all ten Saturday lessons are booked together."
+    },
+    {
+      "id": "swim_stage_5", "name": "Swimming lessons, stage 5", "pricesP": { "child": 6500 }, "categories": ["child"],
+      "session": { "capacity": 8, "courseWeeks": 10, "ageMin": 7, "ageMax": 11,
+                   "sessions": [{ "weekday": "Sat", "start": "12:00", "end": "12:40" }] },
+      "notes": "A 10-week course: all ten Saturday lessons are booked together."
+    },
+    {
+      "id": "junior_football", "name": "Junior football", "pricesP": { "child": 500 }, "categories": ["child"],
+      "session": { "capacity": 16, "ageMin": 5, "ageMax": 11,
+                   "sessions": [{ "weekday": "Wed", "start": "17:00", "end": "18:00" }] },
+      "notes": "Bring shin pads and a water bottle."
+    },
+    {
+      "id": "family_swim", "name": "Family swim", "pricesP": { "family": 900 }, "categories": ["family"],
+      "session": { "capacity": 15, "sessions": [{ "weekday": "Sun", "start": "14:00", "end": "15:30" }] },
+      "notes": "One price for up to 2 adults and 3 children."
+    }
+  ],
+  "resources": [],
+  "policies": [
+    { "title": "Ages", "text": "Holiday Club is for ages 4 to 11, and each class has its own ages. We can't check ages online, so please give the child's age when you book." },
+    { "title": "Swimming courses", "text": "A course is 10 weekly lessons. Missed lessons can't be refunded or moved." },
+    { "title": "Cancellations", "text": "Cancel up to 48 hours before for a full refund. This is a demo site: nothing is charged." }
+  ],
+  "rules": { "bookAheadDays": 60, "minNoticeHours": 12, "maxPerBooking": 1 },
+  "cannotDo": ["gym memberships", "birthday party hire", "private lessons"],
+  "sampleQueries": [
+    "When does the holiday club run, and what does it cost?",
+    "Are there places in swimming stage 2 on Saturday mornings for a child aged 6?",
+    "Is there junior football on Wednesdays for a child aged 8?",
+    "Hold a holiday club place on the next INSET day for a child aged 7.",
+    "Can I book a birthday party?"
+  ],
+  "seedBusyRate": 0.3
+}

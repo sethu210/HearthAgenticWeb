@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{NAME}}</title>
+  <link rel="stylesheet" href="/common/base.css">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/common/partner.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="demo-banner" role="note">{{BANNER}}</div>
+  <header class="site-header hero">
+    <h1>{{NAME}}</h1>
+    <p>{{TAGLINE}}</p>
+    <nav aria-label="On this page" class="hero-nav">
+      <a href="#shop-title">Shop</a> <a href="#basket-title">Basket</a> <a href="#delivery-title">Delivery</a>
+      <a href="#find-title">Find my order</a> <a href="#ask-title">Ask us</a>{{OTHER_NAV}}
+    </nav>
+  </header>
+  <main id="main">
+    <p id="load-error" class="form-error" role="alert" hidden>This page couldn't load its details. Please refresh, or call us on {{PHONE}}.</p>
+
+    <section class="card" aria-labelledby="shop-title">
+      <h2 id="shop-title">Shop</h2>
+      <form id="search-form" class="grid-form" novalidate>
+        <label>Search <input id="terms" name="terms" type="search" maxlength="40" placeholder="e.g. pasta"></label>
+        <label>Category <select id="category" name="category"><option value="">All categories</option></select></label>
+        <div class="filters span-all">
+          <fieldset id="tags"><legend>Dietary</legend></fieldset>
+          <details>
+            <summary>Free from (allergens)</summary>
+            <fieldset id="free-from"><legend class="visually-hidden">Free from</legend></fieldset>
+            <p class="muted">"Free from" also leaves out products that may contain the allergen.</p>
+          </details>
+        </div>
+        <div class="form-actions span-all"><button type="submit" class="button">Show products</button></div>
+      </form>
+      <p id="search-status" class="status-line" role="status" aria-live="polite"></p>
+      <div id="products" class="products"></div>
+      <p id="demo-note" class="muted" hidden></p>
+    </section>
+
+    <section class="card" aria-labelledby="basket-title">
+      <h2 id="basket-title" tabindex="-1">Basket</h2>
+      <div id="basket"><p class="muted">Your basket is empty.</p></div>
+      <div id="totals"></div>
+      <p id="basket-status" class="status-line" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="delivery-title">
+      <h2 id="delivery-title">Delivery and checkout</h2>
+      <p id="delivery-terms" class="muted"></p>
+      <fieldset class="slot-list">
+        <legend>Pick a delivery slot</legend>
+        <div id="slots"><p class="muted">Loading slots…</p></div>
+      </fieldset>
+      <form id="checkout-form" class="grid-form" novalidate>
+        <h3 class="span-all">Delivery details</h3>
+        <label>Full name <input name="name" autocomplete="name" maxlength="60" required></label>
+        <label>Address line <input name="address" autocomplete="address-line1" maxlength="100" required></label>
+        <label>Postcode <input name="postcode" autocomplete="postal-code" maxlength="8" required></label>
+        <label>Phone <span class="muted">(optional)</span> <input name="phone" type="tel" autocomplete="tel" maxlength="20"></label>
+        <label class="span-all">Delivery notes <span class="muted">(optional, up to 200 characters)</span>
+          <textarea name="notes" maxlength="200" rows="2"></textarea></label>
+        <label id="gift-field" class="check span-all" hidden><input type="checkbox" name="giftWrap"> Gift wrap <span id="gift-price"></span></label>
+        <p class="muted span-all">No card details: this is a demo shop and nothing is charged.</p>
+        <p class="form-error span-all" role="alert" data-error></p>
+        <div class="form-actions span-all"><button type="submit" class="button">Place order</button></div>
+      </form>
+      <div id="ordered" class="success" role="status" tabindex="-1" hidden></div>
+    </section>
+
+    <section class="card" aria-labelledby="policies-title">
+      <h2 id="policies-title">Policies</h2>
+      <div id="policies"></div>
+      <p id="contact" class="muted"></p>
+    </section>
+
+    <section class="card" aria-labelledby="find-title">
+      <h2 id="find-title">Find my order</h2>
+      <form id="find-form" class="grid-form" novalidate>
+        <label>Order number <input name="orderNo" autocomplete="off" maxlength="12" placeholder="e.g. HLA-12345" required></label>
+        <label>Postcode <input name="postcode" autocomplete="postal-code" maxlength="8" required></label>
+        <div class="form-actions"><button type="submit" class="button">Find order</button></div>
+      </form>
+      <div id="found" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="ask-title">
+      <h2 id="ask-title">Ask {{NAME}}</h2>
+      <p id="assistant-status" class="status" role="status">Checking the assistant…</p>
+      <div data-chat data-placeholder="Ask about products, allergens or delivery"
+           data-greeting="Hello! I can tell you about our products, prices, allergens and delivery slots. To order, use the basket and checkout above."></div>
+      <p class="muted">Your messages, and the site data the assistant reads, are sent to the AI provider this site uses
+        (<span data-provider-host>unknown</span>). Please don't type names, addresses or contact details in the chat.</p>
+    </section>
+  </main>
+  <script type="module" src="{{ASSETS}}/shop.js"></script>
+  <script type="module" src="/common/chat.js"></script>
+</body>
+</html>

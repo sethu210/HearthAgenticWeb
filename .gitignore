@@ -1,0 +1,18 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated
+build/
+data/
+logs/
+*.log
+
+# Secrets
+.env
+!.env.example
+
+# Personal planning note (contains contact details)
+Idea.txt

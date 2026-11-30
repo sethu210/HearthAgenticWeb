@@ -1,0 +1,83 @@
+/* Partner site template styles (booking and shop). Colours come from base.css tokens, overridden by /theme.css. */
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 16px; top: 8px; background: var(--surface); padding: 8px 12px; z-index: 10; }
+
+.hero { padding: 24px 16px; }
+.hero h1, .hero p, .hero-nav { max-width: 960px; margin-left: auto; margin-right: auto; }
+.hero-nav { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; }
+.hero-nav a { color: var(--on-primary); }
+.hero-nav a:focus-visible { outline-color: var(--on-primary); }
+
+h3 { margin: 0.5em 0 0.25em; font-size: 1.05rem; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.prices td { white-space: nowrap; }
+.service-note { display: block; font-weight: normal; color: var(--muted); font-size: 0.85rem; }
+.hours { max-width: 320px; }
+
+.two-col { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .two-col { grid-template-columns: 1fr 1.4fr; } }
+.policy p { margin: 0 0 8px; }
+
+.grid-form { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 8px 0; }
+@media (min-width: 640px) { .grid-form { grid-template-columns: 1fr 1fr; } }
+.grid-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.grid-form label .muted { font-weight: normal; }
+.span-all { grid-column: 1 / -1; }
+input, select, textarea { font: inherit; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); min-height: 44px; }
+input[aria-invalid="true"] { border-color: var(--error); outline: 2px solid var(--error); }
+.form-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.form-error { color: var(--error); margin: 0; min-height: 1em; }
+
+.button { font: inherit; font-weight: 600; padding: 10px 18px; border: 2px solid var(--primary); border-radius: var(--radius);
+  background: var(--primary); color: var(--on-primary); cursor: pointer; min-height: 44px; }
+.button:disabled { opacity: 0.6; cursor: wait; }
+.button-quiet { background: var(--surface); color: var(--primary); }
+.button-danger { background: var(--error); border-color: var(--error); color: #fff; }
+
+.status-line { min-height: 1.5em; color: var(--muted); }
+.slot-list { border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 12px; margin: 8px 0; }
+.slot-list legend { font-weight: 600; padding: 0 4px; }
+#slots { display: grid; gap: 4px; max-height: 360px; overflow-y: auto; }
+.slot { display: flex; gap: 8px; align-items: center; padding: 4px; border-radius: 6px; }
+.slot:hover { background: var(--accent-soft, #f1ebe6); }
+.slot input { min-height: auto; width: 20px; height: 20px; }
+.chosen { font-weight: 600; }
+
+.success, .notice { background: var(--accent-soft, #f1ebe6); border-radius: var(--radius); padding: 12px 16px; }
+.ref { font-size: 1.2rem; letter-spacing: 0.05em; }
+
+.hold { display: grid; gap: 4px 16px; grid-template-columns: max-content 1fr; margin: 8px 0; }
+.hold .row { display: contents; }
+.hold dt { font-weight: 600; }
+.hold dd { margin: 0; }
+.countdown { font-weight: 600; }
+
+.status { font-size: 0.9rem; margin: 0 0 8px; }
+.status-up { color: #1d6b2f; }
+.status-down { color: var(--muted); }
+
+dialog { border: 1px solid var(--border); border-radius: var(--radius); max-width: 440px; }
+dialog::backdrop { background: rgb(0 0 0 / 40%); }
+
+/* Shop template (SHP-PAGE-001/002) */
+.filters { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0; }
+.filters fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 12px 8px; }
+.filters legend { font-weight: 600; padding: 0 4px; }
+.check { display: inline-flex; gap: 6px; align-items: center; margin-right: 12px; font-weight: normal; }
+.check input { min-height: auto; width: 18px; height: 18px; }
+.products { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin: 8px 0; }
+.product { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 6px; background: var(--surface); }
+.product h3 { margin: 0; }
+.price { font-weight: 700; font-size: 1.1rem; }
+.allergens strong { font-weight: 800; }
+.stock-low, .stock-out { color: var(--error); font-weight: 600; }
+.add-row { display: flex; gap: 8px; align-items: end; margin-top: auto; }
+.add-row input { width: 72px; }
+.basket-lines td input { width: 72px; }
+.totals { margin: 8px 0; max-width: 360px; }
+.totals td { text-align: right; }
+.totals tr.total th, .totals tr.total td { font-weight: 800; border-bottom: none; }

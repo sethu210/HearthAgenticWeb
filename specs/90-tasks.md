@@ -1,0 +1,123 @@
+# 90 · Development plan (Neuro SAN, local hosting)
+
+Architecture: `05-architecture.md`. Each phase starts by bringing its specs up to date with ARC
+(the "S" task). Code follows the spec only after that.
+Status: `todo` · `doing` · `done` · `blocked`.
+
+## Milestones
+
+| Milestone | Phases | Demo |
+| --- | --- | --- |
+| **M1 Walking skeleton** | 0 | Browser → Hearth gateway → neuro-san → answer, on Windows |
+| **M2 Hearth alone** | 1–2 | Briefing, modules, letter reader, Q&A over household data |
+| **M3 MVP** | 3–5 | Demo steps 1–4, 6–9 (Dental + Larder), all local |
+| **M4 Proactive** | 6 | Daily digest from the periodic network |
+| **M5 Full** | 7–9 | Tier 2 + polish + video; Tier 3 as time allows |
+
+## Phase 0: Foundation (M1)
+
+| Task | Requirements | Done when | Status |
+| --- | --- | --- | --- |
+| T-000 Install Python 3.12 (uv) | ARC-STACK-001 | `python3.12` available | **done** (3.12.15, 2026-11-28) |
+| T-001 `git init`, `.gitignore` (data/, build/, .venv/, .env, *.log) | PLT-REPO-003 | First commit | blocked: set git user.name / user.email (repo initialised, files ready) |
+| T-002 `pyproject.toml` + `uv.lock` (neuro-san 0.7.27, fastapi, uvicorn, httpx, pytest); `.env.example` (OPENAI_API_KEY, OPENAI_API_BASE, MODEL, FALLBACK_MODEL) | ARC-STACK-001/002, ARC-NET-002 | `uv sync` clean on Windows | **done** (2026-11-28) |
+| T-003 **S:** revise 00/10/20/30 per ARC-SUP (retire IDs, coded-tool versions of actions, `site.json`) | ARC-SUP | Specs `ready`; no dangling IDs | **done** (2026-11-28) |
+| T-004 `config/sites.json` (12 sites + 2 servers, ports, tiers) | PTN-REG-001, ARC-TOP-001/002 | Loader test passes | **done** (2026-11-28) |
+| T-005 `servers/hearth` + `servers/hullbridge` manifests with a `ping` network each | ARC-TOP-001 | `/api/v1/list` shows `ping` on 8200 and 8300 | **done** (2026-11-28; placeholder ping network per site) |
+| T-006 Gateway skeleton: static files, `/api/chat` streaming proxy, `/health` | ARC-CHAT-001, ARC-TOP-002 | TestClient tests; browser chat with `ping` | **done** (2026-11-28) |
+| T-007 `scripts/run_all.py` (start/health-wait/stop, `--tier`) | ARC-TOP-003 | One command starts everything; Ctrl-C stops all | **done** (2026-11-28; `--self-test`) |
+| T-008 Model check: `ping` answers via Otari default and the fallback | ARC-NET-002 VERIFY | MANUAL record of model + latency | blocked: needs a key in `.env` |
+| T-009 Resolve OPENs: deadline/team, NHS facts, name check | PLT-DEMO-004, PTN-1 | Recorded in specs | blocked: needs your answers |
+
+## Phase 1: Hearth core, no AI (M2)
+
+| Task | Requirements | Done when | Status |
+| --- | --- | --- | --- |
+| T-101 SQLite store + HUB-DATA schema + export/import/delete | HUB-DATA-001..003, ARC-PRIV-001 | Round-trip test | **done** (2026-11-28) |
+| T-102 Seed family relative to today | HUB-DATA-004 | Briefing has overdue + upcoming on any date | **done** (2026-11-28; tested on 6 dates incl. 29 Feb) |
+| T-103 Dates (Europe/London, labels), money (pence) | PLT-ACT-005 | DST-boundary tests | **done** (2026-11-28) |
+| T-104 Logic in Python: briefing, kit, clashes, free slots | HUB-LOGIC-001..004 | Boundary tests | **done** (2026-11-28) |
+| T-105 Logic: CSV (3 UK bank layouts), categorise, recurring, weekly, renewals, meters, chores | HUB-LOGIC-005..009, 011, 012 | Unit tests | **done** (2026-11-28) |
+| T-106 `.ics` export | HUB-LOGIC-010 | Imports into Google/Apple/Outlook (MANUAL) | doing: built and tested; MANUAL import into Google/Apple/Outlook pending |
+| T-107 Hearth REST API + undo | HUB-OPS-001..003 | Undo deep-equal test | **done** (2026-11-28) |
+| T-108 UI: Today, Calendar, Money, Family, Occasions, Privacy, Settings | HUB-UI-*, PLT-A11Y-001 | Works with the servers stopped; axe clean | doing: built; REST tested with servers stopped; MANUAL browser + axe pass pending |
+
+## Phase 2: Hearth agents (M2)
+
+| Task | Requirements | Done when | Status |
+| --- | --- | --- | --- |
+| T-200 **S:** HUB-NET/HUB-ACT as coded tools; card JSON format | ARC-NET-*, ARC-CHAT-002 | Spec `ready` | **done** (2026-11-28) |
+| T-201 Coded tools: `get_household_overview`, `get_records`, `find_free_slots`, `add_timeline_items`, `update_record` | HUB-ACT (rev), ARC-NET-003/004 | Unit tests, no LLM | **done** (2026-11-28; relay tools are placeholders until T-401) |
+| T-202 `hearth_family_hub.hocon`: `hearth_assistant` + `school_letter_reader`, `appointments_agent`, `shopping_agent` | HUB-NET (rev) | Loads on 8200; `/connectivity` correct | **done** (2026-11-28; `pytest -m server` checks it on a live server) |
+| T-203 Chat UI: streaming, cards, Undo toast | ARC-CHAT-001..003 | Page works with chat off | **done** (2026-11-28; MANUAL browser check pending with T-108) |
+| T-204 Debug in nsflow (optional) | ARC-STACK-001 | Graph matches the spec | todo (optional) |
+| T-205 Live: letter → timeline; overview Q&A; "Pay the school trip for me." declined | HUB-NET sample queries, ARC-TEST-002 | `smoke.py --network hearth_family_hub` green (MANUAL) | blocked: needs a key in `.env` (T-008); `smoke.py` is ready |
+
+## Phase 3: Booking engine + Dental (M3)
+
+| Task | Requirements | Done when | Status |
+| --- | --- | --- | --- |
+| T-300 **S:** BKG as coded tools + holds + confirm page; `site.json` contract | ARC-PARTNER-002, ARC-HITL-001/002 | Spec `ready` | **done** (2026-11-29; slot ids, reason codes, Python validator, `.tmpl` template) |
+| T-301 Booking engine: 3 slot kinds, seeded busy slots, refusals, SQLite per site | BKG-DATA-001..003, BKG-OPS-002/003 | Engine tests per refusal | **done** (2026-11-29; session and stay tested on synthetic sites) |
+| T-302 Holds: create, expire, confirm, decline; status endpoint | ARC-HITL-001/003 | Expiry + double-hold tests | **done** (2026-11-29) |
+| T-303 Partner gateway + page (services, hours, booking form, find booking) + `/confirm` page | BKG-PAGE-*, ARC-HITL-002, PLT-DEMO-001 | Works with the server down | **done** (2026-11-29; REST tested with no server; MANUAL browser + axe pass pending) |
+| T-304 Coded tools + `network.hocon.tmpl`; `scripts/build.py` renders per-site HOCON, shims, manifest | BKG-NET (rev), ARC-REPO-001 | Build idempotent; network loads on 8300 | **done** (2026-11-29; `pytest -m server` holds through the agent and confirms over REST) |
+| T-305 Dental `site.json`, theme | PTN-1 | `smoke.py --network hullbridge_family_dental` green | doing: built; smoke green on the echo mock; live answers need a key (T-008), MANUAL review |
+
+## Phase 4: Hearth ↔ partners (M3)
+
+| Task | Requirements | Done when | Status |
+| --- | --- | --- | --- |
+| T-401 `partner_call` relay: consent allowlist, PII filter, limits, timeout = unknown | ARC-PARTNER-001 | Relay tests (each refusal) | **done** (2026-11-29) |
+| T-402 Privacy receipt (relay log) + Settings "Allowed partners" | HUB-PRIV (rev), ARC-PARTNER-001 | No-names test | **done** (2026-11-29; switches in Privacy; scripted no-names run passes) |
+| T-403 `appointments_agent` → Dental: slots → free-slot filter → choice card → `hold_slot` → confirm card | HUB-NET (rev) | Demo step 4 (MANUAL) | doing: hold → confirm card → booking runs end to end with the scripted mock (`pytest -m server`); demo step 4 with a real model needs a key (MANUAL) |
+| T-404 Hold-status poller → booking logged in Hearth with Undo | ARC-HITL-003, ARC-PRIV-003 | Confirm, decline and expire paths tested | **done** (2026-11-29; MANUAL browser check of the toast pending) |
+
+## Phase 5: Shop engine + Larder (M3)
+
+| Task | Requirements | Done when | Status |
+| --- | --- | --- | --- |
+| T-500 **S:** SHP as coded tools + `hold_basket` | ARC-PARTNER-002, ARC-HITL | Spec `ready` | **done** (2026-11-29; `basketId` so holds fit in 140 characters; `filteredOut`; reason codes) |
+| T-501 Shop engine: catalogue, search, allergens, totals, slots, refusals | SHP-DATA-*, SHP-OPS-* | Totals boundary tests | **done** (2026-11-29) |
+| T-502 Shop gateway + page + `/confirm` (address form) | SHP-PAGE-001, ARC-HITL-002 | Works with the server down | **done** (2026-11-29; REST tested with no server; basket in the browser; MANUAL browser + axe pass pending) |
+| T-503 Larder `site.json` (60+ products, UK 14 allergens) | PTN-2, SHP-DATA-002/003 | Allergen consistency test | **done** (2026-11-29; 95 products) |
+| T-504 `shopping_agent` meal-plan flow → `hold_basket` → confirm | HUB-NET (rev) | Demo step 6 (MANUAL) | doing: price → basketId → hold → confirm card → order logged runs end to end with the scripted mock (`pytest -m server`); demo step 6 with a real model needs a key (MANUAL) |
+
+## Phase 6: Reminders (M4)
+
+| Task | Requirements | Done when | Status |
+| --- | --- | --- | --- |
+| T-601 `due_items` coded tool + tests | ARC-REM-001 | Boundary tests (7/30 days, 29 Feb, DST) | **done** (2026-11-29) |
+| T-602 `hearth_reminders.hocon` + manifest `periodic` 06:30 | ARC-REM-001 VERIFY | Digest written on a forced run (MANUAL) | **done** (2026-11-29; VERIFY resolved; `pytest -m server` runs the real schedule every minute and sees the digest written, so no MANUAL step) |
+| T-603 Briefing shows the latest digest | HUB-UI (rev) | Shown on open; hidden if none | **done** (2026-11-29; MANUAL browser look pending) |
+
+## Phase 7: Tier 2 (M5)
+
+| Task | Requirements | Done when | Status |
+| --- | --- | --- | --- |
+| T-701 Leisure (session kind; holiday club on INSET days) | PTN-3 | Smoke green; demo step 5 | **done** (2026-11-29; smoke green on the echo mock; demo step 5 keyless with the scripted mock in `pytest -m server`; with a real model MANUAL) |
+| T-702 Outfitters (variants, gift wrap) | PTN-4 | Smoke green | **done** (2026-11-29; smoke green on the echo mock; MANUAL browser pass pending) |
+| T-703 Paws (booking + shop) | PTN-5 | Smoke green | **done** (2026-11-29; `partners/combined/`; smoke green on the echo mock; MANUAL browser pass pending) |
+
+## Phase 8: Polish + demo (M5)
+
+| Task | Requirements | Done when | Status |
+| --- | --- | --- | --- |
+| T-801 No-PII run over the full smoke suite | ARC-TEST-003 | Passes | todo |
+| T-802 A11y pass on all built sites | PLT-A11Y-* | Recorded | todo |
+| T-803 READMEs (run, ports, networks, privacy) | — | Written | todo |
+| T-804 Demo script run end to end + video | DESIGN §4 | Recorded | todo |
+
+## Phase 9: Later
+
+| Task | Requirements | Done when | Status |
+| --- | --- | --- | --- |
+| T-901 Tier 3 partners (Little Nest, Motors, Home Services, Eyecare, Cuts, Cottages) | PTN-6..11 | Smoke green each | todo |
+| T-902 Docker Compose + HTTPS deploy | ARC-HOST-002 | OPEN | todo |
+| T-903 Optional "web edition": export networks for the Open Agentic Web runtime | — | OPEN | todo |
+
+## Definition of done (every task)
+
+- Tests for the cited requirement ACs pass (`uv run pytest`); names cite requirement IDs.
+- `uv run python scripts/build.py --check` is clean.
+- The spec is updated if behaviour changed; the status here is set to `done`.
