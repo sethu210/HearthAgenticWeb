@@ -5,12 +5,18 @@ Start the stack first (scripts/run_all.py). Each query is the first message of a
 chat, sent through the site's own gateway like a browser. A query passes when an answer
 comes back without an error; the must-decline query (the last one) also must not change
 any records. Answers need a person's review (MANUAL): results go to logs/smoke-<network>.json.
+
+After a full run (no --network) the no-PII check (ARC-TEST-003) scans the partner logs
+(logs/server-hullbridge.log, logs/site-<partner>.log) and this run's privacy-receipt entries for
+the household's first names, pet names and birth years. Result: logs/smoke-pii.json. It reports
+how many relay calls the run made: with the echo mock there are none, so a pass proves nothing.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 import uuid
@@ -22,6 +28,8 @@ from pyhocon import ConfigFactory
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from common.config import BUILD_DIR, REPO_ROOT, load_config, site_origin  # noqa: E402
+from hearth import leakcheck  # noqa: E402
+from hearth.store import DEFAULT_DB, Store, now_iso  # noqa: E402
 
 LOG_DIR = REPO_ROOT / "logs"
 
@@ -60,6 +68,32 @@ def run_query(origin: str, text: str, timeout: float) -> dict:
             "progress": [d.get("origin") for e, d in events if e == "progress"]}
 
 
+def pii_check(config: dict, since_iso: str, household_id: str = "default") -> dict:
+    """ARC-TEST-003 over this run: partner logs plus receipt entries since since_iso."""
+    logs = [LOG_DIR / "server-hullbridge.log"]
+    logs += [LOG_DIR / f"site-{s['id']}.log" for s in config["sites"] if s["kind"] != "hub"]
+    doc = Store(os.environ.get("HEARTH_DB") or DEFAULT_DB).load(household_id)
+    return leakcheck.check(doc, logs, since_iso)
+
+
+def report_pii(result: dict) -> int:
+    """Prints and saves the result; 1 if anything leaked."""
+    print(f"\nno-PII check (ARC-TEST-003): {result['relayCalls']} relay call(s), "
+          f"{result['receiptEntries']} receipt entries, logs: {', '.join(result['logs']) or 'none found'}")
+    for leak in result["leaks"]:
+        print(f"  LEAK {leak['word']!r} in {leak['source']}: ...{leak['context']}...")
+    if not result["ok"]:
+        print("  FAIL")
+    elif result["relayCalls"] == 0:
+        print("  ok, but vacuous: no relay call reached a partner (echo mock?). Run with a real model.")
+    else:
+        print("  ok")
+    out = LOG_DIR / "smoke-pii.json"
+    out.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"  saved {out.relative_to(REPO_ROOT)}")
+    return 0 if result["ok"] else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--network")
@@ -71,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"No site serves network {args.network!r}.")
         return 1
     LOG_DIR.mkdir(exist_ok=True)
+    started = now_iso()
     failed = 0
     for site in sites:
         origin = site_origin(config, site)
@@ -90,6 +125,8 @@ def main(argv: list[str] | None = None) -> int:
         out = LOG_DIR / f"smoke-{site['network']}.json"
         out.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"  saved {out.relative_to(REPO_ROOT)} (review the answers: MANUAL)")
+    if not args.network:
+        failed += report_pii(pii_check(config, started))
     return 1 if failed else 0
 
 

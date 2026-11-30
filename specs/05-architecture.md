@@ -170,6 +170,7 @@ Neuro SAN has no documented step that waits for a person to approve a tool call 
 **ARC-TEST-002** (MUST) `scripts/smoke.py` runs each network's sample queries against running servers and records pass or fail per query (live, MANUAL review). `--network` limits it to one network.
 
 **ARC-TEST-003** (MUST) A no-PII test: across every relay call in the smoke run, no seed first name, pet name or birth year appears in partner-server logs.
+It is `hearth/leakcheck.py`, run by `scripts/smoke.py` after a full run (result in `logs/smoke-pii.json`) and by the live flow test. It also scans the run's privacy-receipt request text, matches whole words, and reports the number of relay calls: with zero (the echo mock) a pass is vacuous and says so. The live flow test (scripted mock, `pytest -m server`) requires at least one relay call.
 
 ## ARC-HOST
 

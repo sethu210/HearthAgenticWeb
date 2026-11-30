@@ -25,7 +25,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from common.config import REPO_ROOT, load_config, server_url
-from hearth import ops, watcher
+from hearth import leakcheck, ops, watcher
 from hearth.gateway import create_app
 from hearth.store import Store
 from partners.booking import engine
@@ -249,7 +249,9 @@ def test_t701_demo_step_5_holiday_club_on_inset_day(stack):
 
 
 def test_arc_test_003_no_seed_names_reach_the_partner(stack):
-    text = (stack["root"] / "hullbridge.log").read_text(encoding="utf-8", errors="replace")
-    receipt = stack["store"].load("default")["receipt"]
-    assert receipt and all(not any(w in (r.get("requestText") or "") for w in SEED_WORDS) for r in receipt)
-    assert not any(word in text for word in SEED_WORDS)
+    root = stack["root"]
+    logs = [root / "hullbridge.log", root / "dental.log", root / "larder.log", root / "leisure.log"]
+    result = leakcheck.check(stack["store"].load("default"), logs)
+    assert set(SEED_WORDS) <= set(result["words"])
+    assert result["relayCalls"] > 0            # the flow above really went through the relay
+    assert result["ok"], result["leaks"]
