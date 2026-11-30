@@ -105,7 +105,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | --- | --- | --- | --- |
 | T-801 No-PII run over the full smoke suite | ARC-TEST-003 | Passes | **done** (2026-11-30; `hearth/leakcheck.py` in `smoke.py` and the live flow test; `pytest -m server` passes with real relay calls; full smoke 12 networks green, no-PII ok but vacuous on the echo mock; a real-model smoke run is MANUAL) |
 | T-802 A11y pass on all built sites | PLT-A11Y-* | Recorded | todo |
-| T-803 READMEs (run, ports, networks, privacy) | — | Written | todo |
+| T-803 READMEs (run, ports, networks, privacy) | — | Written | **done** (2026-11-30; root `README.md`) |
 | T-804 Demo script run end to end + video | DESIGN §4 | Recorded | todo |
 
 ## Phase 9: Later
