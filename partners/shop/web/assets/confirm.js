@@ -10,10 +10,14 @@ let timer = null;
 let food = true;
 let deadline = 0;
 
+// The outcome replaces the form. After a click it takes focus, so a screen reader reads it
+// (PLT-A11Y-001).
 function message(text, extra = []) {
   clearInterval(timer);
   $("confirm-form").hidden = true;
-  $("hold-view").replaceChildren(h("p", { class: "notice" }, text), ...extra);
+  const notice = h("div", { class: "notice", tabindex: "-1" }, h("p", {}, text), ...extra);
+  $("hold-view").replaceChildren(notice);
+  return notice;
 }
 
 function left() {
@@ -77,13 +81,12 @@ async function confirm(event) {
     h("p", {}, `${result.summary}. Total ${result.totalLabel}.`),
     h("p", {}, "Your order number is ", h("strong", { class: "ref" }, result.ref),
       ". You can close this tab: the assistant that found this basket will see that it's ordered."),
-  ]);
-  $("result").focus();
+  ]).focus();
 }
 
 async function decline() {
   const result = await post(`/api/holds/${encodeURIComponent(holdId)}/decline`, {});
-  message(result.ok ? "Not ordered. The basket has been released." : explain(result));
+  message(result.ok ? "Not ordered. The basket has been released." : explain(result)).focus();
 }
 
 $("confirm-form").addEventListener("submit", confirm);

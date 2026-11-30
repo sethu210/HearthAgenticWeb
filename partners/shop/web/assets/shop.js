@@ -48,7 +48,8 @@ function productCard(item) {
     variant = h("select", { "aria-label": `Size of ${item.name}` },
       item.variants.map((v) => h("option", { value: v.variantId, disabled: !v.inStock }, `${v.label}${v.inStock ? "" : " (sold out)"}`)));
   }
-  const add = h("button", { type: "button", class: "button", disabled: !item.inStock }, "Add");
+  // PLT-A11Y-001: each Add and Remove button names its product (visible word first, WCAG 2.5.3).
+  const add = h("button", { type: "button", class: "button", disabled: !item.inStock, "aria-label": `Add ${item.name}` }, "Add");
   add.addEventListener("click", () => addToBasket(item, variant?.value, Number(qty.value) || 1));
   const tags = item.tags.map((t) => TAG_LABELS[t]).join(" · ");
   return h("article", { class: "product" },
@@ -122,7 +123,7 @@ async function refreshBasket() {
       saveBasket();
       refreshBasket();
     });
-    const remove = h("button", { type: "button", class: "button button-quiet" }, "Remove");
+    const remove = h("button", { type: "button", class: "button button-quiet", "aria-label": `Remove ${line.name}` }, "Remove");
     remove.addEventListener("click", () => {
       basket.splice(index, 1);
       saveBasket();

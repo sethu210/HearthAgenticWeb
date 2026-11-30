@@ -107,6 +107,7 @@ Phase 1 notes (T-101, 2026-11-28). The validator is `hearth/schema.py`, and thes
 **HUB-OPS-002** (MUST) Functions: `get_overview`, `get_records(section)`, `find_free_slots(args)`, `add_timeline_items(items)`, `update_record(args)`, `get_money_summary(args)`, `import_transactions_csv(text)`, `undo(change_id)`, plus the CRUD functions used by the forms.
 
 **HUB-OPS-003** (MUST) Assistant-made changes (`add_timeline_items`, `update_record`) record an undo entry and show a toast "Added 3 items · Undo". Every added item has a visible delete button.
+- A toast with Undo stays until the parent dismisses it (×), because it is the only way to undo (PLT-A11Y-001, WCAG 2.2.1; found in T-802). Other toasts go after 5 s, but not while focus is inside them.
 - AC: after `add_timeline_items`, `undo(id)` restores the previous state exactly (deep-equal, version aside).
 - Undo entries store the changed records' before and after values. Undo is refused (`changed_since`) if a record changed again later. Page edits are undoable too; CSV imports, import, demo and delete-all are not.
 - Page-only ops for `/api/update` (not exposed to the assistant): `task_done`, `task_reopen`, `chore_undone`.

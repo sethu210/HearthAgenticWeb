@@ -31,16 +31,16 @@ export async function render(root, ctx) {
   for (const item of view.briefing) {
     const actions = [];
     if (item.action?.ask) {
-      actions.push(h("button", { type: "button", class: "small secondary", onclick: () => ctx.ask(item.action.ask) }, item.action.label));
+      actions.push(h("button", { type: "button", class: "small secondary", "aria-label": `${item.action.label}: ${item.title}`, onclick: () => ctx.ask(item.action.ask) }, item.action.label));
     } else if (item.action?.op) {
       actions.push(h("button", {
-        type: "button", class: "small secondary",
+        type: "button", class: "small secondary", "aria-label": `${item.action.label}: ${item.title}`,
         onclick: async () => ctx.after(await post("/api/update", { op: item.action.op, id: item.action.id })),
       }, item.action.label));
     }
     if (item.kind === "checkup" && item.id) {
       actions.push(h("button", {
-        type: "button", class: "small secondary",
+        type: "button", class: "small secondary", "aria-label": `Mark done: ${item.title}`,
         onclick: async () => ctx.after(await post("/api/update", { op: "checkup_done", id: item.id })),
       }, "Mark done"));
     }

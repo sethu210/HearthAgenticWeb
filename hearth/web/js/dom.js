@@ -66,7 +66,11 @@ export function toast(message, { undoId, onUndo, error = false } = {}) {
   }
   item.append(h("button", { type: "button", class: "toast-close", "aria-label": "Dismiss", onclick: () => item.remove() }, "×"));
   region.append(item);
-  setTimeout(() => item.remove(), undoId ? 10000 : 5000);
+  // PLT-A11Y-001 / WCAG 2.2.1: a toast with Undo stays until dismissed (the toast is the only
+  // way to undo). A plain toast goes after 5 s, but not while focus is inside it.
+  if (undoId) return;
+  const expire = () => { if (item.contains(document.activeElement)) setTimeout(expire, 2000); else item.remove(); };
+  setTimeout(expire, 5000);
 }
 
 // ---------------------------------------------------------------- field inputs
@@ -156,6 +160,14 @@ function rowsInput(field, value, ctx) {
     const entry = { parts };
     const remove = h("button", { type: "button", class: "small secondary", onclick: () => { rows.splice(rows.indexOf(entry), 1); entry.node.remove(); } }, "Remove");
     entry.node = h("div", { class: "row" }, parts.map((p) => p.node), remove);
+    // PLT-A11Y-001: name the row the button removes (visible word first), and keep it current.
+    const first = entry.node.querySelector("input,select,textarea");
+    const label = () => {
+      const v = first?.tagName === "SELECT" ? first.selectedOptions[0]?.textContent : first?.value;
+      remove.setAttribute("aria-label", `Remove ${field.itemLabel || "row"}${v && v.trim() ? `: ${v.trim()}` : ""}`);
+    };
+    entry.node.addEventListener("input", label);
+    label();
     rows.push(entry);
     list.append(entry.node);
   };
@@ -201,7 +213,7 @@ export function recordEditor(ctx, { section, title, fields, summary, filter, int
     list.append(h("li", { class: "record" },
       h("span", { class: "record-text" }, summary(record, ctx)),
       h("span", { class: "record-actions" },
-        h("button", { type: "button", class: "small secondary", onclick: () => openForm(record) }, "Edit"),
+        h("button", { type: "button", class: "small secondary", "aria-label": `Edit ${summary(record, ctx)}`, onclick: () => openForm(record) }, "Edit"),
         h("button", {
           type: "button", class: "small danger", "aria-label": `Delete ${summary(record, ctx)}`,
           onclick: async () => ctx.after(await post(`/api/records/${section}/delete`, { id: record.id })),
@@ -245,7 +257,7 @@ export function valueEditor(ctx, { name, title, fields, value, intro, itemLabel,
   const rows = rowsInput({ key: name, label: title, fields, itemLabel }, value, ctx);
   rows.node.querySelector("legend").classList.add("visually-hidden");
   const error = h("p", { class: "form-error", role: "alert" });
-  const form = h("form", { class: "editor" }, rows.node, error, h("button", { type: "submit" }, "Save"));
+  const form = h("form", { class: "editor" }, rows.node, error, h("button", { type: "submit", "aria-label": `Save ${title.toLowerCase()}` }, "Save"));
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const result = await post(`/api/value/${name}`, { value: map ? map(rows.read()) : rows.read() });

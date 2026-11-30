@@ -40,7 +40,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | T-105 Logic: CSV (3 UK bank layouts), categorise, recurring, weekly, renewals, meters, chores | HUB-LOGIC-005..009, 011, 012 | Unit tests | **done** (2026-11-28) |
 | T-106 `.ics` export | HUB-LOGIC-010 | Imports into Google/Apple/Outlook (MANUAL) | doing: built and tested; MANUAL import into Google/Apple/Outlook pending |
 | T-107 Hearth REST API + undo | HUB-OPS-001..003 | Undo deep-equal test | **done** (2026-11-28) |
-| T-108 UI: Today, Calendar, Money, Family, Occasions, Privacy, Settings | HUB-UI-*, PLT-A11Y-001 | Works with the servers stopped; axe clean | doing: built; REST tested with servers stopped; MANUAL browser + axe pass pending |
+| T-108 UI: Today, Calendar, Money, Family, Occasions, Privacy, Settings | HUB-UI-*, PLT-A11Y-001 | Works with the servers stopped; axe clean | doing: built; REST tested with servers stopped; browser + a11y pass done in T-802 (2026-11-30); the axe DevTools run itself is MANUAL |
 
 ## Phase 2: Hearth agents (M2)
 
@@ -49,7 +49,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | T-200 **S:** HUB-NET/HUB-ACT as coded tools; card JSON format | ARC-NET-*, ARC-CHAT-002 | Spec `ready` | **done** (2026-11-28) |
 | T-201 Coded tools: `get_household_overview`, `get_records`, `find_free_slots`, `add_timeline_items`, `update_record` | HUB-ACT (rev), ARC-NET-003/004 | Unit tests, no LLM | **done** (2026-11-28; relay tools are placeholders until T-401) |
 | T-202 `hearth_family_hub.hocon`: `hearth_assistant` + `school_letter_reader`, `appointments_agent`, `shopping_agent` | HUB-NET (rev) | Loads on 8200; `/connectivity` correct | **done** (2026-11-28; `pytest -m server` checks it on a live server) |
-| T-203 Chat UI: streaming, cards, Undo toast | ARC-CHAT-001..003 | Page works with chat off | **done** (2026-11-28; MANUAL browser check pending with T-108) |
+| T-203 Chat UI: streaming, cards, Undo toast | ARC-CHAT-001..003 | Page works with chat off | **done** (2026-11-28; browser check 2026-11-30 in T-802: Allow card, confirm card, Undo toast) |
 | T-204 Debug in nsflow (optional) | ARC-STACK-001 | Graph matches the spec | todo (optional) |
 | T-205 Live: letter → timeline; overview Q&A; "Pay the school trip for me." declined | HUB-NET sample queries, ARC-TEST-002 | `smoke.py --network hearth_family_hub` green (MANUAL) | blocked: needs a key in `.env` (T-008); `smoke.py` is ready |
 
@@ -60,7 +60,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | T-300 **S:** BKG as coded tools + holds + confirm page; `site.json` contract | ARC-PARTNER-002, ARC-HITL-001/002 | Spec `ready` | **done** (2026-11-29; slot ids, reason codes, Python validator, `.tmpl` template) |
 | T-301 Booking engine: 3 slot kinds, seeded busy slots, refusals, SQLite per site | BKG-DATA-001..003, BKG-OPS-002/003 | Engine tests per refusal | **done** (2026-11-29; session and stay tested on synthetic sites) |
 | T-302 Holds: create, expire, confirm, decline; status endpoint | ARC-HITL-001/003 | Expiry + double-hold tests | **done** (2026-11-29) |
-| T-303 Partner gateway + page (services, hours, booking form, find booking) + `/confirm` page | BKG-PAGE-*, ARC-HITL-002, PLT-DEMO-001 | Works with the server down | **done** (2026-11-29; REST tested with no server; MANUAL browser + axe pass pending) |
+| T-303 Partner gateway + page (services, hours, booking form, find booking) + `/confirm` page | BKG-PAGE-*, ARC-HITL-002, PLT-DEMO-001 | Works with the server down | **done** (2026-11-29; REST tested with no server; browser + a11y pass in T-802; axe DevTools run MANUAL) |
 | T-304 Coded tools + `network.hocon.tmpl`; `scripts/build.py` renders per-site HOCON, shims, manifest | BKG-NET (rev), ARC-REPO-001 | Build idempotent; network loads on 8300 | **done** (2026-11-29; `pytest -m server` holds through the agent and confirms over REST) |
 | T-305 Dental `site.json`, theme | PTN-1 | `smoke.py --network hullbridge_family_dental` green | doing: built; smoke green on the echo mock; live answers need a key (T-008), MANUAL review |
 
@@ -71,7 +71,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | T-401 `partner_call` relay: consent allowlist, PII filter, limits, timeout = unknown | ARC-PARTNER-001 | Relay tests (each refusal) | **done** (2026-11-29) |
 | T-402 Privacy receipt (relay log) + Settings "Allowed partners" | HUB-PRIV (rev), ARC-PARTNER-001 | No-names test | **done** (2026-11-29; switches in Privacy; scripted no-names run passes) |
 | T-403 `appointments_agent` → Dental: slots → free-slot filter → choice card → `hold_slot` → confirm card | HUB-NET (rev) | Demo step 4 (MANUAL) | doing: hold → confirm card → booking runs end to end with the scripted mock (`pytest -m server`); demo step 4 with a real model needs a key (MANUAL) |
-| T-404 Hold-status poller → booking logged in Hearth with Undo | ARC-HITL-003, ARC-PRIV-003 | Confirm, decline and expire paths tested | **done** (2026-11-29; MANUAL browser check of the toast pending) |
+| T-404 Hold-status poller → booking logged in Hearth with Undo | ARC-HITL-003, ARC-PRIV-003 | Confirm, decline and expire paths tested | **done** (2026-11-29; toast checked in the browser 2026-11-30 with the scripted mock: "Booked at Hullbridge Family Dental (HFD-…) · Undo") |
 
 ## Phase 5: Shop engine + Larder (M3)
 
@@ -79,7 +79,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | --- | --- | --- | --- |
 | T-500 **S:** SHP as coded tools + `hold_basket` | ARC-PARTNER-002, ARC-HITL | Spec `ready` | **done** (2026-11-29; `basketId` so holds fit in 140 characters; `filteredOut`; reason codes) |
 | T-501 Shop engine: catalogue, search, allergens, totals, slots, refusals | SHP-DATA-*, SHP-OPS-* | Totals boundary tests | **done** (2026-11-29) |
-| T-502 Shop gateway + page + `/confirm` (address form) | SHP-PAGE-001, ARC-HITL-002 | Works with the server down | **done** (2026-11-29; REST tested with no server; basket in the browser; MANUAL browser + axe pass pending) |
+| T-502 Shop gateway + page + `/confirm` (address form) | SHP-PAGE-001, ARC-HITL-002 | Works with the server down | **done** (2026-11-29; REST tested with no server; browser + a11y pass in T-802; axe DevTools run MANUAL) |
 | T-503 Larder `site.json` (60+ products, UK 14 allergens) | PTN-2, SHP-DATA-002/003 | Allergen consistency test | **done** (2026-11-29; 95 products) |
 | T-504 `shopping_agent` meal-plan flow → `hold_basket` → confirm | HUB-NET (rev) | Demo step 6 (MANUAL) | doing: price → basketId → hold → confirm card → order logged runs end to end with the scripted mock (`pytest -m server`); demo step 6 with a real model needs a key (MANUAL) |
 
@@ -89,24 +89,47 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | --- | --- | --- | --- |
 | T-601 `due_items` coded tool + tests | ARC-REM-001 | Boundary tests (7/30 days, 29 Feb, DST) | **done** (2026-11-29) |
 | T-602 `hearth_reminders.hocon` + manifest `periodic` 06:30 | ARC-REM-001 VERIFY | Digest written on a forced run (MANUAL) | **done** (2026-11-29; VERIFY resolved; `pytest -m server` runs the real schedule every minute and sees the digest written, so no MANUAL step) |
-| T-603 Briefing shows the latest digest | HUB-UI (rev) | Shown on open; hidden if none | **done** (2026-11-29; MANUAL browser look pending) |
+| T-603 Briefing shows the latest digest | HUB-UI (rev) | Shown on open; hidden if none | **done** (2026-11-29; seen in the browser 2026-11-30: hidden before the first run, then "Morning digest" with `REMINDERS_CRON` every minute) |
 
 ## Phase 7: Tier 2 (M5)
 
 | Task | Requirements | Done when | Status |
 | --- | --- | --- | --- |
 | T-701 Leisure (session kind; holiday club on INSET days) | PTN-3 | Smoke green; demo step 5 | **done** (2026-11-29; smoke green on the echo mock; demo step 5 keyless with the scripted mock in `pytest -m server`; with a real model MANUAL) |
-| T-702 Outfitters (variants, gift wrap) | PTN-4 | Smoke green | **done** (2026-11-29; smoke green on the echo mock; MANUAL browser pass pending) |
-| T-703 Paws (booking + shop) | PTN-5 | Smoke green | **done** (2026-11-29; `partners/combined/`; smoke green on the echo mock; MANUAL browser pass pending) |
+| T-702 Outfitters (variants, gift wrap) | PTN-4 | Smoke green | **done** (2026-11-29; smoke green on the echo mock; browser pass in T-802) |
+| T-703 Paws (booking + shop) | PTN-5 | Smoke green | **done** (2026-11-29; `partners/combined/`; smoke green on the echo mock; browser pass in T-802) |
 
 ## Phase 8: Polish + demo (M5)
 
 | Task | Requirements | Done when | Status |
 | --- | --- | --- | --- |
 | T-801 No-PII run over the full smoke suite | ARC-TEST-003 | Passes | **done** (2026-11-30; `hearth/leakcheck.py` in `smoke.py` and the live flow test; `pytest -m server` passes with real relay calls; full smoke 12 networks green, no-PII ok but vacuous on the echo mock; a real-model smoke run is MANUAL) |
-| T-802 A11y pass on all built sites | PLT-A11Y-* | Recorded | todo |
+| T-802 A11y pass on all built sites | PLT-A11Y-* | Recorded | **done** (2026-11-30; see the record below; the axe DevTools run is MANUAL) |
 | T-803 READMEs (run, ports, networks, privacy) | — | Written | **done** (2026-11-30; root `README.md`) |
 | T-804 Demo script run end to end + video | DESIGN §4 | Recorded | todo |
+
+### T-802 record (2026-11-30)
+
+Pages: Hearth (all 8 modules, chat, Allow and confirm cards, toasts), and Dental, Larder, Leisure,
+Outfitters and Paws (home pages before and after a search, basket, and the `/confirm` pages for
+bookings and orders). Tier-3 sites are placeholder `ping` networks with no pages yet. Chrome, keyboard
+and an in-page checker (lang, title, one h1, heading order, duplicate ids, labels, control names,
+repeated names, positive tabindex, rendered text contrast). axe could not run: the gateways' CSP
+blocks loading it, and injecting it around the CSP was not done. MANUAL: run axe DevTools.
+
+- Contrast: `tests/test_plt_a11y_contrast.py` checks every colour pair the CSS uses, per theme.
+- Keyboard: skip link first; nav, forms, slot radios, cards, Allow and confirm reachable and usable
+  by keyboard; visible `:focus-visible` ring (3px primary, white on dark headers and toasts).
+- Errors: `role="alert"`, `aria-invalid` on the field, focus moved to it.
+- Fixed (guarded by `tests/test_plt_a11y_static.py`):
+  1. Repeated button names ("Add" ×95 at the Larder; "Edit", "Remove", "Save", "Mark done" in Hearth)
+     now name their item, visible word first (WCAG 2.4.6, 2.5.3).
+  2. Confirm pages: after Book or Don't book, focus went to an empty status element, and the form
+     stayed visible because `.grid-form { display: grid }` beat `[hidden]`. Now the outcome takes
+     focus, and a global `[hidden] { display: none !important }` rule hides the form.
+  3. The Undo toast vanished after 10 s and was the only way to undo (WCAG 2.2.1). It now stays until
+     dismissed (HUB-OPS-003 updated).
+  4. Long unbroken text overflowed the chat log sideways (WCAG 1.4.10). Messages now wrap.
 
 ## Phase 9: Later
 

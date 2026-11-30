@@ -32,7 +32,8 @@ function packingList(ctx, trip) {
     items.length ? list : h("p", { class: "muted" }, "No packing list yet."),
     h("div", { class: "buttons" },
       h("button", { type: "button", class: "small secondary", onclick: () => save(defaults()) }, items.length ? "Reset to default list" : "Use default list"),
-      h("button", { type: "button", class: "small secondary", onclick: () => ctx.ask(`Make a packing list for ${trip.title}, ${trip.from} to ${trip.to}.`) }, "Ask assistant")));
+      h("button", { type: "button", class: "small secondary", "aria-label": `Ask assistant about packing for ${trip.title}`,
+        onclick: () => ctx.ask(`Make a packing list for ${trip.title}, ${trip.from} to ${trip.to}.`) }, "Ask assistant")));
 }
 
 export async function render(root, ctx) {

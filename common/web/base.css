@@ -33,7 +33,7 @@ a { color: var(--primary); }
 .muted { color: var(--muted); font-size: 0.9rem; }
 
 .chat-log { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow-y: auto; margin-bottom: 8px; }
-.chat-msg { margin: 0; padding: 8px 12px; border-radius: var(--radius); white-space: pre-wrap; max-width: 85%; }
+.chat-msg { margin: 0; padding: 8px 12px; border-radius: var(--radius); white-space: pre-wrap; overflow-wrap: anywhere; max-width: 85%; } /* PLT-A11Y-001: long refs and URLs wrap (reflow) */
 .chat-user { align-self: flex-end; background: var(--primary); color: var(--on-primary); }
 .chat-agent { align-self: flex-start; background: #f1ebe6; }
 .chat-error { align-self: flex-start; background: #fdecec; color: var(--error); }
@@ -44,6 +44,7 @@ a { color: var(--primary); }
 .chat-send:disabled { opacity: 0.6; cursor: wait; }
 .chat-status { min-height: 1.5em; margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
 
+[hidden] { display: none !important; }   /* a display rule (e.g. .grid-form) must not show hidden content */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .chat-cards { display: grid; gap: 8px; align-self: flex-start; max-width: 85%; }
