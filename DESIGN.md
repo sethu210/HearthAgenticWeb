@@ -162,15 +162,15 @@ The original browser-runtime design, kept for reference:
 
 ## 4. Demo script (about 3–4 minutes)
 
-1. **Open Hearth with no key.** The briefing shows: dental overdue, car insurance renews in 24 days, Netflix price rise found, INSET day on Friday with no childcare.
-2. **Connect a key.**
+1. **Open Hearth.** The briefing is computed in Python, with no AI: dental overdue, car insurance renewing within a month, a Netflix price rise, and an INSET day with no childcare (the seed dates everything from today).
+2. **The assistant is online.** The model key is in `.env`, read when `run_all.py` starts (keys typed into the page were retired with the browser runtime).
 3. **Paste a school letter.** The items appear on the Timeline with undo.
 4. **"Book Maya's dental check-up after school in the next two weeks."**
    1. A consent card appears, then the practice returns slots.
    2. The free-slot finder filters them, and a choice list appears.
    3. The parent picks one, the dental window opens and the parent confirms.
    4. A reference comes back and is logged.
-5. **"Friday is INSET day, book a holiday club for Maya."** Leisure returns sessions, and booking opens in its window. *(Tier 2)*
+5. **"Book a holiday club for Maya on the INSET day."** Leisure returns sessions, and booking opens in its window. *(Tier 2; the seed's INSET day moves with today's date, so the prompt names no weekday.)*
 6. **"Plan 5 dinners: Maya's vegetarian with a peanut allergy, £40."** The Larder returns prices and allergens, and the order is placed in its window.
 7. **"Which subscriptions should I cancel?"** The audit runs, and the assistant drafts a cancellation email.
 8. **Privacy receipt** shows every request sent, with no names in them.

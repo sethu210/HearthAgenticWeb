@@ -57,6 +57,32 @@ scripted mock that can call tools (`call <tool> {json}`). The live tests use it.
 To see the daily reminder digest now, instead of at 06:30, set `REMINDERS_CRON="* * * * *"`
 before `run_all.py`.
 
+## Demo (DESIGN.md section 4)
+
+The demo needs a model key in `.env` and the `tier2` sites (Leisure, for step 5).
+
+```sh
+uv run python scripts/demo_reset.py           # with run_all.py stopped: demo family, nothing allowed, no bookings
+uv run python scripts/run_all.py --tier tier2
+```
+
+`demo_reset.py` moves old partner databases to `data/partners/old/` rather than deleting them.
+Run it before each take.
+
+| Step | Do | Expect |
+| --- | --- | --- |
+| 1 | Open <http://127.0.0.1:8080> | Briefing: dental overdue, car insurance, Netflix price rise, INSET day with no childcare |
+| 2 | Point at "Assistant online" | The model from `.env` is in use |
+| 3 | Assistant: paste a school letter (the first sample in `hearth/networks/hearth_family_hub.hocon`) | Items added to the calendar, with an Undo toast |
+| 4 | "Book Maya's dental check-up after school in the next two weeks." | Allow card → slots → choice → confirm card; book in the Dental tab; "Booked at …" toast |
+| 5 | "Book a holiday club for Maya on the INSET day." | Leisure sessions → confirm in the Leisure tab |
+| 6 | "Plan 5 dinners: Maya's vegetarian with a peanut allergy, £40." | Larder prices and allergens → order in the Larder tab |
+| 7 | "Which subscriptions should I cancel?" | Audit and a drafted cancellation email |
+| 8 | Privacy | Every request sent to a partner, with no names |
+| 9 | Start a booking, then choose "Don't book" | Hearth says honestly that nothing was booked |
+
+For the confirm pages, type fictional details (for example "Ann Example", `ann@mail.example`).
+
 ## Ports
 
 Everything binds to 127.0.0.1. The browser talks only to a site's own gateway. The neuro-san
