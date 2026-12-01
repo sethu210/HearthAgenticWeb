@@ -19,14 +19,14 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | Task | Requirements | Done when | Status |
 | --- | --- | --- | --- |
 | T-000 Install Python 3.12 (uv) | ARC-STACK-001 | `python3.12` available | **done** (3.12.15, 2026-11-28) |
-| T-001 `git init`, `.gitignore` (data/, build/, .venv/, .env, *.log) | PLT-REPO-003 | First commit | blocked: set git user.name / user.email (repo initialised, files ready) |
+| T-001 `git init`, `.gitignore` (data/, build/, .venv/, .env, *.log) | PLT-REPO-003 | First commit | **done** (2026-11-29; first commit f323d71) |
 | T-002 `pyproject.toml` + `uv.lock` (neuro-san 0.7.27, fastapi, uvicorn, httpx, pytest); `.env.example` (OPENAI_API_KEY, OPENAI_API_BASE, MODEL, FALLBACK_MODEL) | ARC-STACK-001/002, ARC-NET-002 | `uv sync` clean on Windows | **done** (2026-11-28) |
 | T-003 **S:** revise 00/10/20/30 per ARC-SUP (retire IDs, coded-tool versions of actions, `site.json`) | ARC-SUP | Specs `ready`; no dangling IDs | **done** (2026-11-28) |
 | T-004 `config/sites.json` (12 sites + 2 servers, ports, tiers) | PTN-REG-001, ARC-TOP-001/002 | Loader test passes | **done** (2026-11-28) |
 | T-005 `servers/hearth` + `servers/hullbridge` manifests with a `ping` network each | ARC-TOP-001 | `/api/v1/list` shows `ping` on 8200 and 8300 | **done** (2026-11-28; placeholder ping network per site) |
 | T-006 Gateway skeleton: static files, `/api/chat` streaming proxy, `/health` | ARC-CHAT-001, ARC-TOP-002 | TestClient tests; browser chat with `ping` | **done** (2026-11-28) |
 | T-007 `scripts/run_all.py` (start/health-wait/stop, `--tier`) | ARC-TOP-003 | One command starts everything; Ctrl-C stops all | **done** (2026-11-28; `--self-test`) |
-| T-008 Model check: `ping` answers via Otari default and the fallback | ARC-NET-002 VERIFY | MANUAL record of model + latency | blocked: needs a key in `.env` |
+| T-008 Model check: `ping` answers via Otari default and the fallback | ARC-NET-002 VERIFY | MANUAL record of model + latency | doing (2026-12-01): OpenRouter, `qwen/qwen3.8-flash`. A direct tool-call probe answers in 2.2 s with a correct call; the Hearth network runs on it (T-205). Single-agent answers take 7–22 s, while partner and letter flows take 67–118 s (too slow for the demo video). No `FALLBACK_MODEL` yet |
 | T-009 Resolve OPENs: deadline/team, NHS facts, name check | PLT-DEMO-004, PTN-1 | Recorded in specs | blocked: needs your answers |
 
 ## Phase 1: Hearth core, no AI (M2)
@@ -51,7 +51,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | T-202 `hearth_family_hub.hocon`: `hearth_assistant` + `school_letter_reader`, `appointments_agent`, `shopping_agent` | HUB-NET (rev) | Loads on 8200; `/connectivity` correct | **done** (2026-11-28; `pytest -m server` checks it on a live server) |
 | T-203 Chat UI: streaming, cards, Undo toast | ARC-CHAT-001..003 | Page works with chat off | **done** (2026-11-28; browser check 2026-11-30 in T-802: Allow card, confirm card, Undo toast) |
 | T-204 Debug in nsflow (optional) | ARC-STACK-001 | Graph matches the spec | todo (optional) |
-| T-205 Live: letter → timeline; overview Q&A; "Pay the school trip for me." declined | HUB-NET sample queries, ARC-TEST-002 | `smoke.py --network hearth_family_hub` green (MANUAL) | blocked: needs a key in `.env` (T-008); `smoke.py` is ready |
+| T-205 Live: letter → timeline; overview Q&A; "Pay the school trip for me." declined | HUB-NET sample queries, ARC-TEST-002 | `smoke.py --network hearth_family_hub` green (MANUAL) | **done** (2026-12-01; all 6 queries ok on `qwen/qwen3.8-flash`, reviewed: letter → items added, with a duplicate flagged; overview correct; payment declined with a reminder offered. The run found a seed bug (school events could land on the INSET day), fixed in HUB-DATA-004) |
 
 ## Phase 3: Booking engine + Dental (M3)
 

@@ -100,6 +100,17 @@ def test_hub_data_004_seed_relative_to_any_today(today):
     assert age_on(names["Leo"]["birthYear"], today) == 4
 
 
+def test_hub_data_004_school_events_avoid_closures():
+    # Found in the T-205 live run: on Tue 1 Dec the non-uniform day landed on the INSET day.
+    from common.demo_calendar import school_closures
+    for offset in range(14):
+        today = date(2026, 11, 23) + timedelta(days=offset)
+        doc = seed(today)
+        closed = school_closures(today)
+        school = [e for e in doc["events"] if e["source"] == "school_letter"]
+        assert school and all(e["date"] not in closed for e in school), (today, school)
+
+
 # ------------------------------------------------------------------ HUB-OPS-001
 
 def test_hub_ops_001_refusal_changes_nothing(store):

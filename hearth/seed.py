@@ -32,9 +32,11 @@ def seed(today: date | None = None) -> dict[str, Any]:
 
     pe_day = next_school_day(t)                         # PE kit today (or the next school day)
     inset = inset_day(t)                                # shared with Leisure's holiday club (PTN-3)
-    clash_day = next_school_day(t, 2)
-    if clash_day == inset:
-        clash_day = next_school_day(clash_day, 1)
+    def open_day(at_least: int) -> date:                # a school day that isn't the INSET day
+        day = next_school_day(t, at_least)
+        return next_school_day(day, 1) if day == inset else day
+
+    clash_day = open_day(2)
     half_term = demo_half_term(t)[0]                    # a Monday 6–7 weeks out (common.demo_calendar)
     tomorrow = d(1)
 
@@ -91,7 +93,7 @@ def seed(today: date | None = None) -> dict[str, Any]:
              "memberId": "m1", "kind": "kit", "source": "school_letter", "recurring": "weekly"},
             {"id": "e2", "date": iso(tomorrow), "start": "14:00", "end": "16:00",
              "title": "Birthday party at the soft play", "memberId": "m1", "kind": "other", "source": None, "recurring": None},
-            {"id": "e3", "date": iso(next_school_day(t, 6)), "start": "08:45", "end": None,
+            {"id": "e3", "date": iso(open_day(6)), "start": "08:45", "end": None,
              "title": "Non-uniform day (£1)", "memberId": "m1", "kind": "payment",
              "source": "school_letter", "recurring": None, "amountP": 100},
             {"id": "e4", "date": iso(clash_day), "start": "14:00", "end": "17:00",
