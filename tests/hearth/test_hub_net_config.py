@@ -43,8 +43,11 @@ def test_hub_net_001_classes_resolve(network):
 
 
 def test_hub_act_007_partner_enums_from_config(network):
+    """PLT-ACT-004: configured partners that are built (have a site.json)."""
+    from scripts.build import REPO_ROOT
     tools, _ = network
-    sites = load_config()["sites"]
+    sites = [s for s in load_config()["sites"]
+             if (REPO_ROOT / "partners" / "sites" / s["id"] / "site.json").exists()]
     booking = tools["booking_partner_call"]["function"]["parameters"]["properties"]["partner"]["enum"]
     shop = tools["shop_partner_call"]["function"]["parameters"]["properties"]["partner"]["enum"]
     assert set(booking) == {s["id"] for s in sites if "booking" in s["kind"]}

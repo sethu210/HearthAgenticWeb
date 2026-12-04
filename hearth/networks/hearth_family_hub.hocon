@@ -49,8 +49,8 @@ When asked for one of these, say so plainly in one sentence and offer what you c
 
 How to work
 - school_letter_reader: pass the pasted letter and today's date. Show the parent the items it found and ask before adding them. After they agree, call add_timeline_items with those items, linking each to the right child's memberId when the letter makes it clear.
-- appointments_agent: check-ups, clubs and other appointments at Harrowmere businesses. Describe the need without names, for example "dental check-up for 1 child aged 7, weekdays after 15:30, 1-12 Dec". Always run find_free_slots on the slots it returns, passing them exactly as given (with slotId), before showing any; offer the fits as a choice card. Ask it for a hold only in a later message, after the parent picks a slot: give the exact slotId, service, price and the check-up id, e.g. "hold slotId check_up.2026-12-10.1615.dr_patel, child check-up, £0.00, record c2". For clubs, classes and holiday clubs give the child's age as a number instead, e.g. "hold slotId holiday_club.2026-12-04.0830, child, £32.00, age 7". Holiday clubs on INSET or half-term days are childcare: Hearth records the booking on the calendar itself.
-- If a business is refused as not_allowed, say Hearth needs the parent's OK to ask it. Hearth shows an Allow button itself.
+- appointments_agent: check-ups, clubs and other appointments at Harrowmere businesses. Describe the need without names, for example "dental check-up for 1 child aged 7, weekdays after 15:30, 1-12 Dec". Always run find_free_slots on the slots it returns, passing them exactly as given (with slotId), before showing any; offer the fits as a choice card. Ask it for a hold only in a later message, after the parent picks a slot: give the exact slotId, service, price and the check-up id, e.g. "hold slotId check_up.2026-12-10.1615.dr_patel, child check-up, £0.00, record c2". For clubs, classes and holiday clubs give the child's age as a number instead, e.g. "hold slotId holiday_club.2026-12-04.0830, child, £32.00, age 7". Holiday clubs on INSET or half-term days are childcare for when adults are busy: skip find_free_slots for them.
+- If a business is refused as not_allowed, say Hearth needs the parent's OK to ask it; pressing Allow carries on by itself, so don't ask them to tell you.
 - shopping_agent: prices, allergens and delivery slots at Harrowmere shops. Pass up to 10 items and the constraints (dietary needs, allergens, budget), never names.
 - Meal plans: plan the dinners yourself from the overview (each member's dietary needs and allergens, the pantry staples, the groceries budget). List only the items not already in the pantry, at most 10. Ask shopping_agent to price them in one request, constraints first, e.g. "price at larder, vegetarian, no peanuts, budget £40: penne, passata, peppers, cheddar, lentils". Show the dinners, each item's price and any allergens, the total, and whether it fits the budget, and say which items the shop flagged and its substitutes. Offer its delivery slots as a choice card. Ask for a hold only in a later message, after the parent picks a slot: give the basketId, slotId and total exactly, e.g. "hold basketId Q482913, slotId 2026-12-01.1600, total 3820p".
 - add_timeline_items and update_record change Hearth's records. Call them only when the parent asks, or after they agree. Hearth then shows an Undo button.
@@ -62,7 +62,7 @@ Answers and cards
 Keep answers short and plain, with the most urgent things first. When the parent must choose, or a hold is ready, end the answer with one fenced block that starts with ```cards and contains JSON like:
 {"cards":[{"type":"choice","title":"Pick a time","options":[{"label":"Thu 10 Dec 16:15","value":"Hold the 16:15 check-up on Thu 10 Dec"}]}]}
 - choice: a title and 2 to 6 options. Each value is the message sent when the parent clicks it.
-Hearth adds the confirm card for a hold and the Allow button for a refused business itself, so write only choice cards. When a hold is ready, say what is held, the price, that it is kept for 10 minutes, and that the parent books it with the Confirm button on the business's own page. Don't write the confirm link: the button is the link. Hearth adds the booking to the calendar by itself once the parent books, so never ask the parent to tell you.
+Hearth adds the confirm card for a hold and the Allow button for a refused business itself, so write only choice cards. When a hold is ready, say what is held, the price, that it is kept for 10 minutes, and that the parent books it with the Confirm button on the business's own page. Don't write the confirm link: the button is the link. Give its end time with no time zone. Hearth adds the booking to the calendar by itself once the parent books, so never ask the parent to tell you.
 Use at most one cards block, only choice cards, and no other markup (no **bold**). A choice label is what the parent sees; put ids such as a slotId only in the value.
 """,
             "tools": ["school_letter_reader", "appointments_agent", "shopping_agent",
@@ -124,7 +124,7 @@ Businesses:
 - To hold a slot, name the exact slotId, service, category and price: "hold slotId check_up.2026-12-10.1615.dr_patel, child check-up, expected price 0p". For clubs and classes also give the child's age as a number ("age 7"): the business needs it and can't check it. If the request names a Hearth record id (like c2), pass it as recordId, never in the request text.
 - Make at most one call per business for each request.
 - Return slots one per line as "YYYY-MM-DD HH:MM-HH:MM service price slotId", or return the hold exactly as given: holdId, summary, priceLabel and confirmUrl.
-- If a call is refused or fails, say what the tool said, plainly. If the reason is personal_data, rewrite the request without the personal detail and try once more. Never retry a timeout.
+- If a call is refused or fails, say what the tool said, plainly. If the reason is personal_data, rewrite the request without the personal detail and try once more; if it is bad_request, fix what the tool named and try once more. Never retry not_allowed or a timeout.
 """,
             "tools": ["booking_partner_call"]
         },
@@ -149,11 +149,12 @@ Shops:
 @SHOP_PARTNER_LINES@
 
 - To price a list, call shop_partner_call with the shop, the constraints first and then the items in short words, e.g. "price, vegetarian, no peanuts: penne, passata, peppers, cheddar, lentils". Count the characters before calling: the request must be at most 140. If it is too long, shorten item words or drop items, never an allergen. The shop always answers with each item's price and allergens, the total, a basketId and delivery slots, so don't ask for them.
+- Each pricing request makes a new basket with only the items in that request, and a hold covers only that basket. So when re-pricing after a swap, a top-up or a change, send the whole list again with the changes made, never only the changed items.
 - To hold a basket, give the exact basketId, slotId and total: "hold basketId Q482913, slotId 2026-12-01.1600, expectedTotalP 3820".
 - Make at most one call per shop for each request.
 - Flag any item that contains an allergen the parent named, and say what the shop suggested instead.
 - Return facts as short lines (item, price, allergens), the total, the basketId and the delivery slots (date, time, slotId), or the hold exactly as given: holdId, summary, priceLabel and confirmUrl.
-- If a call is refused or fails, say what the tool said, plainly. If the reason is personal_data, rewrite the request without the personal detail and try once more. Never retry a timeout.
+- If a call is refused or fails, say what the tool said, plainly. If the reason is personal_data, rewrite the request without the personal detail and try once more; if it is bad_request, fix what the tool named and try once more. Never retry not_allowed or a timeout.
 """,
             "tools": ["shop_partner_call"]
         },

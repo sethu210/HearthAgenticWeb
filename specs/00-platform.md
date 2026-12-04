@@ -85,6 +85,7 @@ Retired IDs, which are never reused:
 - an `irreversible` effect (booking, ordering, paying, sending, deleting) is **never** an LLM-callable tool (ARC-HITL).
 
 **PLT-ACT-004** (MUST) IDs in parameter schemas are `enum`s built from real data at build time. Strings and numbers are bounded. Formats such as dates and times are checked in code, and the expected format is stated in the description.
+- Hearth's partner enums and business lists hold only partners that are built (`partners/sites/<id>/site.json` exists), each with its tagline. Added 2026-12-04 (T-008): asked for a holiday club, the model picked the unbuilt Little Nest Childcare, listed by name only, over Harrowmere Leisure.
 **PLT-ACT-005** (MUST) Dates are returned as ISO (`2026-12-04`) **and** a label (`Fri 4 Dec 2026`). Times are `HH:MM`, 24-hour, Europe/London. Money is returned as pence (`priceP`) **and** a label (`£12.50`). Today is computed on every call.
 **PLT-ACT-006** (MUST) Holds take `expectedPriceP` or `expectedTotalP`. A mismatch is refused.
 

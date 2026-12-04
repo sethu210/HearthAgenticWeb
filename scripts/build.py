@@ -138,13 +138,20 @@ def reminders_manifest(household_id: str = "default") -> dict[str, Any]:
         "sly_data": {"household_id": household_id}, "metadata": {"user_id": "system"}}}
 
 
-def partner_values(config: dict) -> dict[str, str]:
-    """Partner enums and directory lines from config (PLT-ACT-004: enums built at build time)."""
+def partner_values(config: dict, sites_dir: Path | None = None) -> dict[str, str]:
+    """Partner enums and directory lines (PLT-ACT-004: enums built at build time from real data).
+    Only partners with a site.json are offered, each with its tagline: a configured but unbuilt
+    partner (Tier 3) has nothing to answer with, and a bare name misleads the model (T-008)."""
+    sites_dir = sites_dir or REPO_ROOT / "partners" / "sites"
     values = {}
     for kind in ("booking", "shop"):
-        sites = [s for s in config["sites"] if kind in s["kind"].split("+")]
+        sites = []
+        for s in config["sites"]:
+            path = sites_dir / s["id"] / "site.json"
+            if kind in s["kind"].split("+") and path.exists():
+                sites.append({**s, "tagline": json.loads(path.read_text(encoding="utf-8")).get("tagline", "")})
         values[f"@{kind.upper()}_PARTNERS@"] = json.dumps([s["id"] for s in sites])
-        lines = [f"- {s['id']}: {s['name']}" for s in sites]
+        lines = [f"- {s['id']}: {s['name']}" + (f" ({s['tagline']})" if s["tagline"] else "") for s in sites]
         values[f"@{kind.upper()}_PARTNER_LINES@"] = "\n".join(lines)
     return values
 

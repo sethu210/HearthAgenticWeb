@@ -1,5 +1,7 @@
 """PLT-TOOL-010 / ARC-REPO-001 / ARC-NET-002: generated server files."""
 
+import json
+
 from pyhocon import ConfigFactory
 
 from scripts import build
@@ -69,3 +71,13 @@ def test_plt_tool_010_check_mode_writes_nothing(tmp_path):
     out = tmp_path / "out"
     assert build.main(["--check", "--out", str(out)]) == 0
     assert not out.exists()
+
+
+def test_plt_act_004_partner_lists_only_built_sites_with_taglines():
+    from common.config import load_config
+    values = build.partner_values(load_config())
+    booking = json.loads(values["@BOOKING_PARTNERS@"])
+    assert "leisure" in booking and "littlenest" not in booking          # Tier 3: no site.json yet
+    assert "- leisure: Harrowmere Leisure (Swimming, football and holiday clubs" in values["@BOOKING_PARTNER_LINES@"]
+    assert "Little Nest" not in values["@BOOKING_PARTNER_LINES@"]
+    assert json.loads(values["@SHOP_PARTNERS@"]) == ["larder", "outfitters", "paws"]
