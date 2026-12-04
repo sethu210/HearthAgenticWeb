@@ -65,7 +65,7 @@ function renderCards(cards, root, sendText) {
         button.addEventListener("click", () => {
           buttons.forEach((b) => { b.disabled = true; });
           button.classList.add("chosen");
-          sendText(option.value);
+          sendText(option.value, option.label);
         });
         return button;
       });
@@ -123,6 +123,8 @@ function mount(root) {
   };
 
   // Other page code can send a message: el.dispatchEvent(new CustomEvent("chat:send", {detail: text})).
+  // A choice card sends its value but shows its label (HUB-CHAT-002): values can carry ids.
+  let shownAs = null;
   root.addEventListener("chat:send", (event) => {
     if (send.disabled || typeof event.detail !== "string") return;
     input.value = event.detail;
@@ -140,7 +142,8 @@ function mount(root) {
     event.preventDefault();
     const text = input.value.trim();
     if (!text) return;
-    log.append(el("p", "chat-msg chat-user", text));
+    log.append(el("p", "chat-msg chat-user", shownAs || text));
+    shownAs = null;
     root.lastUserText = text;            // the Allow card re-sends it (HUB-PRIV-004)
     input.value = "";
     setBusy(true);
@@ -165,8 +168,9 @@ function mount(root) {
           progress.append(el("li", "", `${data.origin || "agent"}: ${data.text}`));
         } else if (event === "answer") {
           if (data.text) log.append(el("p", "chat-msg chat-agent", data.text));
-          const cards = renderCards(data.cards, root, (text) => {
+          const cards = renderCards(data.cards, root, (text, label) => {
             input.value = text;
+            shownAs = label || null;
             form.requestSubmit();
           });
           if (cards) log.append(cards);

@@ -138,6 +138,7 @@ Neuro SAN has no documented step that waits for a person to approve a tool call 
 - keeps `chat_context` per `sessionId` in memory.
 
 **ARC-CHAT-002** (MUST) The answer may contain one JSON block (`{"cards":[…]}`) for choice lists and confirm cards. The UI renders it; plain text is otherwise shown as text.
+- The gateway tidies the text (`common.cards.tidy_text`, 2026-12-04): it drops `**`/`__` emphasis markers, and when it sends a confirm card it drops any line that repeats a confirm link, since the card's button is the link.
 
 **ARC-CHAT-003** (MUST) Each site works with chat turned off or the server down: forms, lists and booking work.
 

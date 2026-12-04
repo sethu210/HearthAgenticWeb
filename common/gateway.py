@@ -20,7 +20,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from common.cards import extract_cards, partner_directory
+from common.cards import extract_cards, partner_directory, tidy_text
 from common.config import REPO_ROOT, get_site, load_config, server_url, site_origin
 
 log = logging.getLogger("gateway")
@@ -224,9 +224,9 @@ def create_gateway(
                 text, found = extract_cards(answer, partners)
                 if observer:
                     found = merge_cards(found, observer.cards(token), partners)
-                yield sse("answer", {"text": text, "cards": found})
+                yield sse("answer", {"text": tidy_text(text, found), "cards": found})
             else:
-                yield sse("answer", {"text": answer})
+                yield sse("answer", {"text": tidy_text(answer, [])})
         except httpx.HTTPError:
             yield sse("error", {"reason": "assistant_disconnected"})
         finally:

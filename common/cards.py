@@ -81,3 +81,18 @@ def partner_directory(config: dict) -> dict[str, dict[str, str]]:
     from common.config import site_origin
     return {s["id"]: {"name": s["name"], "origin": site_origin(config, s)}
             for s in config["sites"] if s["kind"] != "hub"}
+
+
+EMPHASIS = re.compile(r"(\*\*|__)(?=\S)(.+?)(?<=\S)\1")
+
+
+def tidy_text(text: str, cards: list[dict[str, Any]]) -> str:
+    """ARC-CHAT-002: the chat shows plain text. Drops **bold**/__bold__ markers and, when a
+    confirm card is shown, any line that repeats a confirm link (the card's button is the link)."""
+    urls = [c["confirmUrl"] for c in cards if c.get("type") == "confirm"]
+    lines = text.split("\n")
+    if urls:
+        lines = [line for line in lines
+                 if not any(url in line for url in urls) and "/confirm?hold=" not in line]
+    text = EMPHASIS.sub(r"\2", "\n".join(lines))
+    return re.sub(r"\n{3,}", "\n\n", text).strip()

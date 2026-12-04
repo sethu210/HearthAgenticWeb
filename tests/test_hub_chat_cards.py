@@ -112,3 +112,18 @@ def test_arc_hitl_002_gateway_adds_confirm_and_allow_cards_from_relay(tmp_path):
          "confirmUrl": f"http://127.0.0.1:8101/confirm?hold={real}"},
         {"type": "allow", "partner": "leisure", "partnerName": "Harrowmere Leisure"},
     ]
+
+
+def test_arc_chat_002_tidy_text_drops_bold_markers():
+    from common.cards import tidy_text
+    assert tidy_text("Held for you: **Tue 8 Dec, £0.00** and __soon__.", []) == "Held for you: Tue 8 Dec, £0.00 and soon."
+    assert tidy_text("2 * 3 ** 4 stays", []) == "2 * 3 ** 4 stays"
+
+
+def test_arc_chat_002_tidy_text_drops_confirm_link_lines_only_with_a_confirm_card():
+    from common.cards import tidy_text
+    url = "http://127.0.0.1:8101/confirm?hold=H1"
+    text = f"Held for 10 minutes.\n\nConfirm on the practice's page: {url}\n\nBook it there."
+    card = {"type": "confirm", "confirmUrl": url}
+    assert tidy_text(text, [card]) == "Held for 10 minutes.\n\nBook it there."
+    assert url in tidy_text(text, [])                     # no card: the link is the only way there

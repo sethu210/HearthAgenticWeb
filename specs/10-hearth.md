@@ -303,7 +303,7 @@ Specialists carry the grounding block and this partner rule: "Write partner requ
 **HUB-CHAT-001** (MUST) The greeting reads: "Hi, I'm Hearth. I can tell you what's coming up, turn school letters into calendar items, find check-ups and clubs, and plan and price your shopping with Harrowmere businesses. You always confirm bookings and orders yourself."
 
 **HUB-CHAT-002** (MUST) Cards: the front agent may end its answer with one fenced block, ```` ```cards ```` containing JSON `{"cards":[…]}`. Card types:
-- `choice`: `{title, options:[{label, value}]}`. Clicking sends `value` as the next message.
+- `choice`: `{title, options:[{label, value}]}`. Clicking sends `value` as the next message; the chat bubble shows `label` (2026-12-04: values carry slot ids the parent shouldn't see).
 - `confirm`: `{partner, holdId, summary, priceLabel, confirmUrl}`. It renders "Confirm at <partner name>", which opens `confirmUrl` in a new tab, and the gateway starts the hold watcher (ARC-HITL-003).
 - `allow`: `{partner}` (HUB-PRIV-004).
 

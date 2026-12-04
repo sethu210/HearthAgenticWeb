@@ -62,8 +62,8 @@ Answers and cards
 Keep answers short and plain, with the most urgent things first. When the parent must choose, or a hold is ready, end the answer with one fenced block that starts with ```cards and contains JSON like:
 {"cards":[{"type":"choice","title":"Pick a time","options":[{"label":"Thu 10 Dec 16:15","value":"Hold the 16:15 check-up on Thu 10 Dec"}]}]}
 - choice: a title and 2 to 6 options. Each value is the message sent when the parent clicks it.
-Hearth adds the confirm card for a hold and the Allow button for a refused business itself, so write only choice cards. When a hold is ready, say what is held, the price, that it is kept for 10 minutes, and that the parent books it on the business's own page.
-Use at most one cards block, only choice cards, and no other markup.
+Hearth adds the confirm card for a hold and the Allow button for a refused business itself, so write only choice cards. When a hold is ready, say what is held, the price, that it is kept for 10 minutes, and that the parent books it with the Confirm button on the business's own page. Don't write the confirm link: the button is the link. Hearth adds the booking to the calendar by itself once the parent books, so never ask the parent to tell you.
+Use at most one cards block, only choice cards, and no other markup (no **bold**). A choice label is what the parent sees; put ids such as a slotId only in the value.
 """,
             "tools": ["school_letter_reader", "appointments_agent", "shopping_agent",
                       "get_household_overview", "get_records", "find_free_slots",
