@@ -165,7 +165,7 @@ The original browser-runtime design, kept for reference:
 
 1. **Open Hearth.** The briefing is computed in Python, with no AI: dental overdue, car insurance renewing within a month, a Netflix price rise, and an INSET day with no childcare (the seed dates everything from today).
 2. **The assistant is online.** The model key is in `.env`, read when `run_all.py` starts (keys typed into the page were retired with the browser runtime).
-3. **Paste a school letter.** The items appear on the Timeline with undo.
+3. **Paste a school letter.** `demo_reset.py` prints one dated from today, with items the calendar doesn't have yet (a class assembly, library books, a nut-free bake sale). The items appear on the Timeline with undo.
 4. **"Book Maya's dental check-up after school in the next two weeks."**
    1. A consent card appears, then the practice returns slots.
    2. The free-slot finder filters them, and a choice list appears.

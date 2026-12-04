@@ -73,7 +73,7 @@ Run it before each take.
 | --- | --- | --- |
 | 1 | Open <http://127.0.0.1:8080> | Briefing: dental overdue, car insurance, Netflix price rise, INSET day with no childcare |
 | 2 | Point at "Assistant online" | The model from `.env` is in use |
-| 3 | Assistant: paste a school letter (the first sample in `hearth/networks/hearth_family_hub.hocon`) | Items added to the calendar, with an Undo toast |
+| 3 | Assistant: paste the school letter that `demo_reset.py` prints (dated from today) | The assistant lists the assembly, library books and nut-free bake sale; after you agree they go on the calendar with an Undo toast |
 | 4 | "Book Maya's dental check-up after school in the next two weeks." | Allow card → slots → choice → confirm card; book in the Dental tab; "Booked at …" toast |
 | 5 | "Book a holiday club for Maya on the INSET day." | Leisure sessions → confirm in the Leisure tab |
 | 6 | "Plan 5 dinners: Maya's vegetarian with a peanut allergy, £40." | Larder prices and allergens → order in the Larder tab |

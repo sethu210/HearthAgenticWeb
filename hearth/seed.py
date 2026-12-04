@@ -25,6 +25,30 @@ def iso(day: date) -> str:
     return day.isoformat()
 
 
+def _open_day(t: date, at_least: int, taken: set[date]) -> date:
+    """The first school day at least `at_least` days after t that isn't in `taken`."""
+    day = next_school_day(t, at_least)
+    while day in taken:
+        day = next_school_day(day, 1)
+    return day
+
+
+def demo_letter(today: date | None = None) -> str:
+    """HUB-DATA-004: the school letter for demo step 3, dated from today. Its three items are
+    not in the seed and fall on school days with no seeded event and no INSET day."""
+    t = today or today_london()
+    doc = seed(t)
+    taken = {inset_day(t)} | {date.fromisoformat(e["date"]) for e in doc["events"]}
+    days = []
+    for at_least in (3, 5, 8):
+        day = _open_day(t, at_least, taken | set(days))
+        days.append(day)
+    assembly, books, bake_sale = (f"{day.strftime('%A')} {day.day} {day.strftime('%B')}" for day in days)
+    return (f"Here's a letter from school: Year 2's class assembly is on {assembly} at 9:00, and parents "
+            f"are welcome. Please return library books by {books}. Our bake sale is on {bake_sale}: "
+            f"please send in a cake, and remember the school is nut-free. Add what matters to the calendar.")
+
+
 def seed(today: date | None = None) -> dict[str, Any]:
     t = today or today_london()
     d = lambda days: t + timedelta(days=days)          # noqa: E731
@@ -33,8 +57,7 @@ def seed(today: date | None = None) -> dict[str, Any]:
     pe_day = next_school_day(t)                         # PE kit today (or the next school day)
     inset = inset_day(t)                                # shared with Leisure's holiday club (PTN-3)
     def open_day(at_least: int) -> date:                # a school day that isn't the INSET day
-        day = next_school_day(t, at_least)
-        return next_school_day(day, 1) if day == inset else day
+        return _open_day(t, at_least, {inset})
 
     clash_day = open_day(2)
     half_term = demo_half_term(t)[0]                    # a Monday 6–7 weeks out (common.demo_calendar)

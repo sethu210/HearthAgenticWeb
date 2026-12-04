@@ -99,6 +99,7 @@ Phase 1 notes (T-101, 2026-11-28). The validator is `hearth/schema.py`, and thes
 - **Delete all household data**: a confirm dialog, then the row, receipt, digests and chat sessions are deleted.
 
 **HUB-DATA-004** (MUST) First run with no data offers "Start empty" or "Load demo family". The seed (`hearth/seed.py`) is a fictional family: 2 adults (Sam, Alex), 2 children (Maya, 7; Leo, 4), a dog (Biscuit). Seeded dates are **relative to today**, so the demo always shows overdue and upcoming items.
+- Demo letter (2026-12-04): `seed.demo_letter(today)` gives the step 3 school letter, printed by `demo_reset.py`. Its items (class assembly, library books, nut-free bake sale) are not in the seed and fall on school days with no seeded event and no INSET day. Why: the old sample repeated the seed's non-uniform day and consent slip with fixed dates, so a live run found "already covered" and a date mix-up instead of adding items.
 
 ## HUB-OPS: Operations (`store.py` + `api.py`)
 

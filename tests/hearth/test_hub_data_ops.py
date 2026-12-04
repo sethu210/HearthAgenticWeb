@@ -320,3 +320,23 @@ def test_hub_ops_ics_export_counts_dated_items(store):
     assert result["count"] > 10 and "UID:o1@hearth" in result["ics"]
     future = (TODAY + timedelta(days=400)).isoformat()
     assert future.replace("-", "") not in result["ics"]
+
+
+def test_hub_data_004_demo_letter_has_new_items_on_free_school_days():
+    import re as _re
+    from datetime import date as _date, datetime as _dt, timedelta as _td
+    from hearth.seed import demo_letter, seed
+    for offset in range(0, 40):
+        today = _date(2026, 11, 20) + _td(days=offset)
+        letter = demo_letter(today)
+        doc = seed(today)
+        days = [_dt.strptime(f"{m} {today.year}", "%A %d %B %Y").date()
+                for m in _re.findall(r"(\w+day \d+ \w+)", letter)]
+        days = [d if d >= today else d.replace(year=today.year + 1) for d in days]
+        assert len(set(days)) == 3, letter
+        busy = {e["date"] for e in doc["events"]} | {t.get("date") for t in doc["schoolTerms"]}
+        for day in days:
+            assert day > today and day.weekday() < 5 and day.isoformat() not in busy, (today, day)
+        titles = " ".join(e["title"] for e in doc["events"]).lower() + " ".join(t["title"] for t in doc["tasks"]).lower()
+        for item in ("assembly", "library", "bake sale"):
+            assert item in letter and item not in titles, item

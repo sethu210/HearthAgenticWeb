@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from common.config import host, load_config  # noqa: E402
 from hearth import ops  # noqa: E402
+from hearth.seed import demo_letter  # noqa: E402
 from hearth.store import DEFAULT_DB, HOUSEHOLD_ID, Store  # noqa: E402
 from partners.booking.store import data_dir  # noqa: E402
 
@@ -64,6 +65,8 @@ def main(argv: list[str] | None = None) -> int:
     result = reset(Path(os.environ.get("HEARTH_DB") or DEFAULT_DB), data_dir())
     print(f"Hearth: demo family loaded into {result['hearth']}; no partners allowed yet.")
     print(f"Partners: moved {', '.join(result['moved']) or 'nothing'} to data/partners/old/.")
+    print("\nStep 3 letter (paste into the assistant):")
+    print(demo_letter())
     return 0
 
 
