@@ -22,5 +22,6 @@ markers = ["server: starts a real neuro-san server (opt-in: uv run pytest -m ser
 
 [dependency-groups]
 dev = [
+    "playwright>=1.65.3",
     "pytest>=9.2.0",
 ]
