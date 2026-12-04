@@ -212,14 +212,14 @@ def test_t504_price_then_hold_basket_and_order(stack):
 
     done = stack["larder"].post(f"/api/holds/{card['holdId']}/confirm", headers={"Origin": LARDER},
                                 json={"name": "Robin Ashdown", "address": "2 Fictional Row",
-                                      "postcode": "SS5 6AB"}).json()
+                                      "postcode": "ZZ99 9ZZ"}).json()
     assert done["ok"]
     changed = watch_once(store)
     assert {"holdId": card["holdId"], "status": "confirmed", "ref": done["ref"]}.items() <= changed[0].items()
     doc = store.load("default")
     assert doc["bookings"][-1]["ref"] == done["ref"] and doc["bookings"][-1]["date"] == slot["dateIso"]
     assert doc["undo"][-1]["label"] == f"Ordered at Harrowmere Larder ({done['ref']})"
-    assert "Robin" not in json.dumps(doc) and "SS5 6AB" not in json.dumps(doc)    # ARC-PRIV-003
+    assert "Robin" not in json.dumps(doc) and "ZZ99 9ZZ" not in json.dumps(doc)    # ARC-PRIV-003
 
 
 def test_t701_demo_step_5_holiday_club_on_inset_day(stack):

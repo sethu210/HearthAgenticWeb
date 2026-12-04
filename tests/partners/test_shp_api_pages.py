@@ -14,7 +14,7 @@ from partners.shop.coded_tools import shop_tools as base
 
 ORIGIN = "http://127.0.0.1:8102"
 H = {"Origin": ORIGIN}
-DETAILS = {"name": "Zed Quillfeather", "address": "1 Fictional Row", "postcode": "SS5 6AB", "phone": "07700 900123",
+DETAILS = {"name": "Zed Quillfeather", "address": "1 Fictional Row", "postcode": "ZZ99 9ZZ", "phone": "07700 900123",
            "notes": "Secret note"}
 LINES = [{"productId": "olive_oil_500ml", "qty": 4}, {"productId": "passata_500g", "qty": 2}]    # £19.90
 
@@ -79,7 +79,7 @@ def test_shp_api_001_checkout_on_the_page(client):
     order = {"lines": LINES, "slotId": slot, "expectedTotalP": priced["totalP"], **DETAILS}
     done = client.post("/api/order", json=order, headers=H).json()
     assert done["ok"] and re.fullmatch(r"HLA-\d{5}", done["ref"])
-    found = client.post("/api/lookup", json={"orderNo": done["ref"], "postcode": "ss56ab"}, headers=H).json()
+    found = client.post("/api/lookup", json={"orderNo": done["ref"], "postcode": "zz999zz"}, headers=H).json()
     assert found["order"]["ref"] == done["ref"]
     miss = client.post("/api/lookup", json={"orderNo": done["ref"], "postcode": "SS1 1AA"}, headers=H)
     assert miss.status_code == 404 and miss.json()["reason"] == "not_found"
@@ -110,7 +110,7 @@ def test_arc_hitl_002_hold_through_tools_then_confirm_on_page(client):
     assert client.get("/api/holds/" + "0" * 32).status_code == 404
     status = client.get(f"/api/holds/{held['holdId']}").json()
     assert status["ref"] == done["ref"]
-    assert not any(secret in str(status) for secret in ("Zed", "Fictional Row", "SS5", "07700", "Secret"))
+    assert not any(secret in str(status) for secret in ("Zed", "Fictional Row", "ZZ99", "07700", "Secret"))
 
 
 def test_shp_act_tools_refuse_and_never_order():

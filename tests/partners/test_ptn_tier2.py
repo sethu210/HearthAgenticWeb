@@ -177,10 +177,10 @@ def test_ptn_5_booking_and_shop_holds_dispatch(paws, tmp_path):
     booked = paws.post(f"/api/holds/{stay_hold['holdId']}/confirm", headers=H,
                        json={"name": "Ann Example", "email": "ann@mail.example"}).json()
     ordered = paws.post(f"/api/holds/{basket_hold['holdId']}/confirm", headers=H,
-                        json={"name": "Ann Example", "address": "1 Row", "postcode": "SS5 6AB"}).json()
+                        json={"name": "Ann Example", "address": "1 Row", "postcode": "ZZ99 9ZZ"}).json()
     assert re.fullmatch(r"HPA-\d{4}", booked["ref"]) and re.fullmatch(r"HPA-\d{5}", ordered["ref"])
     assert paws.post("/api/lookup", headers=H, json={"ref": booked["ref"], "lastName": "Example"}).json()["ok"]
-    assert paws.post("/api/lookup", headers=H, json={"orderNo": ordered["ref"], "postcode": "SS5 6AB"}).json()["ok"]
+    assert paws.post("/api/lookup", headers=H, json={"orderNo": ordered["ref"], "postcode": "ZZ99 9ZZ"}).json()["ok"]
     unknown = "0" * 32
     assert paws.post(f"/api/holds/{unknown}/decline", headers=H, json={}).status_code == 404
 

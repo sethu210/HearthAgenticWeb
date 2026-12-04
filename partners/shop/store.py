@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS orders (
     slot       TEXT NOT NULL,
     name       TEXT NOT NULL,
     address    TEXT NOT NULL,
-    postcode   TEXT NOT NULL,        -- normalised, e.g. "SS5 6AB"
+    postcode   TEXT NOT NULL,        -- normalised, e.g. "ZZ99 9ZZ"
     phone      TEXT NOT NULL DEFAULT '',
     notes      TEXT NOT NULL DEFAULT '',
     hold_id    TEXT,

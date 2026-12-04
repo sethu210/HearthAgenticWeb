@@ -17,7 +17,7 @@ from partners.shop.store import ShopStore
 
 NOW = datetime(2026, 11, 30, 8, 0, tzinfo=timezone.utc)
 MON, TUE, WED = "2026-11-30.1600", "2026-12-01.1600", "2026-12-02.1600"
-DETAILS = {"name": "Zed Quillfeather", "address": "1 Fictional Row", "postcode": "ss5 6ab",
+DETAILS = {"name": "Zed Quillfeather", "address": "1 Fictional Row", "postcode": "zz99 9zz",
            "phone": "07700 900123", "notes": "Secret note"}
 
 SHOP = {
@@ -210,7 +210,7 @@ def test_arc_hitl_003_status_has_no_personal_data(shop, store):
     held = hold(shop, store, BIG)
     engine.confirm_hold(shop, store, held["holdId"], DETAILS, NOW)
     text = str(engine.hold_status(store, held["holdId"], NOW))
-    for secret in ("Zed", "Quillfeather", "Fictional Row", "SS5", "07700", "Secret"):
+    for secret in ("Zed", "Quillfeather", "Fictional Row", "ZZ99", "07700", "Secret"):
         assert secret not in text
     status = engine.hold_status(store, held["holdId"], NOW)
     assert status["lines"][0]["allergens"] == ["milk"] and status["dateIso"] == "2026-12-01"
@@ -275,10 +275,10 @@ def test_shp_ops_002_details(shop, store, field, value, reason):
 def test_shp_ops_001_place_order_and_lookup(shop, store):
     done = engine.place_order(shop, store, {"lines": BIG, "slotId": WED, "expectedTotalP": 4349, **DETAILS}, NOW)
     assert done["ok"] and done["totalLabel"] == "£43.49"
-    found = engine.lookup(store, done["ref"].lower(), "SS56AB", NOW)            # postcode normalised
+    found = engine.lookup(store, done["ref"].lower(), "ZZ999ZZ", NOW)            # postcode normalised
     assert found["ok"] and found["order"]["lines"][0]["name"] == "Big hamper"
     assert "Zed" not in str(found)
-    assert engine.lookup(store, done["ref"], "SS5 6AC", NOW) == engine.lookup(store, "TST-00000", "SS5 6AB", NOW) \
+    assert engine.lookup(store, done["ref"], "ZZ99 9ZY", NOW) == engine.lookup(store, "TST-00000", "ZZ99 9ZZ", NOW) \
         == {"ok": False, "reason": "not_found"}
 
 
@@ -347,3 +347,12 @@ def test_shp_act_001_info(larder):
     assert info["delivery"]["feeLabel"] == "£3.50" and info["delivery"]["freeOverLabel"] == "£40.00"
     assert info["giftWrap"] is None and len(info["allergens"]) == 14
     assert info["pageUrl"] == "http://127.0.0.1:8102/"
+
+
+def test_shp_act_008_holdable_quote_carries_delivery_slots(shop, store):
+    quoted = engine.price_lines(shop, store, {"lines": BIG}, NOW, quote=True)
+    slots = engine.delivery_slots(shop, store, {}, NOW)["slots"]
+    assert [s["slotId"] for s in quoted["deliverySlots"]] == [s["slotId"] for s in slots[:engine.QUOTE_SLOTS]]
+    assert set(quoted["deliverySlots"][0]) <= {"slotId", "dateLabel", "start", "end"}
+    small = engine.price_lines(shop, store, {"lines": [{"productId": "penny", "qty": 1}]}, NOW, quote=True)
+    assert "deliverySlots" not in small                                          # not holdable: no slots

@@ -24,6 +24,7 @@ from partners.shop.store import ShopStore, ShopTx, iso
 
 HOLD_MINUTES = 10
 QUOTE_MINUTES = 60
+QUOTE_SLOTS = 4                   # delivery slots returned with a holdable quote
 MAX_TERMS = 12
 DEFAULT_MAX = 30
 HOLD_ID = re.compile(r"^[0-9a-f]{32}$")
@@ -450,6 +451,10 @@ def price_lines(site: dict, store: ShopStore, args: dict, now: datetime | None =
                                         for line in priced], bool(args.get("giftWrap")),
                             iso(now + timedelta(minutes=QUOTE_MINUTES)))
             result["basketId"] = basket_id
+    if "basketId" in result:                    # holdable: offer slots in the same answer (T-008)
+        slots = delivery_slots(site, store, {}, now).get("slots", [])[:QUOTE_SLOTS]
+        result["deliverySlots"] = [{k: s[k] for k in ("slotId", "dateLabel", "start", "end") if k in s}
+                                   for s in slots]
     return result
 
 

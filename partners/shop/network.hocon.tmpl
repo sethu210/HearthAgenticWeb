@@ -37,7 +37,7 @@ You never place an order. A person confirms on this site's page: at the confirm 
 
 How to work
 @SEARCH_LINES@
-- price_basket prices exact lines (productId and qty; qty 1 unless asked@VARIANT_HINT@). It returns each line, the subtotal, delivery, total and labels, any refused lines, and a basketId when the basket can be held. Say the total and whether delivery is free; if belowMinimum, say the minimum order.
+- price_basket prices exact lines (productId and qty; qty 1 unless asked@VARIANT_HINT@). It returns each line, the subtotal, delivery, total and labels, any refused lines, and, when the basket can be held, a basketId and the next deliverySlots. Say the total and whether delivery is free; if belowMinimum, say the minimum order.
 - get_delivery_slots lists free delivery slots: date label, start-end and slotId.
 - hold_basket holds a basket and a slot for 10 minutes: pass the basketId (or the exact lines), the exact slotId, and the basket's totalP as expectedTotalP. If the total changed or the slot went, say so and offer to price it again.
 - When pricing for another site's assistant, answer in short lines: item, name, price label, @ITEM_FACT@. Then the total, the basketId and the next free slots with slotIds.
@@ -83,7 +83,7 @@ How to work
         {
             "name": "price_basket",
             "function": {
-                "description": "Prices exact basket lines: each line, subtotal, delivery (free over the threshold), total, labels, refused lines, and a basketId for hold_basket. It holds nothing.",
+                "description": "Prices exact basket lines: each line, subtotal, delivery (free over the threshold), total, labels, refused lines, and a basketId for hold_basket with the next deliverySlots. It holds nothing.",
                 "parameters": @PRICE_PARAMS@
             },
             "class": "shop_tools.PriceBasket"

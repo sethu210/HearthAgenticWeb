@@ -28,7 +28,7 @@ const REASONS = {
   bad_gift_wrap: "Something went wrong with gift wrap. Please try again.",
   bad_name: "Enter your full name (up to 60 characters).",
   bad_address: "Enter the first line of your address (up to 100 characters).",
-  bad_postcode: "Enter a UK postcode, like SS5 6AB.",
+  bad_postcode: "Enter a UK postcode, like ZZ99 9ZZ.",
   bad_phone: "Enter a phone number with 10 to 13 digits, or leave it blank.",
   notes_too_long: "Delivery notes can be up to 200 characters.",
   hold_expired: "This hold has expired. Ask again for a new basket.",

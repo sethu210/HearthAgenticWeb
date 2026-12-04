@@ -72,7 +72,7 @@ def test_arc_partner_001_consent_refused_and_receipted(db):
     ("check-up for maya, aged 7", "name"),
     ("vaccination for Biscuit", "pet_name"),
     ("check-up for a child born 2019", "birth_year"),
-    ("home visit to SS5 6AB", "postcode"),
+    ("home visit to ZZ99 9ZZ", "postcode"),
     ("email me at parent@mail.example", "email"),
     ("call 07700 900123 to confirm", "phone"),
     ("call +44 7700 900123", "phone"),
@@ -84,7 +84,7 @@ def test_arc_partner_001_pii_filter(db, text, kind):
     assert fake.requests == []
     entry = receipt(db)[-1]
     assert entry["reason"] == f"personal_data:{kind}" and "[removed]" in entry["requestText"]
-    for secret in ("Maya", "maya", "Biscuit", "2019", "SS5 6AB", "parent@mail.example", "07700 900123"):
+    for secret in ("Maya", "maya", "Biscuit", "2019", "ZZ99 9ZZ", "parent@mail.example", "07700 900123"):
         assert secret not in entry["requestText"]
 
 

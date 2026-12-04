@@ -106,7 +106,7 @@ An expired hold shows the expiry message (as BKG-PAGE-003).
   - Delivery slot ids are `<YYYY-MM-DD>.<HHMM>`. Slots run from today for `aheadDays` days; today's slots are offered only before `sameDayCutoff` and before they start.
   - The same product and variant twice in one basket is merged into one line.
   - `hold_status` returns `kind: "order"`, the lines with allergens, the totals and the slot, plus `priceLabel` (the total) and `dateIso` (the delivery date), so Hearth's relay and watcher treat it like a booking hold. It returns no delivery details.
-  - Checkout details are a name, an address line (1–100), a UK-shaped postcode (stored normalised, e.g. "SS5 6AB"), an optional phone and notes. There is no email: "Find my order" uses the order number and postcode.
+  - Checkout details are a name, an address line (1–100), a UK-shaped postcode (stored normalised, e.g. "ZZ99 9ZZ"), an optional phone and notes. There is no email: "Find my order" uses the order number and postcode.
 
 ## SHP-API: Partner gateway REST
 
@@ -130,7 +130,7 @@ An expired hold shows the expiry message (as BKG-PAGE-003).
 
 - Implementation (T-500):
   - `search_products`: dietary `tags` and the `freeFrom` allergens filter the matches, and `freeFrom` also leaves out products that **may contain** the allergen. The result also has `filteredOut`, the best match a filter removed and why (`because`), so the agent can say "the granola may contain peanuts" and offer the substitute from `results`. With no `terms`, REST `/api/search` lists the catalogue (optional `category` and `query`) for the page.
-  - `price_basket` lists refused lines in `refusals` and prices the rest. A basket with no refusals that meets the minimum also gets a `basketId` ("Q" + 6 digits, valid 60 minutes).
+  - `price_basket` lists refused lines in `refusals` and prices the rest. A basket with no refusals that meets the minimum also gets a `basketId` ("Q" + 6 digits, valid 60 minutes) and `deliverySlots`, the next 4 free slots (`slotId`, `dateLabel`, `start`, `end`). Added 2026-12-04 (T-008): in a live run the shop agent priced a basket but never fetched slots, so the parent had nothing to pick.
   - `hold_basket` takes that `basketId` instead of `lines`. Why: Hearth's partner requests are at most 140 characters (ARC-PARTNER-001), and ten product lines don't fit, but "hold basketId Q482913, slotId 2026-12-01.1600, expectedTotalP 3820" does. `lines` still works. It returns `priceLabel` too (the total).
 - AC:
   - REST `/api/search` and `search_products` return the same results;
