@@ -121,9 +121,12 @@ def test_hub_ops_003_write_reports_undo(stack):
 
 
 def test_arc_net_004_sly_data_reaches_specialists_tool(stack):
-    text = answer(chat(stack, 'call appointments_agent {"request": "call booking_partner_call '
-                              '{\\"partner\\": \\"dental\\", \\"request\\": \\"check-up for 1 child aged 7\\"}"}'))
-    assert "not_allowed" in text                      # the relay ran with the household found (T-401)
+    events = chat(stack, 'call appointments_agent {"request": "call booking_partner_call '
+                         '{\\"partner\\": \\"dental\\", \\"request\\": \\"check-up for 1 child aged 7\\"}"}')
+    # The relay ran with the household found (T-401): it answered not_allowed, so the gateway added an
+    # Allow card (since T-807 the gateway rewrites the text about allowing, so the card is the evidence).
+    cards = next(d.get("cards", []) for e, d in events if e == "answer")
+    assert {"type": "allow", "partner": "dental", "partnerName": "Harrowmere Family Dental"} in cards
 
 
 def test_front_agent_cannot_call_specialist_tools_directly(stack):

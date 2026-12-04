@@ -18,7 +18,8 @@ class UnknownMember(ValueError):
 def free_slots(state: dict, candidates: list[dict], member_id: str,
                today: date | None = None) -> dict[str, list]:
     """Keep a slot when it lies inside an adult availability window that weekday (touching
-    the edges is fine) and doesn't overlap the member's events, clubs or school hours.
+    the edges is fine), at least one adult has no event or club then (for a child), and it
+    doesn't overlap the member's events, clubs or school hours.
     Returns {fits: [slot + dateLabel], removed: [{slot, reasons}]}."""
     if not any(m["id"] == member_id for m in state.get("members", [])):
         raise UnknownMember(member_id)
@@ -48,4 +49,10 @@ def _reasons(state: dict, slot: dict, member_id: str, today: date | None) -> lis
     for b_start, b_end, why in busy_intervals(state, member_id, day):
         if start < b_end and b_start < end:
             reasons.append(why)
+    member = next(m for m in state.get("members", []) if m["id"] == member_id)
+    adults = [m["id"] for m in state.get("members", []) if m["role"] == "adult"]
+    if member["role"] == "child" and adults and all(        # T-809: someone has to take them
+            any(start < b_end and b_start < end for b_start, b_end, _ in busy_intervals(state, a, day))
+            for a in adults):
+        reasons.append("no_adult_free")
     return reasons

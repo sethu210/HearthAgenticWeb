@@ -17,7 +17,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 Progress (2026-12-04; deadline first week of January 2027): M1, M2 and M4 are done. M3 is done: demo
 steps 1–4 and 6–9 run live on `qwen/qwen3.8-flash:nitro`, each recorded as a clip with Playwright
 (`logs/recording/`, not in git). M5: Tier 2 is done and step 5 runs live; left are the final video
-(T-804), T-808 (optional), the T-809 decision, a fallback model (T-008), and the MANUAL checks in T-106 and T-108. Tier 3 (T-901) is
+(T-804), T-808 (optional) and the MANUAL checks in T-106 and T-108. Tier 3 (T-901) is
 optional.
 
 ## Phase 0: Foundation (M1)
@@ -32,7 +32,7 @@ optional.
 | T-005 `servers/hearth` + `servers/harrowmere` manifests with a `ping` network each | ARC-TOP-001 | `/api/v1/list` shows `ping` on 8200 and 8300 | **done** (2026-11-28; placeholder ping network per site) |
 | T-006 Gateway skeleton: static files, `/api/chat` streaming proxy, `/health` | ARC-CHAT-001, ARC-TOP-002 | TestClient tests; browser chat with `ping` | **done** (2026-11-28) |
 | T-007 `scripts/run_all.py` (start/health-wait/stop, `--tier`) | ARC-TOP-003 | One command starts everything; Ctrl-C stops all | **done** (2026-11-28; `--self-test`) |
-| T-008 Model check: `ping` answers via Otari default and the fallback | ARC-NET-002 VERIFY | MANUAL record of model + latency | doing (2026-12-01): OpenRouter, `qwen/qwen3.8-flash`. A direct tool-call probe answers in 2.2 s with a correct call; the Hearth network runs on it (T-205). Single-agent answers take 7–22 s, while partner and letter flows took 67–118 s. 2026-12-04: traced with `scripts/trace_chat.py`. Fixes: `REASONING_EFFORT=none` (hidden reasoning was 65–80% of output tokens); partners offer ≤ 10 slots from one `find_slots` call; shopping requests put allergens first. Now: letter 18 s, dental 37–45 s (was 123 s and timed out), meal plan 37–56 s. Per-call latency still spiked to 10–15 s at random (a meal-plan turn timed out at 120 s); `MODEL=qwen/qwen3.8-flash:nitro` (OpenRouter fastest-provider routing) had no call over 3 s in 12, and all 9 demo steps then ran live. Left: choose and try a `FALLBACK_MODEL` |
+| T-008 Model check: `ping` answers via Otari default and the fallback | ARC-NET-002 VERIFY | MANUAL record of model + latency | **done** (2026-12-04: OpenRouter only. Main `qwen/qwen3.8-flash:nitro`; fallback `deepseek/deepseek-v4.1-flash` as neuro-san `fallbacks` (a main call that fails or takes over 30 s goes to it), chosen from five probed models; checked live with a broken main model: the letter answered in 6 s. 2026-12-01: OpenRouter, `qwen/qwen3.8-flash`. A direct tool-call probe answers in 2.2 s with a correct call; the Hearth network runs on it (T-205). Single-agent answers take 7–22 s, while partner and letter flows took 67–118 s. 2026-12-04: traced with `scripts/trace_chat.py`. Fixes: `REASONING_EFFORT=none` (hidden reasoning was 65–80% of output tokens); partners offer ≤ 10 slots from one `find_slots` call; shopping requests put allergens first. Now: letter 18 s, dental 37–45 s (was 123 s and timed out), meal plan 37–56 s. Per-call latency still spiked to 10–15 s at random (a meal-plan turn timed out at 120 s); `MODEL=qwen/qwen3.8-flash:nitro` (OpenRouter fastest-provider routing) had no call over 3 s in 12, and all 9 demo steps then ran live. Fallback set (see above) |
 | T-009 Resolve OPENs: deadline/team, NHS facts, name check | PLT-DEMO-004, PTN-1 | Recorded in specs | **done** (2026-12-04): deadline first week of Jan 2027, team of one; NHS fully fictional; village renamed Hullbridge → Harrowmere (fictional) |
 
 ## Phase 1: Hearth core, no AI (M2)
@@ -117,7 +117,7 @@ optional.
 | T-806 Calendar shows "Sam: Sam: client visit" and "Alex: Alex: late shift" | HUB-DATA-004, HUB-UI | Seed titles without the name | **done** (2026-12-04; "Client visit", "Late shift"; a test checks no seeded title starts with its member's name) |
 | T-807 "Press Allow, then ask me again": the model says it although Allow carries on by itself | HUB-PRIV-004, ARC-CHAT-002 | The gateway drops the sentence when it adds an Allow card, or the wording is fixed | **done** (2026-12-04; `tidy_text` replaces sentences about allowing with one fixed sentence when an Allow card is sent (ARC-CHAT-002); checked live on the holiday club and dental requests) |
 | T-808 Privacy receipt shows a partner's raw answer (`**`, confirm links) | HUB-PRIV (rev) | Receipt text tidied like chat text (`tidy_text`) | todo (optional) |
-| T-809 Free slots check the weekly availability, not the adults' diary events | HUB-LOGIC-004 | OPEN: decide whether adults' events also block a slot | blocked: needs your decision (live runs offered slots on a day both adults were out; the assistant flagged it itself) |
+| T-809 Free slots check the weekly availability, not the adults' diary events | HUB-LOGIC-004 | A child's slot needs at least one adult with no event or club then | **done** (2026-12-04, decided: yes. Reason `no_adult_free`; spec and test updated; live: Monday slots while both adults were out were dropped and the assistant said why) |
 
 ### T-802 record (2026-11-30)
 

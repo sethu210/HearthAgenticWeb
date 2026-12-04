@@ -146,7 +146,7 @@ def first_slot(stack) -> dict:
 
 def test_hub_priv_004_not_allowed_gives_allow_card(stack):
     answer = chat(stack, hold_message(first_slot(stack)))
-    assert "not_allowed" in answer["text"]
+    assert answer["text"].endswith("it then carries on with this request by itself.")   # T-807
     assert {"type": "allow", "partner": "dental", "partnerName": "Harrowmere Family Dental"} in answer["cards"]
     assert stack["store"].watches("default") == []
 

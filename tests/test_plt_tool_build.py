@@ -81,3 +81,17 @@ def test_plt_act_004_partner_lists_only_built_sites_with_taglines():
     assert "- leisure: Harrowmere Leisure (Swimming, football and holiday clubs" in values["@BOOKING_PARTNER_LINES@"]
     assert "Little Nest" not in values["@BOOKING_PARTNER_LINES@"]
     assert json.loads(values["@SHOP_PARTNERS@"]) == ["larder", "outfitters", "paws"]
+
+
+def test_arc_net_002_fallback_model_when_set(tmp_path):
+    """T-008: FALLBACK_MODEL gives neuro-san a fallbacks list; a slow main call times out and falls over."""
+    build.build(tmp_path, {**REAL, "REASONING_EFFORT": "none", "FALLBACK_MODEL": "deepseek/deepseek-v4.1-flash"})
+    text = (tmp_path / "servers/harrowmere/registries/harrowmere_family_dental.hocon").read_text(encoding="utf-8")
+    primary, fallback = ConfigFactory.parse_string(text).get("llm_config.fallbacks")
+    assert primary["model_name"] == REAL["MODEL"] and primary["request_timeout"] == build.PRIMARY_TIMEOUT_S
+    assert primary["max_retries"] == 1
+    assert fallback["model_name"] == "deepseek/deepseek-v4.1-flash" and fallback["reasoning_effort"] == "none"
+    assert fallback["openai_api_base"] == REAL["OPENAI_API_BASE"] and "sk-secret-value" not in text
+    build.build(tmp_path, {**REAL, "FALLBACK_MODEL": REAL["MODEL"]})      # same model: no list
+    ping = ConfigFactory.parse_file(str(tmp_path / "servers/hearth/registries/ping.hocon"))
+    assert "fallbacks" not in ping.get("llm_config")

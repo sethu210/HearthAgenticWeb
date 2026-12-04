@@ -222,3 +222,17 @@ def test_hub_logic_004_events_clubs_past_and_format():
 def test_hub_logic_004_unknown_member():
     with pytest.raises(UnknownMember):
         free_slots(family(), [slot(0, "15:30", "15:45")], "m9", T)
+
+
+def test_hub_logic_004_child_slot_needs_an_adult_free():
+    """T-809: a child's slot is removed when every adult has an event or club then."""
+    busy = lambda mid, title: {"id": title, "date": iso(1), "title": title, "start": "15:00", "end": "17:00",
+                               "memberId": mid}
+    adults = [m["id"] for m in family()["members"] if m["role"] == "adult"]
+    state = family(availability=AVAILABILITY, events=[busy(a, f"Out {a}") for a in adults])
+    result = free_slots(state, [slot(1, "16:00", "16:20"), slot(1, "17:00", "17:20")], "m1", T)
+    assert [s["start"] for s in result["fits"]] == ["17:00"]                   # touching the end is fine
+    assert result["removed"][0]["reasons"] == ["no_adult_free"]
+    state = family(availability=AVAILABILITY, events=[busy(adults[0], "Out")])  # one adult still free
+    assert free_slots(state, [slot(1, "16:00", "16:20")], "m1", T)["fits"]
+    assert free_slots(state, [slot(1, "16:00", "16:20")], adults[1], T)["fits"]   # an adult's own slot

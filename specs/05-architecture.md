@@ -84,7 +84,9 @@ agenticWeb/
 ```
 
 This uses an OpenAI-compatible gateway (Otari or OpenRouter). The key is `OPENAI_API_KEY` from `.env`.
-When `REASONING_EFFORT` is set in `.env`, the build adds `"reasoning_effort": ${REASONING_EFFORT}`. Added 2026-12-04 (T-008): with `none`, `qwen/qwen3.8-flash` stops spending 65–80% of its output tokens on hidden reasoning and still calls tools. VERIFY: the default model calls tools reliably (T-205). Keep a fallback model in `.env.example`.
+When `REASONING_EFFORT` is set in `.env`, the build adds `"reasoning_effort": ${REASONING_EFFORT}`. Added 2026-12-04 (T-008): with `none`, `qwen/qwen3.8-flash` stops spending 65–80% of its output tokens on hidden reasoning and still calls tools. VERIFY: the default model calls tools reliably (T-205).
+
+Models come from OpenRouter only (decided 2026-12-04): `MODEL=qwen/qwen3.8-flash:nitro`. When `FALLBACK_MODEL` is set and differs from `MODEL`, the build writes `llm_config` as neuro-san's `{"fallbacks": [main, fallback]}`; the main entry gets `request_timeout: 30` and `max_retries: 1`, so a call that fails or stalls goes to the fallback model. Chosen fallback: `deepseek/deepseek-v4.1-flash` (2026-12-04 probe of five cheap tool-calling models: 5/5 correct `find_slots` calls, median 1.2 s; the dental and letter flows ran end to end; `openai/gpt-5-nano` was ruled out because it refuses `reasoning_effort: none`).
 
 **ARC-NET-003** (MUST) Deterministic work (slots, totals, clashes, CSV audit, renewals) is in Python coded tools (`CodedTool.async_invoke(args, sly_data)`), not in agent chains. Each coded tool has unit tests that need no LLM.
 

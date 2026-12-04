@@ -33,6 +33,7 @@ from partners.shop import network as shop_network  # noqa: E402
 from partners.shop.site import load_shop_site  # noqa: E402
 
 MOCK_LLM = {"class": "neuro_san.test.llms.chat_mock_llm.ChatMockLlm", "model_name": "echo"}
+PRIMARY_TIMEOUT_S = 30       # T-008: a main-model call slower than this goes to FALLBACK_MODEL
 SCRIPTED_LLM = {"class": "common.testing.scripted_llm.ScriptedLlm", "model_name": "scripted"}
 
 
@@ -53,16 +54,25 @@ def llm_config(settings: dict[str, str]) -> dict:
         return dict(SCRIPTED_LLM)
     if use_mock(settings):
         return dict(MOCK_LLM)
-    config = {
-        "class": "openai",
-        "model_name": settings["MODEL"],
-        "openai_api_base": settings["OPENAI_API_BASE"],
-        "use_responses_api": False,
-    }
-    effort = (settings.get("REASONING_EFFORT") or "").strip()
-    if effort:                                   # T-008: "none" turns a reasoning model's thinking off
-        config["reasoning_effort"] = effort
-    return config
+    def one(model: str) -> dict:
+        config = {
+            "class": "openai",
+            "model_name": model,
+            "openai_api_base": settings["OPENAI_API_BASE"],
+            "use_responses_api": False,
+        }
+        effort = (settings.get("REASONING_EFFORT") or "").strip()
+        if effort:                               # T-008: "none" turns a reasoning model's thinking off
+            config["reasoning_effort"] = effort
+        return config
+
+    primary = one(settings["MODEL"])
+    fallback = (settings.get("FALLBACK_MODEL") or "").strip()
+    if not fallback or fallback == settings["MODEL"]:
+        return primary
+    # T-008: a failed or stalled call on the main model is retried once on the fallback model.
+    primary.update(request_timeout=PRIMARY_TIMEOUT_S, max_retries=1)
+    return {"fallbacks": [primary, one(fallback)]}
 
 
 PING_HOCON = REPO_ROOT / "common" / "networks" / "ping.hocon"
