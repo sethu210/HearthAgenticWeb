@@ -64,6 +64,7 @@ Retired IDs, which are never reused:
 | **PLT-TOOL-011** | `scripts/run_all.py [--tier mvp\|tier2\|all] [--no-servers]` | ARC-TOP-003. Logs go to `logs/<process>.log`. |
 | **PLT-TOOL-012** | `scripts/smoke.py [--network <name>]` | ARC-TEST-002. |
 | **PLT-TOOL-013** | `scripts/new_partner.py <id> --kind booking\|shop` | Scaffolds `partners/sites/<id>/` with TODO-marked files and adds a config entry. |
+| **PLT-TOOL-014** | `scripts/trace_chat.py [--query N \| --text ...] [--network <name>]` | T-008. Sends one message to a network on the running stack (hearth by default, with `sly_data` as the gateway sets it, `turn_id` included) and stamps each streamed message with its arrival time. Writes `logs/trace-<label>.json` and a timeline `logs/trace-<label>.html` with the time per agent chain. Read-only apart from what the turn itself does. |
 
 ## PLT-NET: Network conventions (all networks)
 

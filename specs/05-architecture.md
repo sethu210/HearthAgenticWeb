@@ -83,7 +83,8 @@ agenticWeb/
 { "class": "openai", "model_name": ${MODEL}, "openai_api_base": ${OPENAI_API_BASE}, "use_responses_api": false }
 ```
 
-This uses an OpenAI-compatible gateway (Otari or OpenRouter). The key is `OPENAI_API_KEY` from `.env`. VERIFY: the default model calls tools reliably (T-205). Keep a fallback model in `.env.example`.
+This uses an OpenAI-compatible gateway (Otari or OpenRouter). The key is `OPENAI_API_KEY` from `.env`.
+When `REASONING_EFFORT` is set in `.env`, the build adds `"reasoning_effort": ${REASONING_EFFORT}`. Added 2026-12-04 (T-008): with `none`, `qwen/qwen3.8-flash` stops spending 65–80% of its output tokens on hidden reasoning and still calls tools. VERIFY: the default model calls tools reliably (T-205). Keep a fallback model in `.env.example`.
 
 **ARC-NET-003** (MUST) Deterministic work (slots, totals, clashes, CSV audit, renewals) is in Python coded tools (`CodedTool.async_invoke(args, sly_data)`), not in agent chains. Each coded tool has unit tests that need no LLM.
 

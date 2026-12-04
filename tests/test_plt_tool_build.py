@@ -55,6 +55,14 @@ def test_arc_net_002_mock_and_real_llm_config(tmp_path):
     assert ping.get("llm_config.model_name") == REAL["MODEL"]
     assert ping.get("llm_config.use_responses_api") is False
     assert "sk-secret-value" not in text          # PLT-REPO-003: key never written
+    assert "reasoning_effort" not in ping.get("llm_config")   # unset: the model's default
+
+
+def test_arc_net_002_reasoning_effort_passed_when_set(tmp_path):
+    build.build(tmp_path, {**REAL, "REASONING_EFFORT": "none"})
+    for server, network in (("hearth", "hearth_family_hub"), ("harrowmere", "harrowmere_family_dental")):
+        hocon = ConfigFactory.parse_file(str(tmp_path / f"servers/{server}/registries/{network}.hocon"))
+        assert hocon.get("llm_config.reasoning_effort") == "none", network
 
 
 def test_plt_tool_010_check_mode_writes_nothing(tmp_path):

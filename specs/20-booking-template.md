@@ -131,6 +131,7 @@ They follow PLT-SEC. `GET /api/holds/{holdId}` is also called by Hearth's gatewa
 
 - AC:
   - REST `/api/slots` and the `find_slots` tool return identical results for the same args and day;
+  - the assistant calls `find_slots` once per request with the default `max` and offers at most 10 slots, earliest first. Added 2026-12-04 (T-008): paging for "all" slots took 5 calls and a 40-slot answer that every later agent copied, about 60 s of a 99 s turn;
   - no tool schema has `name`, `email`, `phone` or `address`;
   - no tool result contains typed personal details;
   - every BKG-OPS-002 condition has a refusal test.

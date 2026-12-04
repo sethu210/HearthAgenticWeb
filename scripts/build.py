@@ -53,12 +53,16 @@ def llm_config(settings: dict[str, str]) -> dict:
         return dict(SCRIPTED_LLM)
     if use_mock(settings):
         return dict(MOCK_LLM)
-    return {
+    config = {
         "class": "openai",
         "model_name": settings["MODEL"],
         "openai_api_base": settings["OPENAI_API_BASE"],
         "use_responses_api": False,
     }
+    effort = (settings.get("REASONING_EFFORT") or "").strip()
+    if effort:                                   # T-008: "none" turns a reasoning model's thinking off
+        config["reasoning_effort"] = effort
+    return config
 
 
 PING_HOCON = REPO_ROOT / "common" / "networks" / "ping.hocon"

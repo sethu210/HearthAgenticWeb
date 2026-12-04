@@ -7,7 +7,7 @@ from pathlib import Path
 
 from common.config import REPO_ROOT
 
-LLM_KEYS = ("OPENAI_API_BASE", "OPENAI_API_KEY", "MODEL", "FALLBACK_MODEL")
+LLM_KEYS = ("OPENAI_API_BASE", "OPENAI_API_KEY", "MODEL", "FALLBACK_MODEL", "REASONING_EFFORT")
 
 
 def read_env_file(path: Path | None = None) -> dict[str, str]:
