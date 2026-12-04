@@ -14,6 +14,12 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | **M4 Proactive** | 6 | Daily digest from the periodic network |
 | **M5 Full** | 7–9 | Tier 2 + polish + video; Tier 3 as time allows |
 
+Progress (2026-12-04; deadline first week of January 2027): M1, M2 and M4 are done. M3 is done: demo
+steps 1–4 and 6–9 run live on `qwen/qwen3.8-flash:nitro`, each recorded as a clip with Playwright
+(`logs/recording/`, not in git). M5: Tier 2 is done and step 5 runs live; left are the final video
+(T-804), the demo fixes T-805–T-809, and the MANUAL checks in T-106 and T-108. Tier 3 (T-901) is
+optional.
+
 ## Phase 0: Foundation (M1)
 
 | Task | Requirements | Done when | Status |
@@ -26,7 +32,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | T-005 `servers/hearth` + `servers/harrowmere` manifests with a `ping` network each | ARC-TOP-001 | `/api/v1/list` shows `ping` on 8200 and 8300 | **done** (2026-11-28; placeholder ping network per site) |
 | T-006 Gateway skeleton: static files, `/api/chat` streaming proxy, `/health` | ARC-CHAT-001, ARC-TOP-002 | TestClient tests; browser chat with `ping` | **done** (2026-11-28) |
 | T-007 `scripts/run_all.py` (start/health-wait/stop, `--tier`) | ARC-TOP-003 | One command starts everything; Ctrl-C stops all | **done** (2026-11-28; `--self-test`) |
-| T-008 Model check: `ping` answers via Otari default and the fallback | ARC-NET-002 VERIFY | MANUAL record of model + latency | doing (2026-12-01): OpenRouter, `qwen/qwen3.8-flash`. A direct tool-call probe answers in 2.2 s with a correct call; the Hearth network runs on it (T-205). Single-agent answers take 7–22 s, while partner and letter flows took 67–118 s. 2026-12-04: traced with `scripts/trace_chat.py`. Fixes: `REASONING_EFFORT=none` (hidden reasoning was 65–80% of output tokens); partners offer ≤ 10 slots from one `find_slots` call; shopping requests put allergens first. Now: letter 18 s, dental 37–45 s (was 123 s and timed out), meal plan 37–56 s. Per-call latency still spiked to 10–15 s at random (a meal-plan turn timed out at 120 s); `MODEL=qwen/qwen3.8-flash:nitro` (OpenRouter fastest-provider routing) had no call over 3 s in 12. Open: a `FALLBACK_MODEL` |
+| T-008 Model check: `ping` answers via Otari default and the fallback | ARC-NET-002 VERIFY | MANUAL record of model + latency | doing (2026-12-01): OpenRouter, `qwen/qwen3.8-flash`. A direct tool-call probe answers in 2.2 s with a correct call; the Hearth network runs on it (T-205). Single-agent answers take 7–22 s, while partner and letter flows took 67–118 s. 2026-12-04: traced with `scripts/trace_chat.py`. Fixes: `REASONING_EFFORT=none` (hidden reasoning was 65–80% of output tokens); partners offer ≤ 10 slots from one `find_slots` call; shopping requests put allergens first. Now: letter 18 s, dental 37–45 s (was 123 s and timed out), meal plan 37–56 s. Per-call latency still spiked to 10–15 s at random (a meal-plan turn timed out at 120 s); `MODEL=qwen/qwen3.8-flash:nitro` (OpenRouter fastest-provider routing) had no call over 3 s in 12, and all 9 demo steps then ran live. Left: choose and try a `FALLBACK_MODEL` |
 | T-009 Resolve OPENs: deadline/team, NHS facts, name check | PLT-DEMO-004, PTN-1 | Recorded in specs | **done** (2026-12-04): deadline first week of Jan 2027, team of one; NHS fully fictional; village renamed Hullbridge → Harrowmere (fictional) |
 
 ## Phase 1: Hearth core, no AI (M2)
@@ -51,7 +57,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | T-202 `hearth_family_hub.hocon`: `hearth_assistant` + `school_letter_reader`, `appointments_agent`, `shopping_agent` | HUB-NET (rev) | Loads on 8200; `/connectivity` correct | **done** (2026-11-28; `pytest -m server` checks it on a live server) |
 | T-203 Chat UI: streaming, cards, Undo toast | ARC-CHAT-001..003 | Page works with chat off | **done** (2026-11-28; browser check 2026-11-30 in T-802: Allow card, confirm card, Undo toast) |
 | T-204 Debug in nsflow (optional) | ARC-STACK-001 | Graph matches the spec | todo (optional) |
-| T-205 Live: letter → timeline; overview Q&A; "Pay the school trip for me." declined | HUB-NET sample queries, ARC-TEST-002 | `smoke.py --network hearth_family_hub` green (MANUAL) | **done** (2026-12-01; all 6 queries ok on `qwen/qwen3.8-flash`, reviewed: letter → items added, with a duplicate flagged; overview correct; payment declined with a reminder offered. The run found a seed bug (school events could land on the INSET day), fixed in HUB-DATA-004) |
+| T-205 Live: letter → timeline; overview Q&A; "Pay the school trip for me." declined | HUB-NET sample queries, ARC-TEST-002 | `smoke.py --network hearth_family_hub` green (MANUAL) | **done** (2026-12-04: the step 3 letter is now `seed.demo_letter`, with items not in the seed; recorded live: 3 items added with Undo. 2026-12-01: all 6 queries ok on `qwen/qwen3.8-flash`, reviewed: letter → items added, with a duplicate flagged; overview correct; payment declined with a reminder offered. The run found a seed bug (school events could land on the INSET day), fixed in HUB-DATA-004) |
 
 ## Phase 3: Booking engine + Dental (M3)
 
@@ -62,7 +68,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | T-302 Holds: create, expire, confirm, decline; status endpoint | ARC-HITL-001/003 | Expiry + double-hold tests | **done** (2026-11-29) |
 | T-303 Partner gateway + page (services, hours, booking form, find booking) + `/confirm` page | BKG-PAGE-*, ARC-HITL-002, PLT-DEMO-001 | Works with the server down | **done** (2026-11-29; REST tested with no server; browser + a11y pass in T-802; axe DevTools run MANUAL) |
 | T-304 Coded tools + `network.hocon.tmpl`; `scripts/build.py` renders per-site HOCON, shims, manifest | BKG-NET (rev), ARC-REPO-001 | Build idempotent; network loads on 8300 | **done** (2026-11-29; `pytest -m server` holds through the agent and confirms over REST) |
-| T-305 Dental `site.json`, theme | PTN-1 | `smoke.py --network harrowmere_family_dental` green | doing: built; smoke green on the echo mock; live answers need a key (T-008), MANUAL review |
+| T-305 Dental `site.json`, theme | PTN-1 | `smoke.py --network harrowmere_family_dental` green | **done** (2026-12-04; smoke green on the echo mock; live answers reviewed in the traces and step 4 and 9 recordings. Changed: one `find_slots` call, at most 10 slots) |
 
 ## Phase 4: Hearth ↔ partners (M3)
 
@@ -70,7 +76,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | --- | --- | --- | --- |
 | T-401 `partner_call` relay: consent allowlist, PII filter, limits, timeout = unknown | ARC-PARTNER-001 | Relay tests (each refusal) | **done** (2026-11-29) |
 | T-402 Privacy receipt (relay log) + Settings "Allowed partners" | HUB-PRIV (rev), ARC-PARTNER-001 | No-names test | **done** (2026-11-29; switches in Privacy; scripted no-names run passes) |
-| T-403 `appointments_agent` → Dental: slots → free-slot filter → choice card → `hold_slot` → confirm card | HUB-NET (rev) | Demo step 4 (MANUAL) | doing: hold → confirm card → booking runs end to end with the scripted mock (`pytest -m server`); demo step 4 with a real model needs a key (MANUAL) |
+| T-403 `appointments_agent` → Dental: slots → free-slot filter → choice card → `hold_slot` → confirm card | HUB-NET (rev) | Demo step 4 (MANUAL) | **done** (2026-12-04; demo step 4 recorded live twice, about 100 s: Allow → slots → choice → hold → confirm page → "Booked at …" with Undo. Chat fixes from the recording: ARC-CHAT-002 text tidy, choice label in the bubble) |
 | T-404 Hold-status poller → booking logged in Hearth with Undo | ARC-HITL-003, ARC-PRIV-003 | Confirm, decline and expire paths tested | **done** (2026-11-29; toast checked in the browser 2026-11-30 with the scripted mock: "Booked at Harrowmere Family Dental (HFD-…) · Undo") |
 
 ## Phase 5: Shop engine + Larder (M3)
@@ -81,7 +87,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | T-501 Shop engine: catalogue, search, allergens, totals, slots, refusals | SHP-DATA-*, SHP-OPS-* | Totals boundary tests | **done** (2026-11-29) |
 | T-502 Shop gateway + page + `/confirm` (address form) | SHP-PAGE-001, ARC-HITL-002 | Works with the server down | **done** (2026-11-29; REST tested with no server; browser + a11y pass in T-802; axe DevTools run MANUAL) |
 | T-503 Larder `site.json` (60+ products, UK 14 allergens) | PTN-2, SHP-DATA-002/003 | Allergen consistency test | **done** (2026-11-29; 95 products) |
-| T-504 `shopping_agent` meal-plan flow → `hold_basket` → confirm | HUB-NET (rev) | Demo step 6 (MANUAL) | doing: price → basketId → hold → confirm card → order logged runs end to end with the scripted mock (`pytest -m server`); demo step 6 with a real model needs a key (MANUAL) |
+| T-504 `shopping_agent` meal-plan flow → `hold_basket` → confirm | HUB-NET (rev) | Demo step 6 (MANUAL) | **done** (2026-12-04; demo step 6 recorded live, about 105 s, order logged with Undo, after five takes. Fixes: allergens first in requests, whole list on re-price, household quantities to clear the £15 minimum, `deliverySlots` with a holdable quote (SHP-ACT-008)) |
 
 ## Phase 6: Reminders (M4)
 
@@ -95,7 +101,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 
 | Task | Requirements | Done when | Status |
 | --- | --- | --- | --- |
-| T-701 Leisure (session kind; holiday club on INSET days) | PTN-3 | Smoke green; demo step 5 | **done** (2026-11-29; smoke green on the echo mock; demo step 5 keyless with the scripted mock in `pytest -m server`; with a real model MANUAL) |
+| T-701 Leisure (session kind; holiday club on INSET days) | PTN-3 | Smoke green; demo step 5 | **done** (2026-11-29; smoke green on the echo mock; demo step 5 keyless with the scripted mock in `pytest -m server`. 2026-12-04: recorded live, about 90 s, after two fixes: only built partners offered (PLT-ACT-004), and holiday clubs skip `find_free_slots`) |
 | T-702 Outfitters (variants, gift wrap) | PTN-4 | Smoke green | **done** (2026-11-29; smoke green on the echo mock; browser pass in T-802) |
 | T-703 Paws (booking + shop) | PTN-5 | Smoke green | **done** (2026-11-29; `partners/combined/`; smoke green on the echo mock; browser pass in T-802) |
 
@@ -106,7 +112,12 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | T-801 No-PII run over the full smoke suite | ARC-TEST-003 | Passes | **done** (2026-11-30; `hearth/leakcheck.py` in `smoke.py` and the live flow test; `pytest -m server` passes with real relay calls; full smoke 12 networks green, no-PII ok but vacuous on the echo mock; a real-model smoke run is MANUAL) |
 | T-802 A11y pass on all built sites | PLT-A11Y-* | Recorded | **done** (2026-11-30; see the record below; the axe DevTools run is MANUAL) |
 | T-803 READMEs (run, ports, networks, privacy) | — | Written | **done** (2026-11-30; root `README.md`) |
-| T-804 Demo script run end to end + video | DESIGN §4 | Recorded | doing: prep done 2026-11-30 (`scripts/demo_reset.py` + tests, runbook in README, DESIGN §4 steps 1, 2 and 5 updated to the Neuro SAN setup; step 1 checked against the seed); blocked for the run and video: needs a key in `.env` (T-008) |
+| T-804 Demo script run end to end + video | DESIGN §4 | Recorded | doing: prep done 2026-11-30 (`scripts/demo_reset.py` + tests, runbook in README). 2026-12-04: every step (1–9) recorded live as a separate clip with Playwright and system Chrome (`logs/recording/record_*.py`); `demo_reset.py` prints the step 3 letter. Left: T-805–T-809, then one continuous run and the final video (MANUAL) |
+| T-805 Hearth gateway exits (code -1, empty log) after a recording ends; `run_all.py` then stops every site | ARC-TOP-003 | Cause found and fixed, or reproduced and ruled harmless | todo (seen twice on 2026-12-04, both just after a Playwright clip finished) |
+| T-806 Calendar shows "Sam: Sam: client visit" and "Alex: Alex: late shift" | HUB-DATA-004, HUB-UI | Seed titles without the name | todo |
+| T-807 "Press Allow, then ask me again": the model says it although Allow carries on by itself | HUB-PRIV-004, ARC-CHAT-002 | The gateway drops the sentence when it adds an Allow card, or the wording is fixed | todo (a prompt rule did not stop it) |
+| T-808 Privacy receipt shows a partner's raw answer (`**`, confirm links) | HUB-PRIV (rev) | Receipt text tidied like chat text (`tidy_text`) | todo (optional) |
+| T-809 Free slots check the weekly availability, not the adults' diary events | HUB-LOGIC-004 | OPEN: decide whether adults' events also block a slot | blocked: needs your decision (live runs offered slots on a day both adults were out; the assistant flagged it itself) |
 
 ### T-802 record (2026-11-30)
 
