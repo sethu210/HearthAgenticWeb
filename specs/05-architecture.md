@@ -41,7 +41,7 @@ Splitting them shows two organisations calling each other over HTTP. `config/sit
 
 **ARC-TOP-002** (MUST) There is one gateway per site: Hearth on 8080 and partners on 8101–8111 (PTN-REG). The browser talks only to its site's gateway, on the same origin, so no CORS is needed. The neuro-san servers are never called from a browser.
 
-**ARC-TOP-003** (MUST) Everything binds to 127.0.0.1. `scripts/run_all.py` starts both servers and all gateways for the tiers selected (`--tier mvp|tier2|all`). It waits until each is ready (servers: `GET /api/v1/list`; gateways: `GET /health`) and stops them all on Ctrl-C. `--self-test` sends "ping" through every gateway and exits 0 or 1.
+**ARC-TOP-003** (MUST) Everything binds to 127.0.0.1. `scripts/run_all.py` starts both servers and all gateways for the tiers selected (`--tier mvp|tier2|all`). It waits until each is ready (servers: `GET /api/v1/list`; gateways: `GET /health`) and stops them all on Ctrl-C. If a process exits, it logs the time and exit code to `logs/<name>.log` and starts it again, up to 3 times per process; after that it stops everything. Processes run with Python's `faulthandler` on. Added 2026-12-04 (T-805): the Hearth gateway twice exited with code -1 and an empty log, and one exit took every site down; it could not be reproduced. `--self-test` sends "ping" through every gateway and exits 0 or 1.
 - Verified 2026-11-28:
   - neuro-san 0.7.27 has no `/health` unless `AGENT_HEALTH_PROBE_PORT` is set, so `/api/v1/list` is used instead;
   - `AGENT_PORT` must be set as well as `AGENT_HTTP_PORT`, because it defaults to 8080, Hearth's port;
@@ -138,7 +138,7 @@ Neuro SAN has no documented step that waits for a person to approve a tool call 
 - keeps `chat_context` per `sessionId` in memory.
 
 **ARC-CHAT-002** (MUST) The answer may contain one JSON block (`{"cards":[…]}`) for choice lists and confirm cards. The UI renders it; plain text is otherwise shown as text.
-- The gateway tidies the text (`common.cards.tidy_text`, 2026-12-04): it drops `**`/`__` emphasis markers, and when it sends a confirm card it drops any line that repeats a confirm link, since the card's button is the link.
+- The gateway tidies the text (`common.cards.tidy_text`, 2026-12-04): it drops `**`/`__` emphasis markers, and when it sends a confirm card it drops any line that repeats a confirm link, since the card's button is the link. When it sends an Allow card, it replaces every sentence about allowing with one fixed sentence: "Press Allow below to let Hearth ask <business>; it then carries on with this request by itself." (T-807: the model kept telling the parent to ask again after Allow, though Allow re-sends the message, and a prompt rule did not stop it.)
 
 **ARC-CHAT-003** (MUST) Each site works with chat turned off or the server down: forms, lists and booking work.
 

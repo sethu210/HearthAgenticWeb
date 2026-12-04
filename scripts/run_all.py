@@ -27,6 +27,7 @@ from common.env import llm_settings, use_mock  # noqa: E402
 
 LOG_DIR = REPO_ROOT / "logs"
 READY_TIMEOUT_S = 90
+MAX_RESTARTS = 3      # per process; a gateway keeps no state in memory, so a restart is safe (T-805)
 
 
 @dataclass
@@ -36,6 +37,7 @@ class Proc:
     env: dict[str, str]
     ready_url: str
     popen: subprocess.Popen | None = field(default=None, repr=False)
+    restarts: int = 0
 
 
 def server_procs(config: dict, names: list[str], settings: dict[str, str]) -> list[Proc]:
@@ -53,7 +55,7 @@ def server_procs(config: dict, names: list[str], settings: dict[str, str]) -> li
         }
         if not use_mock(settings):
             env["OPENAI_API_KEY"] = settings["OPENAI_API_KEY"]
-        procs.append(Proc(f"server-{name}", [sys.executable, "-m", "common.ns_server"], env,
+        procs.append(Proc(f"server-{name}", [sys.executable, "-X", "faulthandler", "-m", "common.ns_server"], env,
                           f"{server_url(config, name)}/api/v1/list"))
     return procs
 
@@ -62,7 +64,7 @@ def gateway_procs(config: dict, sites: list[dict]) -> list[Proc]:
     procs = []
     host = config.get("host", "127.0.0.1")
     for site in sites:
-        base = [sys.executable, "-m", "uvicorn", "--host", host, "--port", str(site["port"]),
+        base = [sys.executable, "-X", "faulthandler", "-m", "uvicorn", "--host", host, "--port", str(site["port"]),
                 "--log-level", "warning"]
         env = {"PYTHONPATH": str(REPO_ROOT)}
         if site["kind"] == "hub":
@@ -74,12 +76,41 @@ def gateway_procs(config: dict, sites: list[dict]) -> list[Proc]:
     return procs
 
 
-def start(proc: Proc) -> None:
+def stamp() -> str:
+    return time.strftime("%Y-%m-%d %H:%M:%S")
+
+
+def start(proc: Proc, append: bool = False) -> None:
+    """Start a process; its output goes to logs/<name>.log (appended on a restart)."""
     LOG_DIR.mkdir(exist_ok=True)
-    log = open(LOG_DIR / f"{proc.name}.log", "w", encoding="utf-8")
+    log = open(LOG_DIR / f"{proc.name}.log", "a" if append else "w", encoding="utf-8")
+    log.write(f"--- {stamp()} {'restarted' if append else 'started'} by run_all.py\n")
+    log.flush()
     env = {**os.environ, **proc.env}
     proc.popen = subprocess.Popen(proc.args, env=env, cwd=REPO_ROOT, stdout=log,
                                   stderr=subprocess.STDOUT)
+
+
+def supervise(procs: list[Proc], restart=start, ready=None) -> str | None:
+    """T-805: one check. A process that exited is logged with time and exit code and started
+    again, up to MAX_RESTARTS times. Returns a message when run_all.py must stop, else None."""
+    ready = ready or wait_ready
+    for proc in procs:
+        code = proc.popen.poll()
+        if code is None:
+            continue
+        line = f"{stamp()} {proc.name} exited ({code})"
+        with open(LOG_DIR / f"{proc.name}.log", "a", encoding="utf-8") as log:
+            log.write(f"--- {line}\n")
+        if proc.restarts >= MAX_RESTARTS:
+            return f"{line}; restarted {proc.restarts} times already. Stopping. See logs/{proc.name}.log"
+        proc.restarts += 1
+        print(f"{line}. Restarting ({proc.restarts}/{MAX_RESTARTS}).", flush=True)
+        restart(proc, append=True)
+        if ready([proc]):
+            return f"{proc.name} did not come back. Stopping. See logs/{proc.name}.log"
+        print(f"{stamp()} {proc.name} is back.", flush=True)
+    return None
 
 
 def wait_ready(procs: list[Proc], timeout: float = READY_TIMEOUT_S) -> list[str]:
@@ -181,10 +212,10 @@ def main(argv: list[str] | None = None) -> int:
             return 1 if failures else 0
         print("\nCtrl-C stops everything.")
         while True:
-            for proc in procs:
-                if proc.popen.poll() is not None:
-                    print(f"{proc.name} exited ({proc.popen.returncode}). Stopping. See logs/{proc.name}.log")
-                    return 1
+            problem = supervise(procs)
+            if problem:
+                print(problem)
+                return 1
             time.sleep(1)
     except KeyboardInterrupt:
         print("\nStopping...")

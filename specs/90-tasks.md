@@ -17,7 +17,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 Progress (2026-12-04; deadline first week of January 2027): M1, M2 and M4 are done. M3 is done: demo
 steps 1–4 and 6–9 run live on `qwen/qwen3.8-flash:nitro`, each recorded as a clip with Playwright
 (`logs/recording/`, not in git). M5: Tier 2 is done and step 5 runs live; left are the final video
-(T-804), the demo fixes T-805–T-809, and the MANUAL checks in T-106 and T-108. Tier 3 (T-901) is
+(T-804), T-808 (optional), the T-809 decision, a fallback model (T-008), and the MANUAL checks in T-106 and T-108. Tier 3 (T-901) is
 optional.
 
 ## Phase 0: Foundation (M1)
@@ -113,9 +113,9 @@ optional.
 | T-802 A11y pass on all built sites | PLT-A11Y-* | Recorded | **done** (2026-11-30; see the record below; the axe DevTools run is MANUAL) |
 | T-803 READMEs (run, ports, networks, privacy) | — | Written | **done** (2026-11-30; root `README.md`) |
 | T-804 Demo script run end to end + video | DESIGN §4 | Recorded | doing: prep done 2026-11-30 (`scripts/demo_reset.py` + tests, runbook in README). 2026-12-04: every step (1–9) recorded live as a separate clip with Playwright and system Chrome (`logs/recording/record_*.py`); `demo_reset.py` prints the step 3 letter. Left: T-805–T-809, then one continuous run and the final video (MANUAL) |
-| T-805 Hearth gateway exits (code -1, empty log) after a recording ends; `run_all.py` then stops every site | ARC-TOP-003 | Cause found and fixed, or reproduced and ruled harmless | todo (seen twice on 2026-12-04, both just after a Playwright clip finished) |
-| T-806 Calendar shows "Sam: Sam: client visit" and "Alex: Alex: late shift" | HUB-DATA-004, HUB-UI | Seed titles without the name | todo |
-| T-807 "Press Allow, then ask me again": the model says it although Allow carries on by itself | HUB-PRIV-004, ARC-CHAT-002 | The gateway drops the sentence when it adds an Allow card, or the wording is fixed | todo (a prompt rule did not stop it) |
+| T-805 Hearth gateway exits (code -1, empty log) after a recording ends; `run_all.py` then stops every site | ARC-TOP-003 | Cause found and fixed, or reproduced and ruled harmless | **done** (2026-12-04): not reproduced in two clip-and-poll runs. A forced kill (`Stop-Process -Force`) gives exactly the same code, 4294967295, so the process was most likely ended from outside rather than crashing. Mitigated (ARC-TOP-003): `run_all.py` logs each exit with time and code and restarts the process, up to 3 times (checked live: back in about 2 s); `faulthandler` is on, so a real crash leaves a trace |
+| T-806 Calendar shows "Sam: Sam: client visit" and "Alex: Alex: late shift" | HUB-DATA-004, HUB-UI | Seed titles without the name | **done** (2026-12-04; "Client visit", "Late shift"; a test checks no seeded title starts with its member's name) |
+| T-807 "Press Allow, then ask me again": the model says it although Allow carries on by itself | HUB-PRIV-004, ARC-CHAT-002 | The gateway drops the sentence when it adds an Allow card, or the wording is fixed | **done** (2026-12-04; `tidy_text` replaces sentences about allowing with one fixed sentence when an Allow card is sent (ARC-CHAT-002); checked live on the holiday club and dental requests) |
 | T-808 Privacy receipt shows a partner's raw answer (`**`, confirm links) | HUB-PRIV (rev) | Receipt text tidied like chat text (`tidy_text`) | todo (optional) |
 | T-809 Free slots check the weekly availability, not the adults' diary events | HUB-LOGIC-004 | OPEN: decide whether adults' events also block a slot | blocked: needs your decision (live runs offered slots on a day both adults were out; the assistant flagged it itself) |
 

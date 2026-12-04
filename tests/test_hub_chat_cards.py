@@ -127,3 +127,17 @@ def test_arc_chat_002_tidy_text_drops_confirm_link_lines_only_with_a_confirm_car
     card = {"type": "confirm", "confirmUrl": url}
     assert tidy_text(text, [card]) == "Held for 10 minutes.\n\nBook it there."
     assert url in tidy_text(text, [])                     # no card: the link is the only way there
+
+
+def test_hub_priv_004_allow_card_replaces_ask_me_again_sentences():
+    """T-807: with an Allow card the gateway gives one fixed, true sentence about Allow."""
+    from common.cards import tidy_text
+    allow = {"type": "allow", "partner": "leisure", "partnerName": "Harrowmere Leisure"}
+    text = ("Harrowmere Leisure hasn't allowed me to ask them yet. Please tap Allow for Harrowmere Leisure, "
+            "then ask me again and I'll check the slots for Wed 9 Dec.\n\n- Plan: pasta on Mon\n- Pocket money allowance: £5")
+    tidy = tidy_text(text, [allow])
+    assert "ask me again" not in tidy and "hasn't allowed" not in tidy
+    assert "- Plan: pasta on Mon" in tidy and "allowance: £5" in tidy                # other lines stay
+    assert tidy.endswith("Press Allow below to let Hearth ask Harrowmere Leisure; "
+                         "it then carries on with this request by itself.")
+    assert tidy_text("Tap Allow, then ask me again.", []) == "Tap Allow, then ask me again."   # no card: untouched

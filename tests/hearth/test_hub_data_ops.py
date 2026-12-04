@@ -340,3 +340,14 @@ def test_hub_data_004_demo_letter_has_new_items_on_free_school_days():
         titles = " ".join(e["title"] for e in doc["events"]).lower() + " ".join(t["title"] for t in doc["tasks"]).lower()
         for item in ("assembly", "library", "bake sale"):
             assert item in letter and item not in titles, item
+
+
+def test_hub_data_004_seed_titles_do_not_repeat_the_member_name():
+    """T-806: the calendar puts the member's name first, so a title must not start with it."""
+    from hearth.seed import seed
+    doc = seed()
+    names = {m["id"]: m["firstName"] for m in doc["members"]}
+    for section in ("events", "tasks"):
+        for item in doc[section]:
+            name = names.get(item.get("memberId"))
+            assert not (name and item["title"].startswith(f"{name}:")), item["title"]
