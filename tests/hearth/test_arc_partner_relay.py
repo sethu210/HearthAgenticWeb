@@ -1,6 +1,6 @@
 """ARC-PARTNER-001, HUB-ACT-007, HUB-PRIV-001/003/004: the partner_call relay, no LLM.
 
-A MockTransport stands in for the hullbridge server and the partner gateway.
+A MockTransport stands in for the harrowmere server and the partner gateway.
 """
 
 import json
@@ -24,7 +24,7 @@ def db(isolated_hearth_db):
 
 
 class Partner:
-    """Fake hullbridge server + partner gateway. Records every request."""
+    """Fake harrowmere server + partner gateway. Records every request."""
 
     def __init__(self, answer="Free: Thu 10 Dec 16:15", hold_status="held", fail=None):
         self.answer, self.hold_status, self.fail = answer, hold_status, fail
@@ -60,7 +60,7 @@ def receipt(db):
 def test_arc_partner_001_consent_refused_and_receipted(db):
     fake = Partner()
     result = call(db, fake, allowed=())
-    assert result["reason"] == "not_allowed" and result["partnerName"] == "Hullbridge Family Dental"
+    assert result["reason"] == "not_allowed" and result["partnerName"] == "Harrowmere Family Dental"
     assert fake.requests == []                                           # nothing was sent
     entry = receipt(db)[-1]
     assert (entry["outcome"], entry["reason"], entry["turn"], entry["requestText"]) == (
@@ -101,10 +101,10 @@ def test_arc_partner_001_pii_filter_allows_ordinary_requests(db, text):
 def test_arc_partner_001_sends_only_the_request(db):
     fake = Partner()
     result = call(db, fake)
-    assert result == {"ok": True, "partner": "dental", "partnerName": "Hullbridge Family Dental",
+    assert result == {"ok": True, "partner": "dental", "partnerName": "Harrowmere Family Dental",
                       "answer": "Free: Thu 10 Dec 16:15"}
     sent = fake.requests[0]
-    assert sent.url == "http://127.0.0.1:8300/api/v1/hullbridge_family_dental/streaming_chat"
+    assert sent.url == "http://127.0.0.1:8300/api/v1/harrowmere_family_dental/streaming_chat"
     assert json.loads(sent.content) == {"user_message": {"text": OK_REQUEST}}      # no sly_data leaves
     entry = receipt(db)[-1]
     assert (entry["outcome"], entry["responseText"]) == ("ok", "Free: Thu 10 Dec 16:15")

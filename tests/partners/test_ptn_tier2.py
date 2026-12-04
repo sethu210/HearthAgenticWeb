@@ -80,9 +80,9 @@ def test_ptn_3_swimming_is_a_10_week_course(store):
 
 def test_t701_first_sentence_has_no_digits(tmp_path):
     assert build.build(tmp_path, MOCK) == []
-    path = tmp_path / "servers" / "hullbridge" / "registries" / "hullbridge_leisure.hocon"
+    path = tmp_path / "servers" / "harrowmere" / "registries" / "harrowmere_leisure.hocon"
     tools = {t["name"]: t for t in ConfigFactory.parse_file(str(path))["tools"]}
-    first = tools["hullbridge_leisure_assistant"]["instructions"].strip().split("\n")[0]
+    first = tools["harrowmere_leisure_assistant"]["instructions"].strip().split("\n")[0]
     assert "swimming lessons" in first and not re.search(r"\d", first)      # PLT-NET-005
     assert "age" in tools["hold_slot"]["function"]["parameters"]["properties"]
 
@@ -100,7 +100,7 @@ def test_t701_booked_holiday_club_closes_the_holiday_gap(isolated_hearth_db):
     result = ops.log_booking(db, "default", watch, status)
     assert result["ok"]
     event = db.load("default")["events"][-1]
-    assert (event["kind"], event["date"], event["title"]) == ("childcare", inset, "Holiday Club (Hullbridge Leisure)")
+    assert (event["kind"], event["date"], event["title"]) == ("childcare", inset, "Holiday Club (Harrowmere Leisure)")
     assert not any(g["dueIso"] == inset for g in gaps())
     assert ops.undo(db, "default", result["undoId"])["ok"]                    # one Undo removes both
     assert all(e.get("source") != "leisure" for e in db.load("default")["events"])
@@ -130,9 +130,9 @@ def test_t702_non_food_shop(tmp_path):
     assert shop.sells_food(site) is False and shop.get_info(site)["food"] is False
     assert shop.sells_food(load_shop_site("larder")) is True
     assert build.build(tmp_path, MOCK) == []
-    path = tmp_path / "servers" / "hullbridge" / "registries" / "hullbridge_outfitters.hocon"
+    path = tmp_path / "servers" / "harrowmere" / "registries" / "harrowmere_outfitters.hocon"
     tools = {t["name"]: t for t in ConfigFactory.parse_file(str(path))["tools"]}
-    text = tools["hullbridge_outfitters_assistant"]["instructions"]
+    text = tools["harrowmere_outfitters_assistant"]["instructions"]
     assert "which sizes are in stock" in text and "freeFrom" not in text and "Gift wrap costs £3.00" in text
     assert "giftWrap" in tools["price_basket"]["function"]["parameters"]["properties"]
     assert "variantId" in tools["price_basket"]["function"]["parameters"]["properties"]["lines"]["items"]["properties"]
@@ -187,15 +187,15 @@ def test_ptn_5_booking_and_shop_holds_dispatch(paws, tmp_path):
 
 def test_t703_network_has_both_tool_sets(tmp_path):
     assert build.build(tmp_path, MOCK) == []
-    server = tmp_path / "servers" / "hullbridge"
-    tools = {t["name"]: t for t in ConfigFactory.parse_file(str(server / "registries" / "hullbridge_paws.hocon"))["tools"]}
-    front = tools["hullbridge_paws_assistant"]
+    server = tmp_path / "servers" / "harrowmere"
+    tools = {t["name"]: t for t in ConfigFactory.parse_file(str(server / "registries" / "harrowmere_paws.hocon"))["tools"]}
+    front = tools["harrowmere_paws_assistant"]
     assert front["tools"] == ["get_business_info", "find_slots", "hold_slot", "get_shop_info", "search_products",
                               "get_delivery_slots", "price_basket", "hold_basket"]
     first = front["instructions"].strip().split("\n")[0]
-    assert first.startswith("You are the assistant for Hullbridge Paws, a fictional pet care business")
+    assert first.startswith("You are the assistant for Harrowmere Paws, a fictional pet care business")
     assert "You never complete a booking or place an order" in front["instructions"]
-    assert {p.name for p in (server / "coded_tools" / "hullbridge_paws").iterdir()} >= {"booking_tools.py",
+    assert {p.name for p in (server / "coded_tools" / "harrowmere_paws").iterdir()} >= {"booking_tools.py",
                                                                                        "shop_tools.py"}
 
 

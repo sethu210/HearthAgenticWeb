@@ -35,7 +35,7 @@ def test_plt_demo_001_pages_show_banner(client):
     for path in ("/", "/confirm?hold=0123"):
         response = client.get(path)
         assert response.status_code == 200
-        assert "Demo site: Hullbridge Family Dental is a fictional business made for a hackathon demo." in response.text
+        assert "Demo site: Harrowmere Family Dental is a fictional business made for a hackathon demo." in response.text
         assert "default-src 'self'" in response.headers["content-security-policy"]   # PLT-SEC-011
         assert "<script>" not in response.text and "style=" not in response.text    # CSP-safe markup
     assert client.get("/theme.css").headers["content-type"].startswith("text/css")
@@ -53,7 +53,7 @@ def test_bkg_page_003_confirm_page_wording(client):
 def test_arc_chat_003_works_with_assistant_down(client):
     assert client.get("/health").json()["assistant"] == "down"
     info = client.get("/api/info").json()
-    assert info["ok"] and info["name"] == "Hullbridge Family Dental" and info["providerHost"]
+    assert info["ok"] and info["name"] == "Harrowmere Family Dental" and info["providerHost"]
     slots = search(client).json()["slots"]
     assert slots
     booked = client.post("/api/book", headers=H, json={
@@ -109,4 +109,4 @@ def test_arc_hitl_002_hold_confirm_over_rest(client):
 
 def test_placeholder_partner_unchanged():
     page = TestClient(create_app("larder"), base_url="http://127.0.0.1:8102").get("/")
-    assert page.status_code == 200 and "Hullbridge Larder" in page.text
+    assert page.status_code == 200 and "Harrowmere Larder" in page.text

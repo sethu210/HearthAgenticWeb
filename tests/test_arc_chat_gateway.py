@@ -177,9 +177,9 @@ def test_plt_demo_001_partner_banner_and_network():
     fake = FakeServer()
     client = client_for(fake, factory=create_partner, site_id="dental")
     page = client.get("/")
-    assert "Demo site: Hullbridge Family Dental is a fictional business" in page.text
+    assert "Demo site: Harrowmere Family Dental is a fictional business" in page.text
     post_chat(client, origin="http://127.0.0.1:8101")
-    assert fake.chats()[-1].url.path == "/api/v1/hullbridge_family_dental/streaming_chat"
+    assert fake.chats()[-1].url.path == "/api/v1/harrowmere_family_dental/streaming_chat"
     assert json.loads(fake.chats()[-1].content)["sly_data"] == {}
 
 

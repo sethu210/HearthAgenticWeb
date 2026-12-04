@@ -1,4 +1,4 @@
-"""T-304 / ARC-TEST-004: hullbridge_family_dental on a real neuro-san server (scripted mock LLM).
+"""T-304 / ARC-TEST-004: harrowmere_family_dental on a real neuro-san server (scripted mock LLM).
 
 Opt-in (starts a server process): uv run pytest -m server
 Checks the rendered network and per-site shim load on 8300, the wiring matches BKG-NET-001,
@@ -34,23 +34,23 @@ def port_free(port: int) -> bool:
 @pytest.fixture(scope="module")
 def stack(tmp_path_factory):
     config = load_config()
-    port = config["servers"]["hullbridge"]["port"]
+    port = config["servers"]["harrowmere"]["port"]
     if not port_free(port):
         pytest.skip(f"port {port} is in use; stop run_all.py first")
     root = tmp_path_factory.mktemp("live")
     assert build.build(root, SCRIPTED) == []
     data = root / "partners"
-    server_dir = root / "servers" / "hullbridge"
+    server_dir = root / "servers" / "harrowmere"
     env = {**os.environ,
            "PYTHONPATH": os.pathsep.join([str(server_dir), str(REPO_ROOT)]),
            "AGENT_HTTP_PORT": str(port), "AGENT_PORT": str(port),
            "AGENT_MANIFEST_FILE": str(server_dir / "registries" / "manifest.hocon"),
-           "AGENT_TOOL_PATH": "coded_tools", "AGENT_SERVER_NAME": "hullbridge",
+           "AGENT_TOOL_PATH": "coded_tools", "AGENT_SERVER_NAME": "harrowmere",
            "PARTNER_DATA_DIR": str(data)}
     log = open(root / "server.log", "w", encoding="utf-8")
     proc = subprocess.Popen([sys.executable, "-m", "common.ns_server"], env=env, cwd=REPO_ROOT,
                             stdout=log, stderr=subprocess.STDOUT)
-    base = server_url(config, "hullbridge")
+    base = server_url(config, "harrowmere")
     try:
         deadline = time.monotonic() + 90
         while time.monotonic() < deadline:
@@ -87,15 +87,15 @@ def tool_result(text: str, name: str) -> dict:
 
 def test_t304_network_listed_and_connectivity(stack):
     names = [a["agent_name"] for a in httpx.get(f"{stack['base']}/api/v1/list").json()["agents"]]
-    assert "hullbridge_family_dental" in names
-    info = httpx.get(f"{stack['base']}/api/v1/hullbridge_family_dental/connectivity").json()["connectivity_info"]
+    assert "harrowmere_family_dental" in names
+    info = httpx.get(f"{stack['base']}/api/v1/harrowmere_family_dental/connectivity").json()["connectivity_info"]
     wiring = {c["origin"]: set(c.get("tools", [])) for c in info}
-    assert wiring["hullbridge_dental_assistant"] == {"get_business_info", "find_slots", "hold_slot"}
+    assert wiring["harrowmere_dental_assistant"] == {"get_business_info", "find_slots", "hold_slot"}
 
 
 def test_bkg_act_001_info_through_server(stack):
     info = tool_result(chat(stack, 'call get_business_info {"reason": "test"}'), "get_business_info")
-    assert info["name"] == "Hullbridge Family Dental" and info["todayIso"] == date.today().isoformat()
+    assert info["name"] == "Harrowmere Family Dental" and info["todayIso"] == date.today().isoformat()
 
 
 def test_arc_hitl_agent_holds_person_confirms(stack):

@@ -165,7 +165,7 @@ def test_hub_ops_002_reads_leave_document_unchanged(store):
 def test_hub_ops_002_overview_and_money_summary_have_no_transactions(store):
     ops.load_demo(store, H, TODAY)
     one_offs = {t["desc"] for t in stored(store)["money"]["transactions"]
-                if t["desc"] in ("GREGGS", "UBER EATS", "HULLBRIDGE LARDER")}
+                if t["desc"] in ("GREGGS", "UBER EATS", "HARROWMERE LARDER")}
     assert one_offs
     overview = json.dumps(ops.get_overview(store, H, TODAY))
     summary = json.dumps(ops.get_records(store, H, "money_summary", TODAY))

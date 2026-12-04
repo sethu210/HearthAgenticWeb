@@ -1,10 +1,10 @@
 {
   "id": "dental",
-  "name": "Hullbridge Family Dental",
+  "name": "Harrowmere Family Dental",
   "tagline": "Friendly family dentistry for all ages",
   "businessKind": "dental practice",
   "slotKind": "appointment",
-  "address": "Fictional address, Hullbridge",
+  "address": "Fictional address, Harrowmere",
   "phone": "01632 960101",
   "email": "hello@dental.example",
   "demoNote": "Demo prices. This practice is fictional, and real NHS dental charges are different.",

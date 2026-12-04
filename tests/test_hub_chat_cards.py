@@ -31,7 +31,7 @@ def test_hub_chat_002_confirm_url_must_be_partner_origin():
     good = {"type": "confirm", "partner": "dental", "holdId": "H1", "summary": "Check-up Thu 10 Dec 16:15",
             "priceLabel": "£0.00", "confirmUrl": "http://127.0.0.1:8101/confirm?hold=H1"}
     _, cards = extract_cards(answer(json.dumps({"cards": [good]})), PARTNERS)
-    assert cards[0]["partnerName"] == "Hullbridge Family Dental"
+    assert cards[0]["partnerName"] == "Harrowmere Family Dental"
     for url in ("http://127.0.0.1:8102/confirm?hold=H1",          # another partner
                 "https://evil.example/confirm?hold=H1",
                 "http://127.0.0.1:8101.evil.example/x",
@@ -49,7 +49,7 @@ def test_hub_chat_002_invalid_cards_dropped():
         {"type": "choice", "title": "x", "options": [{"label": "a"}]},
     ]}
     _, cards = extract_cards(answer(json.dumps(raw)), PARTNERS)
-    assert cards == [{"type": "allow", "partner": "dental", "partnerName": "Hullbridge Family Dental"}]
+    assert cards == [{"type": "allow", "partner": "dental", "partnerName": "Harrowmere Family Dental"}]
     text, cards = extract_cards(answer("{not json"), PARTNERS)
     assert cards == [] and text == "Here are the times."
     assert extract_cards("No cards here.", PARTNERS) == ("No cards here.", [])
@@ -107,8 +107,8 @@ def test_arc_hitl_002_gateway_adds_confirm_and_allow_cards_from_relay(tmp_path):
               for block in response.text.strip().split("\n\n")]
     cards = next(d for e, d in events if e == "answer")["cards"]
     assert cards == [
-        {"type": "confirm", "partner": "dental", "holdId": real, "partnerName": "Hullbridge Family Dental",
+        {"type": "confirm", "partner": "dental", "holdId": real, "partnerName": "Harrowmere Family Dental",
          "summary": "Check-up, Child (under 18): Thu 10 Dec 2026 16:15–16:35", "priceLabel": "£0.00",
          "confirmUrl": f"http://127.0.0.1:8101/confirm?hold={real}"},
-        {"type": "allow", "partner": "leisure", "partnerName": "Hullbridge Leisure"},
+        {"type": "allow", "partner": "leisure", "partnerName": "Harrowmere Leisure"},
     ]

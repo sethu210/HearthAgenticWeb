@@ -362,7 +362,7 @@ wheels = [
 ]
 
 [[package]]
-name = "hearth-hullbridge"
+name = "hearth-harrowmere"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

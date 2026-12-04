@@ -1,10 +1,10 @@
 {
   "id": "leisure",
-  "name": "Hullbridge Leisure",
-  "tagline": "Swimming, football and holiday clubs for Hullbridge families",
+  "name": "Harrowmere Leisure",
+  "tagline": "Swimming, football and holiday clubs for Harrowmere families",
   "businessKind": "leisure centre",
   "slotKind": "session",
-  "address": "Fictional address, Hullbridge",
+  "address": "Fictional address, Harrowmere",
   "phone": "01632 960103",
   "email": "bookings@leisure.example",
   "demoNote": "Demo prices. This leisure centre is fictional.",
@@ -36,7 +36,7 @@
           { "weekday": "Fri", "start": "08:30", "end": "16:30" }
         ]
       },
-      "notes": "Runs on Hullbridge school INSET and half-term days, ages 4 to 11. Bring a packed lunch."
+      "notes": "Runs on Harrowmere school INSET and half-term days, ages 4 to 11. Bring a packed lunch."
     },
     {
       "id": "swim_stage_1", "name": "Swimming lessons, stage 1", "pricesP": { "child": 6500 }, "categories": ["child"],

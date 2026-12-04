@@ -8,7 +8,7 @@ export async function render(root, ctx) {
   const directory = await get("/api/partners");
   root.replaceChildren(
     section("Privacy receipt",
-      h("p", { class: "muted" }, "Every request Hearth's assistant sends to a Hullbridge business is listed here in full, including refused ones."),
+      h("p", { class: "muted" }, "Every request Hearth's assistant sends to a Harrowmere business is listed here in full, including refused ones."),
       receipt.length
         ? h("ol", { class: "receipt" }, [...receipt].reverse().map((r) => h("li", {},
           h("strong", {}, `${r.partnerName || r.partner} · ${r.outcome}`),

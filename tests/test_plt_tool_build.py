@@ -15,7 +15,7 @@ def read_tree(root):
 
 def test_plt_tool_010_writes_both_servers(tmp_path):
     assert build.build(tmp_path, MOCK) == []
-    for server in ("hearth", "hullbridge"):
+    for server in ("hearth", "harrowmere"):
         registries = tmp_path / "servers" / server / "registries"
         manifest = ConfigFactory.parse_file(str(registries / "manifest.hocon"))
         assert manifest.get('"ping.hocon"') is True
@@ -33,7 +33,7 @@ def test_plt_tool_010_every_site_network_served_on_its_server(tmp_path):
         assert manifest.get(f'"{site["network"]}.hocon"') is True, site["id"]
         assert (tmp_path / "servers" / site["server"] / "coded_tools" / site["network"]).is_dir()
     hearth = (tmp_path / "servers/hearth/registries/manifest.hocon").read_text(encoding="utf-8")
-    assert "hullbridge_family_dental" not in hearth          # ARC-TOP-001: split by server
+    assert "harrowmere_family_dental" not in hearth          # ARC-TOP-001: split by server
 
 
 def test_plt_tool_010_idempotent(tmp_path):

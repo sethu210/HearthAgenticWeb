@@ -85,4 +85,4 @@ def test_plt_act_002_internal_error(monkeypatch):
 
 def test_bkg_act_async_invoke_returns_json_text():
     text = asyncio.run(Info().async_invoke({}, {}))
-    assert json.loads(text)["name"] == "Hullbridge Family Dental" and "£29.50" in text   # not £
+    assert json.loads(text)["name"] == "Harrowmere Family Dental" and "£29.50" in text   # not £

@@ -28,14 +28,14 @@ Retired IDs, which are never reused:
 {
   "servers": {
     "hearth":     { "port": 8200, "manifest": "servers/hearth/registries/manifest.hocon" },
-    "hullbridge": { "port": 8300, "manifest": "servers/hullbridge/registries/manifest.hocon" }
+    "harrowmere": { "port": 8300, "manifest": "servers/harrowmere/registries/manifest.hocon" }
   },
   "sites": [
     { "id": "hearth", "kind": "hub", "name": "Hearth", "tier": "mvp", "port": 8080,
       "server": "hearth", "network": "hearth_family_hub", "frontAgent": "hearth_assistant" },
-    { "id": "dental", "kind": "booking", "name": "Hullbridge Family Dental", "tier": "mvp", "port": 8101,
-      "server": "hullbridge", "network": "hullbridge_family_dental",
-      "frontAgent": "hullbridge_dental_assistant", "refPrefix": "HFD", "phone": "01632 960101" }
+    { "id": "dental", "kind": "booking", "name": "Harrowmere Family Dental", "tier": "mvp", "port": 8101,
+      "server": "harrowmere", "network": "harrowmere_family_dental",
+      "frontAgent": "harrowmere_dental_assistant", "refPrefix": "HFD", "phone": "01632 960101" }
     // … one entry per partner, exactly as PTN-REG
   ]
 }
@@ -53,7 +53,7 @@ Retired IDs, which are never reused:
 | Hearth gateway | 8080 |
 | Partner gateways 1–11 | 8101–8111 (order in PTN-REG) |
 | neuro-san `hearth` | 8200 |
-| neuro-san `hullbridge` | 8300 |
+| neuro-san `harrowmere` | 8300 |
 | nsflow (optional) | 4173 |
 
 ## PLT-TOOL: Scripts (Python, run with `uv run`)
@@ -97,7 +97,7 @@ Retired IDs, which are never reused:
 - `example.com`-style emails.
 
 **PLT-DEMO-003** (MUST) There are no real payments, and checkout collects no card details.
-**PLT-DEMO-004** (SHOULD) Before naming a business, confirm by search that no real Hullbridge business uses the same name. OPEN: run this for all 11 names (T-009).
+**PLT-DEMO-004** (SHOULD) Before naming a business, confirm by search that no real Harrowmere business uses the same name. Resolved 2026-12-04 (T-009): the village is the fictional Harrowmere, so no real business shares these names.
 
 ## PLT-PRIV: Privacy
 

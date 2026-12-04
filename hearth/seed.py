@@ -56,7 +56,7 @@ def seed(today: date | None = None) -> dict[str, Any]:
              "dietary": [], "allergens": ["milk"]},
         ],
         "pets": [{"id": "p1", "name": "Biscuit", "species": "dog",
-                  "food": "Hullbridge Paws Adult Kibble 12kg",
+                  "food": "Harrowmere Paws Adult Kibble 12kg",
                   "treatments": [{"kind": "flea", "intervalWeeks": 4, "last": iso(d(-26))},
                                  {"kind": "worming", "intervalWeeks": 12, "last": iso(d(-40))}],
                   "vaccines": [{"name": "booster", "due": iso(d(20))}]}],
@@ -189,7 +189,7 @@ def _transactions(t: date) -> list[dict[str, Any]]:
             add(day - timedelta(days=2), "GREGGS", -645)
         if w % 2 == 0:
             add(day - timedelta(days=1), "UBER EATS", -2350)
-    add(t - timedelta(days=1), "HULLBRIDGE LARDER", -2140)
+    add(t - timedelta(days=1), "HARROWMERE LARDER", -2140)
     txs.sort(key=lambda tx: tx["date"])
     return [tx for tx in txs if tx["date"] <= t.isoformat()]
 

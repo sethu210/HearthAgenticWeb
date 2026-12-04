@@ -43,7 +43,7 @@ def test_ptn_reg_001_matches_spec_table(config):
 
 def test_plt_orig_001_ports(config):
     assert config["servers"]["hearth"]["port"] == 8200
-    assert config["servers"]["hullbridge"]["port"] == 8300
+    assert config["servers"]["harrowmere"]["port"] == 8300
     hub = next(s for s in config["sites"] if s["kind"] == "hub")
     assert hub["port"] == 8080 and hub["server"] == "hearth"
 

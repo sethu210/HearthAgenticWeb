@@ -20,7 +20,7 @@ REAL_SITES = sorted(s["id"] for s in CONFIG["sites"]
                     if s["kind"] == "booking" and (SITES_DIR / s["id"] / "site.json").exists())
 
 BASE = {
-    "tagline": "Test site", "address": "Fictional address, Hullbridge", "phone": "01632 960199",
+    "tagline": "Test site", "address": "Fictional address, Harrowmere", "phone": "01632 960199",
     "email": "hello@test.example", "resources": [],
     "policies": [{"title": "Test", "text": "Test policy."}],
     "rules": {"bookAheadDays": 28, "minNoticeHours": 2, "maxPerBooking": 1},

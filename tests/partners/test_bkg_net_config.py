@@ -25,7 +25,7 @@ def built(tmp_path_factory):
 
 def network(built, site_id):
     site = load_site(site_id)
-    path = built / "servers" / "hullbridge" / "registries" / f"{site['_reg']['network']}.hocon"
+    path = built / "servers" / "harrowmere" / "registries" / f"{site['_reg']['network']}.hocon"
     config = ConfigFactory.parse_file(str(path))
     return site, config, {tool["name"]: tool for tool in config["tools"]}
 
@@ -47,7 +47,7 @@ def test_bkg_net_001_instructions(built, site_id):
     site, _, tools = network(built, site_id)
     text = tools[site["_reg"]["frontAgent"]]["instructions"].strip()
     first = text.split("\n")[0]
-    assert first.startswith(f"You are the assistant for {site['name']}, a fictional {site['businessKind']} in Hullbridge")
+    assert first.startswith(f"You are the assistant for {site['name']}, a fictional {site['businessKind']} in Harrowmere")
     assert "£" not in first and not any(ch.isdigit() for ch in first)                     # PLT-NET-005
     assert "Answer only from what your tools returned" in text and "I don't know" in text   # PLT-NET-002
     assert all(item in text for item in site["cannotDo"])
@@ -83,7 +83,7 @@ def test_bkg_net_002_sample_queries(built, site_id):
 @pytest.mark.parametrize("site_id", REAL_SITES)
 def test_arc_repo_001_shim_binds_site(built, site_id):
     site, _, tools = network(built, site_id)
-    path = built / "servers" / "hullbridge" / "coded_tools" / site["_reg"]["network"] / "booking_tools.py"
+    path = built / "servers" / "harrowmere" / "coded_tools" / site["_reg"]["network"] / "booking_tools.py"
     spec = importlib.util.spec_from_file_location(f"shim_{site_id}", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

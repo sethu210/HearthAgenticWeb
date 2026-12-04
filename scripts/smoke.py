@@ -7,7 +7,7 @@ comes back without an error; the must-decline query (the last one) also must not
 any records. Answers need a person's review (MANUAL): results go to logs/smoke-<network>.json.
 
 After a full run (no --network) the no-PII check (ARC-TEST-003) scans the partner logs
-(logs/server-hullbridge.log, logs/site-<partner>.log) and this run's privacy-receipt entries for
+(logs/server-harrowmere.log, logs/site-<partner>.log) and this run's privacy-receipt entries for
 the household's first names, pet names and birth years. Result: logs/smoke-pii.json. It reports
 how many relay calls the run made: with the echo mock there are none, so a pass proves nothing.
 """
@@ -70,7 +70,7 @@ def run_query(origin: str, text: str, timeout: float) -> dict:
 
 def pii_check(config: dict, since_iso: str, household_id: str = "default") -> dict:
     """ARC-TEST-003 over this run: partner logs plus receipt entries since since_iso."""
-    logs = [LOG_DIR / "server-hullbridge.log"]
+    logs = [LOG_DIR / "server-harrowmere.log"]
     logs += [LOG_DIR / f"site-{s['id']}.log" for s in config["sites"] if s["kind"] != "hub"]
     doc = Store(os.environ.get("HEARTH_DB") or DEFAULT_DB).load(household_id)
     return leakcheck.check(doc, logs, since_iso)

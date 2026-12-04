@@ -174,7 +174,7 @@ RULES: tuple[tuple[str, tuple[str, ...]], ...] = (     # first match wins: speci
                        "NOWTV", "APPLE", "ICLOUD", "YOUTUBE", "AUDIBLE",
                        "XBOX", "PLAYSTATION", "PARAMOUNT", "BRITBOX", "GOOGLE STORAGE")),
     ("groceries", ("TESCO", "SAINSBURYS", "SAINSBURY", "ASDA", "ALDI", "LIDL", "MORRISONS",
-                   "WAITROSE", "COOP", "CO OP", "ICELAND", "OCADO", "M S FOOD", "HULLBRIDGE LARDER")),
+                   "WAITROSE", "COOP", "CO OP", "ICELAND", "OCADO", "M S FOOD", "HARROWMERE LARDER")),
     ("energy", ("OCTOPUS", "BRITISH GAS", "EDF", "EON", "E ON", "OVO", "SCOTTISH POWER",
                 "SO ENERGY", "UTILITA")),
     ("broadband", ("BT", "SKY", "VIRGIN MEDIA", "PLUSNET", "TALKTALK", "HYPEROPTIC",

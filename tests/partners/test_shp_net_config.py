@@ -23,18 +23,18 @@ def built(tmp_path_factory):
 
 @pytest.fixture(scope="module")
 def larder(built):
-    path = built / "servers" / "hullbridge" / "registries" / "hullbridge_larder.hocon"
+    path = built / "servers" / "harrowmere" / "registries" / "harrowmere_larder.hocon"
     config = ConfigFactory.parse_file(str(path))
     return config, {tool["name"]: tool for tool in config["tools"]}
 
 
 def test_shp_net_001_one_llm_agent_and_tool_agents(larder):
     config, tools = larder
-    front = tools["hullbridge_larder_assistant"]
+    front = tools["harrowmere_larder_assistant"]
     assert front["tools"] == ["get_shop_info", "search_products", "get_delivery_slots", "price_basket", "hold_basket"]
-    assert [name for name, tool in tools.items() if "instructions" in tool] == ["hullbridge_larder_assistant"]
+    assert [name for name, tool in tools.items() if "instructions" in tool] == ["harrowmere_larder_assistant"]
     text = front["instructions"]
-    assert text.strip().startswith("You are the assistant for Hullbridge Larder, a fictional grocer in Hullbridge, "
+    assert text.strip().startswith("You are the assistant for Harrowmere Larder, a fictional grocer in Harrowmere, "
                                    "selling fruit and veg, bakery,")
     assert "You cannot help with: alcohol; prescriptions; cash on delivery; same-day orders after 12:00." in text
     assert "hold only the exact lines and slot it names" in text
@@ -62,7 +62,7 @@ def test_shp_act_schemas_have_no_personal_fields_and_fixed_enums(larder):
 
 
 def test_arc_repo_001_shim_binds_the_site(built):
-    path = built / "servers" / "hullbridge" / "coded_tools" / "hullbridge_larder" / "shop_tools.py"
+    path = built / "servers" / "harrowmere" / "coded_tools" / "harrowmere_larder" / "shop_tools.py"
     spec = importlib.util.spec_from_file_location("larder_shim", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

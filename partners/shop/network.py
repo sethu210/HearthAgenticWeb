@@ -72,12 +72,12 @@ def _names(items: list[str]) -> str:
 def values(site: dict, llm: dict) -> dict[str, str]:
     reg = site["_reg"]
     goods = _names([c["label"].lower() for c in site["categories"]])
-    first = f"You are the assistant for {site['name']}, a fictional {site['businessKind']} in Hullbridge, selling {goods}."
+    first = f"You are the assistant for {site['name']}, a fictional {site['businessKind']} in Harrowmere, selling {goods}."
     text_values = {"@FIRST_SENTENCE@": first, "@CANNOT_DO@": "; ".join(site["cannotDo"])}
     for key, value in text_values.items():
         if '"""' in value:
             raise ValueError(f"{site['id']}: site text must not contain triple quotes")
-    description = f"{site['name']}, a fictional {site['businessKind']} in Hullbridge: {goods}."
+    description = f"{site['name']}, a fictional {site['businessKind']} in Harrowmere: {goods}."
     variants = any(p["variants"] for p in site["products"])
     if sells_food(site):                                      # SHP-NET-001 item 3, food shops
         when = ("When another site's assistant asks, look up each item, say its price and allergens, flag any item "

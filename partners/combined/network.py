@@ -18,9 +18,9 @@ TEMPLATE = Path(__file__).resolve().parent / "network.hocon.tmpl"
 
 def values(bsite: dict, ssite: dict, llm: dict) -> dict[str, str]:
     goods = _names([c["label"].lower() for c in ssite["categories"]])
-    first = (f"You are the assistant for {bsite['name']}, a fictional {bsite['businessKind']} in Hullbridge, "
+    first = (f"You are the assistant for {bsite['name']}, a fictional {bsite['businessKind']} in Harrowmere, "
              f"helping with {_names(service_names(bsite))}, and selling {goods}.")
-    description = f"{bsite['name']}, a fictional {bsite['businessKind']} in Hullbridge: " \
+    description = f"{bsite['name']}, a fictional {bsite['businessKind']} in Harrowmere: " \
                   f"{_names(service_names(bsite))}, and a shop for {goods}."
     out = {**shop_network.values(ssite, llm), **booking_network.values(bsite, llm)}
     out.update({

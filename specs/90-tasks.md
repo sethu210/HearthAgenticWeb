@@ -23,11 +23,11 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | T-002 `pyproject.toml` + `uv.lock` (neuro-san 0.7.27, fastapi, uvicorn, httpx, pytest); `.env.example` (OPENAI_API_KEY, OPENAI_API_BASE, MODEL, FALLBACK_MODEL) | ARC-STACK-001/002, ARC-NET-002 | `uv sync` clean on Windows | **done** (2026-11-28) |
 | T-003 **S:** revise 00/10/20/30 per ARC-SUP (retire IDs, coded-tool versions of actions, `site.json`) | ARC-SUP | Specs `ready`; no dangling IDs | **done** (2026-11-28) |
 | T-004 `config/sites.json` (12 sites + 2 servers, ports, tiers) | PTN-REG-001, ARC-TOP-001/002 | Loader test passes | **done** (2026-11-28) |
-| T-005 `servers/hearth` + `servers/hullbridge` manifests with a `ping` network each | ARC-TOP-001 | `/api/v1/list` shows `ping` on 8200 and 8300 | **done** (2026-11-28; placeholder ping network per site) |
+| T-005 `servers/hearth` + `servers/harrowmere` manifests with a `ping` network each | ARC-TOP-001 | `/api/v1/list` shows `ping` on 8200 and 8300 | **done** (2026-11-28; placeholder ping network per site) |
 | T-006 Gateway skeleton: static files, `/api/chat` streaming proxy, `/health` | ARC-CHAT-001, ARC-TOP-002 | TestClient tests; browser chat with `ping` | **done** (2026-11-28) |
 | T-007 `scripts/run_all.py` (start/health-wait/stop, `--tier`) | ARC-TOP-003 | One command starts everything; Ctrl-C stops all | **done** (2026-11-28; `--self-test`) |
 | T-008 Model check: `ping` answers via Otari default and the fallback | ARC-NET-002 VERIFY | MANUAL record of model + latency | doing (2026-12-01): OpenRouter, `qwen/qwen3.8-flash`. A direct tool-call probe answers in 2.2 s with a correct call; the Hearth network runs on it (T-205). Single-agent answers take 7–22 s, while partner and letter flows take 67–118 s (too slow for the demo video). No `FALLBACK_MODEL` yet |
-| T-009 Resolve OPENs: deadline/team, NHS facts, name check | PLT-DEMO-004, PTN-1 | Recorded in specs | blocked: needs your answers |
+| T-009 Resolve OPENs: deadline/team, NHS facts, name check | PLT-DEMO-004, PTN-1 | Recorded in specs | **done** (2026-12-04): deadline first week of Jan 2027, team of one; NHS fully fictional; village renamed Hullbridge → Harrowmere (fictional) |
 
 ## Phase 1: Hearth core, no AI (M2)
 
@@ -62,7 +62,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | T-302 Holds: create, expire, confirm, decline; status endpoint | ARC-HITL-001/003 | Expiry + double-hold tests | **done** (2026-11-29) |
 | T-303 Partner gateway + page (services, hours, booking form, find booking) + `/confirm` page | BKG-PAGE-*, ARC-HITL-002, PLT-DEMO-001 | Works with the server down | **done** (2026-11-29; REST tested with no server; browser + a11y pass in T-802; axe DevTools run MANUAL) |
 | T-304 Coded tools + `network.hocon.tmpl`; `scripts/build.py` renders per-site HOCON, shims, manifest | BKG-NET (rev), ARC-REPO-001 | Build idempotent; network loads on 8300 | **done** (2026-11-29; `pytest -m server` holds through the agent and confirms over REST) |
-| T-305 Dental `site.json`, theme | PTN-1 | `smoke.py --network hullbridge_family_dental` green | doing: built; smoke green on the echo mock; live answers need a key (T-008), MANUAL review |
+| T-305 Dental `site.json`, theme | PTN-1 | `smoke.py --network harrowmere_family_dental` green | doing: built; smoke green on the echo mock; live answers need a key (T-008), MANUAL review |
 
 ## Phase 4: Hearth ↔ partners (M3)
 
@@ -71,7 +71,7 @@ Status: `todo` · `doing` · `done` · `blocked`.
 | T-401 `partner_call` relay: consent allowlist, PII filter, limits, timeout = unknown | ARC-PARTNER-001 | Relay tests (each refusal) | **done** (2026-11-29) |
 | T-402 Privacy receipt (relay log) + Settings "Allowed partners" | HUB-PRIV (rev), ARC-PARTNER-001 | No-names test | **done** (2026-11-29; switches in Privacy; scripted no-names run passes) |
 | T-403 `appointments_agent` → Dental: slots → free-slot filter → choice card → `hold_slot` → confirm card | HUB-NET (rev) | Demo step 4 (MANUAL) | doing: hold → confirm card → booking runs end to end with the scripted mock (`pytest -m server`); demo step 4 with a real model needs a key (MANUAL) |
-| T-404 Hold-status poller → booking logged in Hearth with Undo | ARC-HITL-003, ARC-PRIV-003 | Confirm, decline and expire paths tested | **done** (2026-11-29; toast checked in the browser 2026-11-30 with the scripted mock: "Booked at Hullbridge Family Dental (HFD-…) · Undo") |
+| T-404 Hold-status poller → booking logged in Hearth with Undo | ARC-HITL-003, ARC-PRIV-003 | Confirm, decline and expire paths tested | **done** (2026-11-29; toast checked in the browser 2026-11-30 with the scripted mock: "Booked at Harrowmere Family Dental (HFD-…) · Undo") |
 
 ## Phase 5: Shop engine + Larder (M3)
 

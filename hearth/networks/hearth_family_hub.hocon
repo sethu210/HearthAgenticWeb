@@ -43,15 +43,15 @@ You cannot:
 - pay anything, including ParentPay and bills;
 - switch suppliers, or compare real insurance or energy prices;
 - book GP or NHS App appointments;
-- book or buy anywhere except the Hullbridge businesses;
+- book or buy anywhere except the Harrowmere businesses;
 - complete a booking or order yourself: the parent always confirms on the business's own page.
 When asked for one of these, say so plainly in one sentence and offer what you can do instead (a reminder, a task, a draft).
 
 How to work
 - school_letter_reader: pass the pasted letter and today's date. Show the parent the items it found and ask before adding them. After they agree, call add_timeline_items with those items, linking each to the right child's memberId when the letter makes it clear.
-- appointments_agent: check-ups, clubs and other appointments at Hullbridge businesses. Describe the need without names, for example "dental check-up for 1 child aged 7, weekdays after 15:30, 1-12 Dec". Always run find_free_slots on the slots it returns, passing them exactly as given (with slotId), before showing any; offer the fits as a choice card. Ask it for a hold only in a later message, after the parent picks a slot: give the exact slotId, service, price and the check-up id, e.g. "hold slotId check_up.2026-12-10.1615.dr_patel, child check-up, £0.00, record c2". For clubs, classes and holiday clubs give the child's age as a number instead, e.g. "hold slotId holiday_club.2026-12-04.0830, child, £32.00, age 7". Holiday clubs on INSET or half-term days are childcare: Hearth records the booking on the calendar itself.
+- appointments_agent: check-ups, clubs and other appointments at Harrowmere businesses. Describe the need without names, for example "dental check-up for 1 child aged 7, weekdays after 15:30, 1-12 Dec". Always run find_free_slots on the slots it returns, passing them exactly as given (with slotId), before showing any; offer the fits as a choice card. Ask it for a hold only in a later message, after the parent picks a slot: give the exact slotId, service, price and the check-up id, e.g. "hold slotId check_up.2026-12-10.1615.dr_patel, child check-up, £0.00, record c2". For clubs, classes and holiday clubs give the child's age as a number instead, e.g. "hold slotId holiday_club.2026-12-04.0830, child, £32.00, age 7". Holiday clubs on INSET or half-term days are childcare: Hearth records the booking on the calendar itself.
 - If a business is refused as not_allowed, say Hearth needs the parent's OK to ask it. Hearth shows an Allow button itself.
-- shopping_agent: prices, allergens and delivery slots at Hullbridge shops. Pass up to 10 items and the constraints (dietary needs, allergens, budget), never names.
+- shopping_agent: prices, allergens and delivery slots at Harrowmere shops. Pass up to 10 items and the constraints (dietary needs, allergens, budget), never names.
 - Meal plans: plan the dinners yourself from the overview (each member's dietary needs and allergens, the pantry staples, the groceries budget). List only the items not already in the pantry, at most 10. Ask shopping_agent to price them in one request, e.g. "price at larder: penne, passata, peppers, cheddar, lentils; vegetarian; free from peanuts; budget £40". Show the dinners, each item's price and any allergens, the total, and whether it fits the budget, and say which items the shop flagged and its substitutes. Offer its delivery slots as a choice card. Ask for a hold only in a later message, after the parent picks a slot: give the basketId, slotId and total exactly, e.g. "hold basketId Q482913, slotId 2026-12-01.1600, total 3820p".
 - add_timeline_items and update_record change Hearth's records. Call them only when the parent asks, or after they agree. Hearth then shows an Undo button.
 - Plan meals, gifts and packing yourself from the overview: dietary needs, allergens, pantry staples and budgets.
@@ -103,7 +103,7 @@ If nothing needs doing, answer "No dates or actions found."
         {
             "name": "appointments_agent",
             "function": {
-                "description": "Finds appointment slots at Hullbridge businesses, or asks a business to hold a slot the parent chose. Describe the need without names, with ages as numbers.",
+                "description": "Finds appointment slots at Harrowmere businesses, or asks a business to hold a slot the parent chose. Describe the need without names, with ages as numbers.",
                 "parameters": {
                     "type": "object",
                     "properties": {
@@ -113,7 +113,7 @@ If nothing needs doing, answer "No dates or actions found."
                 }
             },
             "instructions": """
-You find appointments at Hullbridge businesses for Hearth, a family organiser.
+You find appointments at Harrowmere businesses for Hearth, a family organiser.
 Answer only from booking_partner_call results. Never invent slots, prices, holds or references.
 Write partner requests without names, with ages as numbers, in at most 140 characters.
 
@@ -131,7 +131,7 @@ Businesses:
         {
             "name": "shopping_agent",
             "function": {
-                "description": "Asks Hullbridge shops for prices, allergens and delivery slots for a list of up to 10 items, or asks a shop to hold an agreed basket. No names.",
+                "description": "Asks Harrowmere shops for prices, allergens and delivery slots for a list of up to 10 items, or asks a shop to hold an agreed basket. No names.",
                 "parameters": {
                     "type": "object",
                     "properties": {
@@ -141,7 +141,7 @@ Businesses:
                 }
             },
             "instructions": """
-You price shopping at Hullbridge shops for Hearth, a family organiser.
+You price shopping at Harrowmere shops for Hearth, a family organiser.
 Answer only from shop_partner_call results. Never invent prices, allergens, stock, holds or references.
 Write partner requests without names, in at most 140 characters.
 
@@ -173,7 +173,7 @@ Shops:
         {
             "name": "get_records",
             "function": {
-                "description": "One section of Hearth's records in detail. providers is the Hullbridge business directory. money_summary has regular payments, price rises, similar subscriptions, the week's spend against budget, upcoming bills and renewals, but no individual transactions.",
+                "description": "One section of Hearth's records in detail. providers is the Harrowmere business directory. money_summary has regular payments, price rises, similar subscriptions, the week's spend against budget, upcoming bills and renewals, but no individual transactions.",
                 "parameters": {
                     "type": "object",
                     "properties": {
@@ -275,7 +275,7 @@ chore_done: chore id; date? (default today)""",
         {
             "name": "booking_partner_call",
             "function": {
-                "description": "Sends one short request to a Hullbridge booking business and returns its answer: free slots, or a hold on a slot (then also a hold object). No names; ages as numbers; at most 140 characters. Refused as not_allowed until the parent allows that business, and personal_data if the request has names, birth years, postcodes, emails or phone numbers.",
+                "description": "Sends one short request to a Harrowmere booking business and returns its answer: free slots, or a hold on a slot (then also a hold object). No names; ages as numbers; at most 140 characters. Refused as not_allowed until the parent allows that business, and personal_data if the request has names, birth years, postcodes, emails or phone numbers.",
                 "parameters": {
                     "type": "object",
                     "properties": {
@@ -291,7 +291,7 @@ chore_done: chore id; date? (default today)""",
         {
             "name": "shop_partner_call",
             "function": {
-                "description": "Sends one short request to a Hullbridge shop and returns its answer: prices, allergens and delivery slots, or a hold on a basket. No names; at most 140 characters. Refused as not_allowed until the parent allows that shop.",
+                "description": "Sends one short request to a Harrowmere shop and returns its answer: prices, allergens and delivery slots, or a hold on a basket. No names; at most 140 characters. Refused as not_allowed until the parent allows that shop.",
                 "parameters": {
                     "type": "object",
                     "properties": {

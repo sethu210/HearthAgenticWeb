@@ -1,9 +1,9 @@
 {
  "id": "larder",
- "name": "Hullbridge Larder",
+ "name": "Harrowmere Larder",
  "tagline": "Your local grocer, delivered",
  "businessKind": "grocer",
- "address": "Fictional address, Hullbridge",
+ "address": "Fictional address, Harrowmere",
  "phone": "01632 960102",
  "email": "orders@larder.example",
  "demoNote": "Demo prices and stock. This shop is fictional and nothing is delivered.",
@@ -1899,7 +1899,7 @@
   },
   {
    "title": "Delivery",
-   "text": "Two-hour slots, Monday to Saturday, to Hullbridge addresses. Same-day orders close at 12:00. Delivery is £3.50, free over £40. The minimum order is £15."
+   "text": "Two-hour slots, Monday to Saturday, to Harrowmere addresses. Same-day orders close at 12:00. Delivery is £3.50, free over £40. The minimum order is £15."
   },
   {
    "title": "Payment",

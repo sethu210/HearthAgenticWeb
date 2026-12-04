@@ -32,12 +32,12 @@ def test_arc_test_003_clean_run_passes_and_counts_relay_calls(tmp_path):
         {"at": "2026-11-30T09:01:00+00:00", "partner": "larder", "outcome": "refused", "reason": "not_allowed",
          "requestText": "price a basket"},
     ]
-    log = tmp_path / "server-hullbridge.log"
+    log = tmp_path / "server-harrowmere.log"
     log.write_text("INFO request: check-up for a child aged 7\n", encoding="utf-8")
     result = leakcheck.check(doc, [log, tmp_path / "missing.log"])
     assert result["ok"] and result["leaks"] == []
     assert result["relayCalls"] == 1 and result["receiptEntries"] == 2
-    assert result["logs"] == ["server-hullbridge.log"]
+    assert result["logs"] == ["server-harrowmere.log"]
 
 
 def test_arc_test_003_leak_in_log_or_receipt_fails(tmp_path):
@@ -60,7 +60,7 @@ def test_arc_test_003_only_this_runs_receipt_entries():
 
 
 def test_arc_test_003_no_household_yet_still_checks_seed_words(tmp_path):
-    log = tmp_path / "server-hullbridge.log"
+    log = tmp_path / "server-harrowmere.log"
     log.write_text("kennel for Biscuit\n", encoding="utf-8")
     result = leakcheck.check(None, [log])
     assert not result["ok"] and result["relayCalls"] == 0 and "Maya" in result["words"]

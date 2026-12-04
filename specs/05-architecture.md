@@ -28,14 +28,14 @@ served by a small gateway per site. Hosting is **local** first (ARC-HOST).
                                          │ static UI, REST, /api/chat      ├ hearth_family_hub
                                          │                                 └ hearth_reminders (periodic)
                                          │                                      │ partner_call (coded tool)
- Browser ── http://127.0.0.1:81xx ──▶ Partner gateway ×11 ──▶ neuro-san "hullbridge" :8300
+ Browser ── http://127.0.0.1:81xx ──▶ Partner gateway ×11 ──▶ neuro-san "harrowmere" :8300
             (confirm page, own forms)    │ static UI, REST, /api/chat      └ 11 partner networks
                                          └──────── shared partner SQLite (data/partners/<id>.db)
 ```
 
 **ARC-TOP-001** (MUST) There are two neuro-san servers:
 - **hearth** on `AGENT_HTTP_PORT=8200`, which serves only Hearth's networks;
-- **hullbridge** on 8300, which serves the 11 partner networks.
+- **harrowmere** on 8300, which serves the 11 partner networks.
 
 Splitting them shows two organisations calling each other over HTTP. `config/sites.json` can map any partner to its own server later.
 
@@ -92,7 +92,7 @@ This uses an OpenAI-compatible gateway (Otari or OpenRouter). The key is `OPENAI
 ## ARC-PARTNER: Hearth → partner calls
 
 **ARC-PARTNER-001** (MUST) Hearth calls partners only through the **`partner_call` coded tool** (args: `partner` enum, `request` ≤ 140 characters). It calls `http://<server>/<network>` through neuro-san's HTTP client session. Direct external-agent tool references (`http://…/<network>`) are not used, because the relay enforces:
-- **consent**: the partner must be in `allowed_partners`, set in Hearth Settings; otherwise it returns `{ok:false, reason:"not_allowed", partner}` and the UI shows "Allow Hullbridge Dental?";
+- **consent**: the partner must be in `allowed_partners`, set in Hearth Settings; otherwise it returns `{ok:false, reason:"not_allowed", partner}` and the UI shows "Allow Harrowmere Dental?";
 - **PII filter**: refuse if the request contains a household first name, a pet name, a birth year, a postcode shape, an email address or a phone number;
 - **limits**: 1 call per partner and 4 partner calls per message, with a 60 s timeout. A timeout is "unknown" and is never retried;
 - **receipt**: every request and response summary is written to the privacy receipt.
@@ -115,7 +115,7 @@ Neuro SAN has no documented step that waits for a person to approve a tool call 
 
 **ARC-HITL-001** (MUST) `hold_slot` and `hold_basket` create a **hold**: the exact slot or lines and the price, a 10-minute expiry, and no personal data. They return `{ok, holdId, summary, priceLabel, confirmUrl}`. Holds block the slot and stock until they expire.
 
-**ARC-HITL-002** (MUST) Hearth's chat shows a **confirm card** ("Confirm at Hullbridge Family Dental"). Hearth's gateway builds it from the holds its relay verified in that turn (T-403); a model-written confirm card is dropped when a real one exists. The card opens `confirmUrl` (the partner gateway, `/confirm?hold=…`) in a new tab. There the parent sees the details, types their name, email and so on, and clicks "Book" or "Don't book". Only the partner's REST endpoint, behind a human click, completes the booking.
+**ARC-HITL-002** (MUST) Hearth's chat shows a **confirm card** ("Confirm at Harrowmere Family Dental"). Hearth's gateway builds it from the holds its relay verified in that turn (T-403); a model-written confirm card is dropped when a real one exists. The card opens `confirmUrl` (the partner gateway, `/confirm?hold=…`) in a new tab. There the parent sees the details, types their name, email and so on, and clicks "Book" or "Don't book". Only the partner's REST endpoint, behind a human click, completes the booking.
 
 **ARC-HITL-003** (MUST) Hearth's gateway polls `GET <partner>/api/holds/<holdId>` (server to server) until the status is `confirmed`, `declined` or `expired`, for at most 10 minutes. On `confirmed` it logs the booking to Hearth (ref, partner, date) with Undo. The partner returns no personal data in the status.
 - Implementation (T-404, `hearth/watcher.py`):

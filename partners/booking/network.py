@@ -86,7 +86,7 @@ def values(site: dict, llm: dict) -> dict[str, str]:
     reg = site["_reg"]
     cats = {c["id"]: c["label"] for c in site["categories"]}
     service_list = _names(service_names(site))
-    first = (f"You are the assistant for {site['name']}, a fictional {site['businessKind']} in Hullbridge, "
+    first = (f"You are the assistant for {site['name']}, a fictional {site['businessKind']} in Harrowmere, "
              f"helping with {service_list}.")
     lines = "\n".join(f"  - {s['id']}: {s['name']}, for {', '.join(s['categories'])}"
                       for s in site["services"])
@@ -97,7 +97,7 @@ def values(site: dict, llm: dict) -> dict[str, str]:
     for key, value in text_values.items():
         if '"""' in value:
             raise ValueError(f"{site['id']}: site text must not contain triple quotes")
-    description = f"{site['name']}, a fictional {site['businessKind']} in Hullbridge: {service_list}."
+    description = f"{site['name']}, a fictional {site['businessKind']} in Harrowmere: {service_list}."
     return {
         **text_values,
         "@WHO_HINT@": "who with, " if who else "",

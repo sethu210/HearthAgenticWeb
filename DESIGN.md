@@ -1,4 +1,4 @@
-# Hearth & the Hullbridge Neighbourhood (Design)
+# Hearth & the Harrowmere Neighbourhood (Design)
 
 Working name: **Hearth**. Target: the Open Agentic Web hackathon (DevPost). UK market.
 MVP scope: **one parent on one device**.
@@ -7,9 +7,10 @@ MVP scope: **one parent on one device**.
 - Buildable requirements (the source of truth for development): `specs/`
 - Original idea: `idea.txt`
 
-> **Hullbridge** is a real village in Essex. Every business in this project is **fictional**.
+> **Harrowmere** is a fictional English village (chosen 2026-12-04 to replace the real Essex village
+> of Hullbridge; a web search found no real place of that name). Every business in this project is **fictional**.
 > Every partner site must show a "Demo: fictional business" banner (spec `PLT-DEMO-*`), and
-> business names must not copy any real Hullbridge business.
+> business names must not copy any real business.
 
 ---
 
@@ -18,7 +19,7 @@ MVP scope: **one parent on one device**.
 Hearth takes the **invisible mental load** off a busy UK parent. It remembers sizes, renewals,
 check-ups, bills and school dates, and tells you what's due. It turns school letters into tasks,
 audits subscriptions and drafts the awkward emails. It books and shops by asking **other agentic
-websites** in the (fictional) Hullbridge neighbourhood, always with the parent's tap of approval.
+websites** in the (fictional) Harrowmere neighbourhood, always with the parent's tap of approval.
 
 Three promises (the pitch):
 
@@ -33,7 +34,7 @@ Three promises (the pitch):
 | Agents monitor 24/7 | **Briefing when the site opens** + `.ics` calendar reminders | The runtime lives only while the tab is open |
 | Inbox Agent reads email | **Paste the letter into the chat** | No inbox access in a static site |
 | Bank / comparison-site integration | **Pasted bank CSV**, parsed by local code; renewal radar with drafted emails | No bank or comparison-site agents exist |
-| Real retailers and booking portals | **11 fictional Hullbridge partner sites**, built by us | Real sites have no agent networks and block browser calls (CORS) |
+| Real retailers and booking portals | **11 fictional Harrowmere partner sites**, built by us | Real sites have no agent networks and block browser calls (CORS) |
 | Autonomous spending and messaging | **Draft, propose, one tap** | Irreversible actions require approval |
 | About 12 chained agents | **4 agents in Hearth**; chains become site code | Cost, latency, runtime limits |
 | Shared family memory | **One household on one computer**, with JSON export/import | Local only in the MVP (ARC-HOST-001) |
@@ -65,21 +66,21 @@ Hearth modules:
 
 | # | Site | Business | Hearth tasks it serves | Pattern | Tier |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **Hullbridge Family Dental** | Dentist | 6-month check-ups | Booking (appointment) | **MVP** |
-| 2 | **Hullbridge Larder** | Grocer | Weekly meal plan and grocery order | Shop | **MVP** |
-| 3 | **Hullbridge Leisure** | Leisure centre | Swimming lessons, clubs, holiday clubs on INSET days and half term | Booking (session) | Tier 2 |
-| 4 | **Hullbridge Outfitters** | Clothing, school uniform, gifts | Outgrown items, September uniform, birthday and Christmas gifts | Shop (variants) | Tier 2 |
-| 5 | **Hullbridge Paws** | Pet boarding, grooming, pet shop | Boarding during holidays, grooming, pet food | Booking (stay + appointment) + Shop | Tier 2 |
+| 1 | **Harrowmere Family Dental** | Dentist | 6-month check-ups | Booking (appointment) | **MVP** |
+| 2 | **Harrowmere Larder** | Grocer | Weekly meal plan and grocery order | Shop | **MVP** |
+| 3 | **Harrowmere Leisure** | Leisure centre | Swimming lessons, clubs, holiday clubs on INSET days and half term | Booking (session) | Tier 2 |
+| 4 | **Harrowmere Outfitters** | Clothing, school uniform, gifts | Outgrown items, September uniform, birthday and Christmas gifts | Shop (variants) | Tier 2 |
+| 5 | **Harrowmere Paws** | Pet boarding, grooming, pet shop | Boarding during holidays, grooming, pet food | Booking (stay + appointment) + Shop | Tier 2 |
 | 6 | **Little Nest Childcare** | Childminder agency | Sick-day backup care, holiday gaps | Booking (session) | Tier 3 |
-| 7 | **Hullbridge Motors** | Garage | MOT, servicing | Booking (appointment) | Tier 3 |
-| 8 | **Hullbridge Home Services** | Boiler, gutters, chimney | Seasonal maintenance | Booking (appointment) | Tier 3 |
-| 9 | **Hullbridge Eyecare** | Optician | Eye tests every 2 years | Booking (appointment) | Tier 3 |
-| 10 | **Hullbridge Cuts** | Family hair salon | Haircuts | Booking (appointment) | Tier 3 |
-| 11 | **Hullbridge Cottages** | Holiday cottages | Family holidays | Booking (stay) | Tier 3 |
+| 7 | **Harrowmere Motors** | Garage | MOT, servicing | Booking (appointment) | Tier 3 |
+| 8 | **Harrowmere Home Services** | Boiler, gutters, chimney | Seasonal maintenance | Booking (appointment) | Tier 3 |
+| 9 | **Harrowmere Eyecare** | Optician | Eye tests every 2 years | Booking (appointment) | Tier 3 |
+| 10 | **Harrowmere Cuts** | Family hair salon | Haircuts | Booking (appointment) | Tier 3 |
+| 11 | **Harrowmere Cottages** | Holiday cottages | Family holidays | Booking (stay) | Tier 3 |
 
-Network names: `hullbridge_family_dental`, `hullbridge_larder`, `hullbridge_leisure`,
-`hullbridge_outfitters`, `hullbridge_paws`, `little_nest_childcare`, `hullbridge_motors`,
-`hullbridge_home_services`, `hullbridge_eyecare`, `hullbridge_cuts`, `hullbridge_cottages`.
+Network names: `harrowmere_family_dental`, `harrowmere_larder`, `harrowmere_leisure`,
+`harrowmere_outfitters`, `harrowmere_paws`, `little_nest_childcare`, `harrowmere_motors`,
+`harrowmere_home_services`, `harrowmere_eyecare`, `harrowmere_cuts`, `harrowmere_cottages`.
 
 ### 2.3 Two templates, built once each
 
@@ -96,7 +97,7 @@ Larder work, each further partner is mostly data, styling and tests.
 ## 3. Architecture
 
 > **Updated 2026-11-28: the build runs on the Neuro SAN server.** Every agent network is served
-> by neuro-san (Python): a `hearth` server on :8200 and a `hullbridge` partner server on :8300.
+> by neuro-san (Python): a `hearth` server on :8200 and a `harrowmere` partner server on :8300.
 > Each site is a FastAPI gateway with a plain JS front end. Hearth reaches partners only through a
 > `partner_call` relay tool, which enforces consent, a PII filter, limits and the receipt.
 > Bookings and orders are **holds** that the parent completes on the partner's confirm page.
@@ -104,7 +105,7 @@ Larder work, each further partner is mostly data, styling and tests.
 > browser-runtime details below (the bridge, write window, BYOK and links.json are retired).
 
 ```text
- Browser ─▶ Hearth gateway :8080 ─▶ neuro-san hearth :8200 ──partner_call──▶ neuro-san hullbridge :8300
+ Browser ─▶ Hearth gateway :8080 ─▶ neuro-san hearth :8200 ──partner_call──▶ neuro-san harrowmere :8300
  Browser ─▶ Partner gateways :8101–8111 (pages, confirm, REST) ─────────────▶        (11 networks)
 ```
 
@@ -226,7 +227,7 @@ Detailed tasks are in `specs/90-tasks.md`.
 
 ## 8. Open questions
 
-1. Deadline and team size?
+1. ~~Deadline and team size~~: submission in the first week of January 2027; a team of one (decided 2026-12-04).
 2. Hosting: Cloudflare Pages or Netlify? A domain for 12 subdomains?
-3. Real NHS facts in the dental demo, or fully fictional?
+3. ~~NHS facts~~: fully fictional, with "Demo prices" (decided 2026-12-04).
 4. ~~Hosting~~: local first (decided 2026-11-28). Cloud deploy later (T-902).

@@ -1,7 +1,7 @@
-# Project: Hearth & the Hullbridge agentic websites
+# Project: Hearth & the Harrowmere agentic websites
 
 Open agentic websites conforming to the Worldwide Agentic Web MVP spec (cognizant-ai-labs/agentic-web),
-built for the Open Agentic Web hackathon. UK market. All Hullbridge businesses are fictional.
+built for the Open Agentic Web hackathon. UK market. All Harrowmere businesses are fictional.
 
 ## Read first
 - `AGENTIC_WEB_GUIDE.md`: platform rules (spec, skill workflow, hosting). Follow its hard rules (§10).

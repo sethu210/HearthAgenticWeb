@@ -13,11 +13,11 @@ Retired IDs: ~~BKG-ACT-003/004~~ (page and bridge `book_slot`), ~~BKG-ACT-006~~ 
 ```jsonc
 {
   "id": "dental",
-  "name": "Hullbridge Family Dental",
+  "name": "Harrowmere Family Dental",
   "tagline": "Friendly family dentistry",
   "businessKind": "dental practice",
   "slotKind": "appointment",                 // appointment | session | stay
-  "address": "Fictional address, Hullbridge", "phone": "01632 960101", "email": "hello@dental.example",
+  "address": "Fictional address, Harrowmere", "phone": "01632 960101", "email": "hello@dental.example",
   "hours": [{ "weekday": "Mon", "open": "08:30", "close": "17:30" }],
   "closedDates": ["2026-12-25", "2026-12-26"],
   "categories": [{ "id": "child", "label": "Child (under 18)" }, { "id": "adult", "label": "Adult" }],
@@ -139,8 +139,8 @@ They follow PLT-SEC. `GET /api/holds/{holdId}` is also called by Hearth's gatewa
 
 The template uses `@KEY@` placeholders like Hearth's network, filled by `partners/booking/network.py`. There is no Jinja dependency (changed from `.j2` in T-304). Limits: `max_execution_seconds` 60, `max_steps` 20 (PLT-NET-006).
 
-**BKG-NET-001** (MUST) There is one LLM agent, `<frontAgent>` (e.g. `hullbridge_dental_assistant`), plus the three tool agents. Its instructions, in order:
-1. "You are the assistant for <name>, a fictional <businessKind> in Hullbridge, helping with <service names>."
+**BKG-NET-001** (MUST) There is one LLM agent, `<frontAgent>` (e.g. `harrowmere_dental_assistant`), plus the three tool agents. Its instructions, in order:
+1. "You are the assistant for <name>, a fictional <businessKind> in Harrowmere, helping with <service names>."
 2. The grounding block, plus "You cannot help with: <cannotDo>."
 3. "When another site's assistant asks, answer with free slots and prices. Place a hold only on the exact slot it names, and return the hold id, summary, price and confirm link exactly as the tool gave them."
 4. "You never complete a booking. A person confirms on this site's page."

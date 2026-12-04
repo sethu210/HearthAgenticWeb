@@ -1,6 +1,6 @@
 """The partner_call relay (ARC-PARTNER-001, HUB-ACT-007, HUB-PRIV-001/004).
 
-Hearth reaches a Hullbridge business only through here. In order, it checks:
+Hearth reaches a Harrowmere business only through here. In order, it checks:
   1. the partner and request are valid (enum from config, 1-140 characters);
   2. consent: the partner is in sly_data["allowed_partners"] (set by the gateway from Settings);
   3. the personal-data filter: no household first name, pet name, birth year, postcode,

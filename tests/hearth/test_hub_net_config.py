@@ -103,7 +103,7 @@ def test_hub_net_003_cannot_do_list(network):
     tools, _ = network
     text = tools["hearth_assistant"]["instructions"].lower()
     for phrase in ("read email", "send messages", "pay anything", "parentpay", "switch suppliers",
-                   "nhs app", "except the hullbridge", "confirms on the business's own page"):
+                   "nhs app", "except the harrowmere", "confirms on the business's own page"):
         assert phrase in text, phrase
 
 
@@ -112,8 +112,8 @@ def test_hub_net_002_specialists_partner_rule(network):
     for name in ("appointments_agent", "shopping_agent"):
         text = tools[name]["instructions"]
         assert "without names" in text and "140 characters" in text and "Answer only from" in text
-    assert "- dental: Hullbridge Family Dental" in tools["appointments_agent"]["instructions"]
-    assert "- larder: Hullbridge Larder" in tools["shopping_agent"]["instructions"]
+    assert "- dental: Harrowmere Family Dental" in tools["appointments_agent"]["instructions"]
+    assert "- larder: Harrowmere Larder" in tools["shopping_agent"]["instructions"]
 
 
 def test_hub_net_004_delegation_rules(network):

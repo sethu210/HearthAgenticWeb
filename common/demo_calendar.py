@@ -1,4 +1,4 @@
-"""The demo's school calendar, shared by Hearth's seed and Hullbridge Leisure (PTN-3).
+"""The demo's school calendar, shared by Hearth's seed and Harrowmere Leisure (PTN-3).
 
 Hearth's demo family has an INSET day about a week away and a half term 6-7 weeks away,
 relative to the day the demo is loaded. Leisure's holiday club runs on exactly those days

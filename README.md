@@ -1,11 +1,11 @@
-# Hearth and the Hullbridge agentic websites
+# Hearth and the Harrowmere agentic websites
 
 Hearth is a family hub that takes the mental load off a busy UK parent: renewals, check-ups,
 school dates, sizes, bills. It books and shops by asking other agentic websites in the
-fictional neighbourhood of Hullbridge, and nothing is booked or bought without the parent's
+fictional neighbourhood of Harrowmere, and nothing is booked or bought without the parent's
 click on the business's own page.
 
-Built for the Open Agentic Web hackathon. All Hullbridge businesses and the demo family are
+Built for the Open Agentic Web hackathon. All Harrowmere businesses and the demo family are
 fictional. Every agent network runs on a [neuro-san](https://github.com/cognizant-ai-labs/neuro-san)
 server.
 
@@ -91,14 +91,14 @@ servers are never called from a browser.
 | Port | What | Tier |
 | --- | --- | --- |
 | 8080 | **Hearth** (the hub) | mvp |
-| 8101 | Hullbridge Family Dental (booking) | mvp |
-| 8102 | Hullbridge Larder (shop) | mvp |
-| 8103 | Hullbridge Leisure (booking: classes, holiday club) | tier2 |
-| 8104 | Hullbridge Outfitters (shop: school uniform, gift wrap) | tier2 |
-| 8105 | Hullbridge Paws (booking + shop) | tier2 |
+| 8101 | Harrowmere Family Dental (booking) | mvp |
+| 8102 | Harrowmere Larder (shop) | mvp |
+| 8103 | Harrowmere Leisure (booking: classes, holiday club) | tier2 |
+| 8104 | Harrowmere Outfitters (shop: school uniform, gift wrap) | tier2 |
+| 8105 | Harrowmere Paws (booking + shop) | tier2 |
 | 8106–8111 | Little Nest Childcare, Motors, Home Services, Eyecare, Cuts, Cottages | tier3, placeholder `ping` networks for now |
 | 8200 | neuro-san server **hearth**: Hearth's networks | |
-| 8300 | neuro-san server **hullbridge**: all 11 partner networks | |
+| 8300 | neuro-san server **harrowmere**: all 11 partner networks | |
 
 The sites, ports and tiers are in `config/sites.json`.
 
@@ -106,7 +106,7 @@ The sites, ports and tiers are in `config/sites.json`.
  Browser ── :8080 ──▶ Hearth gateway ──▶ neuro-san "hearth" :8200
                         UI, REST, /api/chat      hearth_family_hub, hearth_reminders
                                                        │ partner_call relay (coded tool)
- Browser ── :81xx ──▶ Partner gateway ──▶ neuro-san "hullbridge" :8300
+ Browser ── :81xx ──▶ Partner gateway ──▶ neuro-san "harrowmere" :8300
             confirm page, forms              11 partner networks
 ```
 
@@ -124,7 +124,7 @@ the bank-statement audit) is done by Python coded tools that have LLM-free tests
 - `hearth_reminders`: runs daily at 06:30 on the server's clock. Its `due_items` tool writes a
   digest of at most 6 lines, which Hearth's briefing shows.
 
-**On the hullbridge server (8300)**
+**On the harrowmere server (8300)**
 
 One network per partner, generated from a shared template and that partner's
 `partners/sites/<id>/site.json`:

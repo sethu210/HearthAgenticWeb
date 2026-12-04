@@ -1,7 +1,7 @@
 """T-401..T-404 and T-504 end to end on real processes, keyless (scripted mock LLM, ARC-TEST-004).
 
 Opt-in: uv run pytest -m server
-Starts the hearth (8200) and hullbridge (8300) neuro-san servers and the Dental (8101) and
+Starts the hearth (8200) and harrowmere (8300) neuro-san servers and the Dental (8101) and
 Larder (8102) and Leisure (8103) gateways.
 Dental: Hearth's front agent -> appointments_agent -> booking_partner_call relay -> Dental's
 network -> hold_slot; the relay verifies the hold with Dental's gateway; Hearth's chat answer
@@ -68,7 +68,7 @@ def wait(url: str, procs, logs) -> None:
 @pytest.fixture(scope="module")
 def stack(tmp_path_factory):
     config = load_config()
-    ports = [config["servers"]["hearth"]["port"], config["servers"]["hullbridge"]["port"], 8101, 8102, 8103]
+    ports = [config["servers"]["hearth"]["port"], config["servers"]["harrowmere"]["port"], 8101, 8102, 8103]
     if not all(port_free(p) for p in ports):
         pytest.skip("ports 8200/8300/8101-8103 are in use; stop run_all.py first")
     root = tmp_path_factory.mktemp("flow")
@@ -77,7 +77,7 @@ def stack(tmp_path_factory):
     ops.load_demo(Store(hearth_db), "default")
     base_env = {**os.environ, "HEARTH_DB": str(hearth_db), "PARTNER_DATA_DIR": str(data)}
     procs, logs = [], []
-    for server in ("hearth", "hullbridge"):
+    for server in ("hearth", "harrowmere"):
         server_dir = root / "servers" / server
         port = str(config["servers"][server]["port"])
         env = {**base_env, "PYTHONPATH": os.pathsep.join([str(server_dir), str(REPO_ROOT)]),
@@ -97,7 +97,7 @@ def stack(tmp_path_factory):
             env={**base_env, "PYTHONPATH": str(REPO_ROOT), "PARTNER_SITE_ID": site_id}, cwd=REPO_ROOT,
             stdout=log, stderr=subprocess.STDOUT))
     try:
-        for server in ("hearth", "hullbridge"):
+        for server in ("hearth", "harrowmere"):
             wait(f"{server_url(config, server)}/api/v1/list", procs, root)
         wait(f"{DENTAL}/health", procs, root)
         wait(f"{LARDER}/health", procs, root)
@@ -147,7 +147,7 @@ def first_slot(stack) -> dict:
 def test_hub_priv_004_not_allowed_gives_allow_card(stack):
     answer = chat(stack, hold_message(first_slot(stack)))
     assert "not_allowed" in answer["text"]
-    assert {"type": "allow", "partner": "dental", "partnerName": "Hullbridge Family Dental"} in answer["cards"]
+    assert {"type": "allow", "partner": "dental", "partnerName": "Harrowmere Family Dental"} in answer["cards"]
     assert stack["store"].watches("default") == []
 
 
@@ -160,7 +160,7 @@ def test_arc_hitl_hold_confirm_and_log(stack):
     assert len(confirm) == 1, answer
     card = confirm[0]
     assert card["confirmUrl"] == f"{DENTAL}/confirm?hold={card['holdId']}"
-    assert card["partnerName"] == "Hullbridge Family Dental"
+    assert card["partnerName"] == "Harrowmere Family Dental"
 
     # The parent books on Dental's own confirm route (ARC-HITL-002).
     done = stack["dental"].post(f"/api/holds/{card['holdId']}/confirm", headers={"Origin": DENTAL},
@@ -208,7 +208,7 @@ def test_t504_price_then_hold_basket_and_order(stack):
     answer = chat(stack, shop_message(inner))
     card = next(c for c in answer["cards"] if c["type"] == "confirm")
     assert card["confirmUrl"] == f"{LARDER}/confirm?hold={card['holdId']}"
-    assert (card["partnerName"], card["priceLabel"]) == ("Hullbridge Larder", "£21.50")
+    assert (card["partnerName"], card["priceLabel"]) == ("Harrowmere Larder", "£21.50")
 
     done = stack["larder"].post(f"/api/holds/{card['holdId']}/confirm", headers={"Origin": LARDER},
                                 json={"name": "Robin Ashdown", "address": "2 Fictional Row",
@@ -218,7 +218,7 @@ def test_t504_price_then_hold_basket_and_order(stack):
     assert {"holdId": card["holdId"], "status": "confirmed", "ref": done["ref"]}.items() <= changed[0].items()
     doc = store.load("default")
     assert doc["bookings"][-1]["ref"] == done["ref"] and doc["bookings"][-1]["date"] == slot["dateIso"]
-    assert doc["undo"][-1]["label"] == f"Ordered at Hullbridge Larder ({done['ref']})"
+    assert doc["undo"][-1]["label"] == f"Ordered at Harrowmere Larder ({done['ref']})"
     assert "Robin" not in json.dumps(doc) and "SS5 6AB" not in json.dumps(doc)    # ARC-PRIV-003
 
 
@@ -236,7 +236,7 @@ def test_t701_demo_step_5_holiday_club_on_inset_day(stack):
     mid = "call booking_partner_call " + json.dumps({"partner": "leisure", "request": inner})
     answer = chat(stack, "call appointments_agent " + json.dumps({"request": mid}))
     card = next(c for c in answer["cards"] if c["type"] == "confirm")
-    assert (card["partnerName"], card["priceLabel"]) == ("Hullbridge Leisure", "£32.00")
+    assert (card["partnerName"], card["priceLabel"]) == ("Harrowmere Leisure", "£32.00")
     done = stack["leisure"].post(f"/api/holds/{card['holdId']}/confirm", headers={"Origin": LEISURE},
                                  json={"name": "Robin Ashdown", "email": "robin@mail.example"}).json()
     assert done["ok"]
@@ -250,7 +250,7 @@ def test_t701_demo_step_5_holiday_club_on_inset_day(stack):
 
 def test_arc_test_003_no_seed_names_reach_the_partner(stack):
     root = stack["root"]
-    logs = [root / "hullbridge.log", root / "dental.log", root / "larder.log", root / "leisure.log"]
+    logs = [root / "harrowmere.log", root / "dental.log", root / "larder.log", root / "leisure.log"]
     result = leakcheck.check(stack["store"].load("default"), logs)
     assert set(SEED_WORDS) <= set(result["words"])
     assert result["relayCalls"] > 0            # the flow above really went through the relay

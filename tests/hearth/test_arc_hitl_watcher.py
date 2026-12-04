@@ -62,7 +62,7 @@ def test_arc_hitl_003_confirmed_is_logged_with_undo(db):
     assert doc["receipt"][-1]["ref"] == "HFD-4821" and doc["receipt"][-1]["holdId"] == HOLD
     watch = db.watches("default")[0]
     assert watch["status"] == "confirmed" and watch["undo_id"] == doc["undo"][-1]["id"]
-    assert doc["undo"][-1]["label"] == "Booked at Hullbridge Family Dental (HFD-4821)"
+    assert doc["undo"][-1]["label"] == "Booked at Harrowmere Family Dental (HFD-4821)"
     assert ops.undo(db, "default", watch["undo_id"])["ok"]                    # Undo removes it again
     after = db.load("default")
     assert booking["id"] not in {b["id"] for b in after["bookings"]}
@@ -112,7 +112,7 @@ def test_t404_page_sees_holds(db):
     client = TestClient(create_app(watch=False), base_url=ORIGIN)
     holds = client.get("/api/holds").json()["holds"]
     assert holds[0]["holdId"] == HOLD and holds[0]["status"] == "held"
-    assert holds[0]["partnerName"] == "Hullbridge Family Dental"
+    assert holds[0]["partnerName"] == "Harrowmere Family Dental"
     handler, _ = partner(CONFIRMED)
     run(db, handler)
     hold = client.get("/api/holds").json()["holds"][0]
@@ -144,7 +144,7 @@ def test_t504_confirmed_order_is_logged_as_ordered(db):
     run(db, handler)
     doc = db.load("default")
     assert doc["bookings"][-1]["provider"] == "larder" and doc["bookings"][-1]["date"] == "2026-12-01"
-    assert doc["undo"][-1]["label"] == "Ordered at Hullbridge Larder (HLA-48213)"
+    assert doc["undo"][-1]["label"] == "Ordered at Harrowmere Larder (HLA-48213)"
     assert doc["receipt"][-1]["responseText"].startswith("Ordered: Groceries")
 
 

@@ -51,7 +51,7 @@ tests/hearth/
                 "checked": "2026-09-01" }, "dietary": ["vegetarian"], "allergens": ["peanuts"] }],
   "pets": [{ "id": "p1", "name": "Biscuit", "species": "dog",
              "treatments": [{ "kind": "flea", "intervalWeeks": 4, "last": "2026-11-01" }],
-             "vaccines": [{ "name": "booster", "due": "2027-01-15" }], "food": "Hullbridge Paws Adult Kibble 12kg" }],
+             "vaccines": [{ "name": "booster", "due": "2027-01-15" }], "food": "Harrowmere Paws Adult Kibble 12kg" }],
   "checkups": [{ "id": "c1", "memberId": "m1", "kind": "dental", "intervalMonths": 6,
                  "lastDone": "2026-03-10", "bookedFor": null, "provider": "dental" }],
   "vehicles": [{ "id": "v1", "label": "Family car", "motDue": "2027-02-10", "serviceDue": "2027-02-10", "taxDue": "2027-03-01" }],
@@ -198,7 +198,7 @@ Phase 2 notes (T-200/T-202, 2026-11-28):
 It returns **no** transactions. The description says to call it first in any turn that needs household facts.
 
 **HUB-ACT-002 `get_records`** (read). Args: `section` enum = `checkups | vehicles | home | renewals | documents | schemes | pets | occasions | trips | bookings | providers | money_summary | school_terms | clubs`. It returns that section.
-- `providers` is the Hullbridge partner directory `{id, name, kind, services, pageUrl}`. It is built from config and partner `site.json` files at start-up, and lists only enabled partners.
+- `providers` is the Harrowmere partner directory `{id, name, kind, services, pageUrl}`. It is built from config and partner `site.json` files at start-up, and lists only enabled partners.
 - `money_summary` is the HUB-LOGIC-007/008/009 results: payees and amounts, with **no individual transactions**.
 
 **HUB-ACT-003 `find_free_slots`** (read). Args:
@@ -261,7 +261,7 @@ Specialists carry the grounding block and this partner rule: "Write partner requ
 - pay anything (ParentPay, bills);
 - switch suppliers or compare real insurance or energy prices;
 - book GP or NHS App appointments;
-- book or buy anywhere except the Hullbridge partners;
+- book or buy anywhere except the Harrowmere partners;
 - complete a booking or order itself, because the parent confirms on the partner's page.
 
 **HUB-NET-004** (MUST) Delegation rules in the front agent:
@@ -270,7 +270,7 @@ Specialists carry the grounding block and this partner rule: "Write partner requ
 - A hold is requested in a **later** message, after the parent picks. It is shown as a confirm card.
 - After a booking is confirmed, Hearth logs it with `add_booking` and `checkup_booked` (ARC-HITL-003). The agent doesn't.
 - Implementation (T-403): the front agent asks for a hold with the exact `slotId`, service, price and check-up id, e.g. "hold slotId check_up.2026-12-10.1615.dr_patel, child check-up, £0.00, record c2". `appointments_agent` passes the record id as `recordId`, never in the partner request. The watcher logs the booking in one undoable change: the booking, the check-up's `bookedFor`, and a receipt line with the ref.
-- Implementation (T-504), meal plans: the front agent plans the dinners from the overview (dietary needs, allergens, pantry, budget) and asks `shopping_agent` to price at most 10 items in one request, e.g. "price at larder: penne, passata, peppers, cheddar, lentils; vegetarian; free from peanuts; budget £40". It shows the prices, allergens, flagged items and substitutes, and the total, and offers the delivery slots as a choice card. In a later message it asks for the hold with the shop's `basketId`, the `slotId` and the total. A confirmed order is logged in `bookings` (provider, ref, summary, delivery date) with the undo label "Ordered at Hullbridge Larder (<ref>)".
+- Implementation (T-504), meal plans: the front agent plans the dinners from the overview (dietary needs, allergens, pantry, budget) and asks `shopping_agent` to price at most 10 items in one request, e.g. "price at larder: penne, passata, peppers, cheddar, lentils; vegetarian; free from peanuts; budget £40". It shows the prices, allergens, flagged items and substitutes, and the total, and offers the delivery slots as a choice card. In a later message it asks for the hold with the shop's `basketId`, the `slotId` and the total. A confirmed order is logged in `bookings` (provider, ref, summary, delivery date) with the undo label "Ordered at Harrowmere Larder (<ref>)".
 - Implementation (T-701), demo step 5: for clubs and classes the front agent puts the child's age as a number in the hold request ("hold slotId holiday_club.2026-12-04.0830, child, £32.00, age 7"). A confirmed booking whose status says `childcare: true` also adds an event (kind childcare, the session's times, source the partner) in the same undoable change.
 
 **HUB-NET-005** (MUST) Sample queries:
@@ -291,7 +291,7 @@ Specialists carry the grounding block and this partner rule: "Write partner requ
 **HUB-PRIV-003** (MUST) The receipt UI shows each request's full text, with "Copy" and "Clear receipt" buttons.
 - AC (PLT-TEST-003): in scripted runs of demo steps 4 and 6, no `requestText` contains "Maya", "Leo", "Sam", "Alex", "Biscuit" or a seeded birth year.
 
-**HUB-PRIV-004** (MUST) If a partner isn't in "Allowed partners", the relay refuses (`not_allowed`). The agent then returns an "allow" card ("Allow Hearth to ask Hullbridge Family Dental?"). Clicking Allow adds the partner (REST) and re-sends the parent's last message.
+**HUB-PRIV-004** (MUST) If a partner isn't in "Allowed partners", the relay refuses (`not_allowed`). The agent then returns an "allow" card ("Allow Hearth to ask Harrowmere Family Dental?"). Clicking Allow adds the partner (REST) and re-sends the parent's last message.
 - Implementation (T-402):
   - `allowedPartners` is a top-level list of partner ids in the household document. It's optional, so older exports still import, and it's empty for the demo family and for a new household.
   - The routes are `GET /api/partners` (directory plus `allowed`) and `POST /api/partners/allow {partner, allowed}`. Switching is not undoable, because it's consent.
@@ -300,7 +300,7 @@ Specialists carry the grounding block and this partner rule: "Write partner requ
 
 ## HUB-CHAT: Chat front end
 
-**HUB-CHAT-001** (MUST) The greeting reads: "Hi, I'm Hearth. I can tell you what's coming up, turn school letters into calendar items, find check-ups and clubs, and plan and price your shopping with Hullbridge businesses. You always confirm bookings and orders yourself."
+**HUB-CHAT-001** (MUST) The greeting reads: "Hi, I'm Hearth. I can tell you what's coming up, turn school letters into calendar items, find check-ups and clubs, and plan and price your shopping with Harrowmere businesses. You always confirm bookings and orders yourself."
 
 **HUB-CHAT-002** (MUST) Cards: the front agent may end its answer with one fenced block, ```` ```cards ```` containing JSON `{"cards":[…]}`. Card types:
 - `choice`: `{title, options:[{label, value}]}`. Clicking sends `value` as the next message.

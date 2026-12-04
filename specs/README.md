@@ -1,6 +1,6 @@
 # Specs: how to use them (spec-driven development)
 
-These specs are the **source of truth for building** Hearth and the Hullbridge partner sites.
+These specs are the **source of truth for building** Hearth and the Harrowmere partner sites.
 `DESIGN.md` explains *why*; the specs say *what*, precisely enough to build and test against.
 
 ## Files
@@ -38,7 +38,7 @@ These specs are the **source of truth for building** Hearth and the Hullbridge p
 | Term | Meaning |
 | --- | --- |
 | Hub | Hearth, the site that calls partners |
-| Partner | A Hullbridge business site whose network Hearth calls |
+| Partner | A Harrowmere business site whose network Hearth calls |
 | Coded tool | A Python `CodedTool` an agent calls: deterministic logic or data access |
 | Relay | Hearth's `partner_call` tool: the only path to partners (consent, PII filter, receipt) |
 | Hold | A reversible 10-minute reservation by a partner tool; no personal data |

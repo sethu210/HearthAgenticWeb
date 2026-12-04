@@ -139,7 +139,7 @@ def get_overview(store: Store, household_id: str, today: date | None = None) -> 
 
 
 def providers() -> list[dict[str, Any]]:
-    """The Hullbridge partner directory: config plus service names from each built site.json."""
+    """The Harrowmere partner directory: config plus service names from each built site.json."""
     import json
 
     from partners.booking.site import site_path    # data files only; no partner code runs here

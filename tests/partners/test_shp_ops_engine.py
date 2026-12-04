@@ -22,7 +22,7 @@ DETAILS = {"name": "Zed Quillfeather", "address": "1 Fictional Row", "postcode":
 
 SHOP = {
     "id": "shoptest", "name": "Shop Test", "tagline": "Test", "businessKind": "grocer",
-    "address": "Fictional address, Hullbridge", "phone": "01632 960198", "email": "orders@test.example",
+    "address": "Fictional address, Harrowmere", "phone": "01632 960198", "email": "orders@test.example",
     "seedBusyRate": 0,
     "categories": [{"id": "food", "label": "Food"}, {"id": "kit", "label": "Kit"}],
     "products": [

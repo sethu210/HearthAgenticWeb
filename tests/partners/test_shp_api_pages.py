@@ -48,11 +48,11 @@ def test_plt_demo_001_pages_show_banner(client):
     for path in ("/", "/confirm?hold=0123"):
         response = client.get(path)
         assert response.status_code == 200
-        assert "Demo site: Hullbridge Larder is a fictional business made for a hackathon demo." in response.text
+        assert "Demo site: Harrowmere Larder is a fictional business made for a hackathon demo." in response.text
         assert "default-src 'self'" in response.headers["content-security-policy"]
         assert "<script>" not in response.text and "style=" not in response.text
     page = client.get("/").text
-    for part in ("Find my order", "Pick a delivery slot", "Postcode", "Free from", "Ask Hullbridge Larder"):
+    for part in ("Find my order", "Pick a delivery slot", "Postcode", "Free from", "Ask Harrowmere Larder"):
         assert part in page                                                        # SHP-PAGE-001
     assert "card number" not in page.lower()                                       # PLT-DEMO-003
     confirm = client.get("/confirm?hold=x").text
@@ -115,7 +115,7 @@ def test_arc_hitl_002_hold_through_tools_then_confirm_on_page(client):
 
 def test_shp_act_tools_refuse_and_never_order():
     assert Search().invoke_sync({"terms": None}, {})["reason"] == "bad_terms"
-    assert Info().invoke_sync({}, {})["name"] == "Hullbridge Larder"
+    assert Info().invoke_sync({}, {})["name"] == "Harrowmere Larder"
     assert not any(hasattr(base, name) for name in ("PlaceOrder", "ConfirmHold"))     # ARC-HITL: holds only
     result = Hold().invoke_sync({"lines": LINES, "slotId": "2026-01-01.1600", "expectedTotalP": 1}, {})
     assert result["reason"] == "slot_past"

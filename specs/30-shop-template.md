@@ -12,8 +12,8 @@ Retired IDs: ~~SHP-ACT-004/005~~ (the agent basket on the page), ~~SHP-ACT-006/0
 
 ```jsonc
 {
-  "id": "larder", "name": "Hullbridge Larder", "tagline": "Local grocer, delivered", "businessKind": "grocer",
-  "address": "Fictional address, Hullbridge", "phone": "01632 960102", "email": "orders@larder.example",
+  "id": "larder", "name": "Harrowmere Larder", "tagline": "Local grocer, delivered", "businessKind": "grocer",
+  "address": "Fictional address, Harrowmere", "phone": "01632 960102", "email": "orders@larder.example",
   "categories": ["fruit_veg", "bakery", "dairy", "pantry", "meat_fish", "frozen", "household"],
   "products": [{
     "id": "passata_500g", "name": "Passata 500g", "category": "pantry",
