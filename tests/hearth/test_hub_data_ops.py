@@ -351,3 +351,20 @@ def test_hub_data_004_seed_titles_do_not_repeat_the_member_name():
         for item in doc[section]:
             name = names.get(item.get("memberId"))
             assert not (name and item["title"].startswith(f"{name}:")), item["title"]
+
+
+def test_hub_act_001_overview_shows_recent_holds_with_status(store):
+    """T-804 step 9: the assistant can say a declined hold was not booked."""
+    ops.load_demo(store, H, TODAY)
+    assert ops.get_overview(store, H, TODAY)["recentHolds"] == []
+    for n, (status, ref) in enumerate((("confirmed", "HFD-1"), ("declined", None))):
+        hold = f"{n}" * 32
+        store.add_watch({"holdId": hold, "householdId": H, "partner": "dental", "recordId": None, "turnId": "t",
+                         "summary": f"Check-up {n}", "priceLabel": "£0.00",
+                         "confirmUrl": f"http://127.0.0.1:8101/confirm?hold={hold}", "dateIso": None})
+        store.update_watch(hold, status=status, **({"ref": ref} if ref else {}))
+    holds = ops.get_overview(store, H, TODAY)["recentHolds"]
+    assert {"partnerName": "Harrowmere Family Dental", "summary": "Check-up 0", "status": "confirmed",
+            "ref": "HFD-1"} in holds
+    assert {"partnerName": "Harrowmere Family Dental", "summary": "Check-up 1", "status": "declined"} in holds
+    assert "/confirm?hold=" not in json.dumps(holds) and "0" * 32 not in json.dumps(holds)   # no links or ids

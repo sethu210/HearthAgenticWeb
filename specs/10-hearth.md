@@ -194,6 +194,7 @@ Phase 2 notes (T-200/T-202, 2026-11-28):
 - adult availability;
 - the pantry;
 - budgets (labels);
+- `recentHolds`: the 5 latest holds, newest first, as `{partnerName, summary, status, ref?}`, where status is `held`, `confirmed`, `declined`, `expired` or `unknown` (ARC-HITL-003). Added 2026-12-04 (T-804): in the full demo take, step 9 asked "Did that dental appointment get booked?" just after the parent declined, and the assistant said it didn't know, although Hearth had already shown that the hold was released;
 - `version`.
 
 It returns **no** transactions. The description says to call it first in any turn that needs household facts.

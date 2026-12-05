@@ -141,3 +141,12 @@ def test_hub_priv_004_allow_card_replaces_ask_me_again_sentences():
     assert tidy.endswith("Press Allow below to let Hearth ask Harrowmere Leisure; "
                          "it then carries on with this request by itself.")
     assert tidy_text("Tap Allow, then ask me again.", []) == "Tap Allow, then ask me again."   # no card: untouched
+
+
+def test_arc_chat_002_markdown_table_becomes_plain_lines():
+    """T-804: the chat is plain text, so a table's pipes and rule rows go."""
+    from common.cards import tidy_text
+    text = ("Priced:\n\n| Item | Price | Allergens |\n|---|---|---|\n| 2 × lentils | £1.20 each | none |\n"
+            "|:--|--:|\n| cheddar | £3.25 | milk |\n\nTotal £18.55 | incl. delivery")
+    assert tidy_text(text, []) == ("Priced:\n\nItem · Price · Allergens\n2 × lentils · £1.20 each · none\n"
+                                   "cheddar · £3.25 · milk\n\nTotal £18.55 | incl. delivery")

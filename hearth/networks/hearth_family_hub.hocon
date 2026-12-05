@@ -161,7 +161,7 @@ Shops:
         {
             "name": "get_household_overview",
             "function": {
-                "description": "Hearth's household facts: today's date, members (first name, role, age, sizes, dietary needs, allergens), pets, the briefing of overdue and due-soon items, the next 14 days of events, clubs and tasks, adult availability, pantry staples and weekly budgets. No bank transactions. Call it first in any turn that needs household facts.",
+                "description": "Hearth's household facts: today's date, members (first name, role, age, sizes, dietary needs, allergens), pets, the briefing of overdue and due-soon items, the next 14 days of events, clubs and tasks, adult availability, pantry staples, weekly budgets, and the latest holds with their status (held: waiting for the parent; confirmed: booked or ordered; declined: the parent chose not to; expired: lapsed unconfirmed). No bank transactions. Call it first in any turn that needs household facts.",
                 "parameters": {
                     "type": "object",
                     "properties": {

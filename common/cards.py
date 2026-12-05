@@ -86,6 +86,15 @@ def partner_directory(config: dict) -> dict[str, dict[str, str]]:
 EMPHASIS = re.compile(r"(\*\*|__)(?=\S)(.+?)(?<=\S)\1")
 ALLOW_WORD = re.compile(r"\ballow(ed|s|ing)?\b", re.I)
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+TABLE_RULE = re.compile(r"^\s*\|\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|\s*$|^\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+$")
+
+
+def _table_row(line: str) -> str:
+    """'| a | b |' -> 'a · b' (T-804: the chat is plain text, and a table showed its pipes)."""
+    stripped = line.strip()
+    if not (stripped.startswith("|") and stripped.endswith("|") and stripped.count("|") >= 3):
+        return line
+    return " · ".join(cell.strip() for cell in stripped[1:-1].split("|"))
 
 
 def _allow_sentence(cards: list[dict[str, Any]]) -> str:
@@ -112,5 +121,6 @@ def tidy_text(text: str, cards: list[dict[str, Any]]) -> str:
             if sentences or not line.strip():
                 kept.append(" ".join(sentences))
         lines = kept + ["", _allow_sentence(allows)]
+    lines = [_table_row(line) for line in lines if not TABLE_RULE.match(line)]
     text = EMPHASIS.sub(r"\2", "\n".join(lines))
     return re.sub(r"\n{3,}", "\n\n", text).strip()

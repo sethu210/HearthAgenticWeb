@@ -140,7 +140,7 @@ Neuro SAN has no documented step that waits for a person to approve a tool call 
 - keeps `chat_context` per `sessionId` in memory.
 
 **ARC-CHAT-002** (MUST) The answer may contain one JSON block (`{"cards":[…]}`) for choice lists and confirm cards. The UI renders it; plain text is otherwise shown as text.
-- The gateway tidies the text (`common.cards.tidy_text`, 2026-12-04): it drops `**`/`__` emphasis markers, and when it sends a confirm card it drops any line that repeats a confirm link, since the card's button is the link. When it sends an Allow card, it replaces every sentence about allowing with one fixed sentence: "Press Allow below to let Hearth ask <business>; it then carries on with this request by itself." (T-807: the model kept telling the parent to ask again after Allow, though Allow re-sends the message, and a prompt rule did not stop it.)
+- The gateway tidies the text (`common.cards.tidy_text`, 2026-12-04): it drops `**`/`__` emphasis markers, and when it sends a confirm card it drops any line that repeats a confirm link, since the card's button is the link. It turns Markdown table rows into plain lines ("| a | b |" becomes "a · b") and drops the `|---|` rows (added 2026-12-04, T-804: a priced basket showed its pipes in the demo video). When it sends an Allow card, it replaces every sentence about allowing with one fixed sentence: "Press Allow below to let Hearth ask <business>; it then carries on with this request by itself." (T-807: the model kept telling the parent to ask again after Allow, though Allow re-sends the message, and a prompt rule did not stop it.)
 
 **ARC-CHAT-003** (MUST) Each site works with chat turned off or the server down: forms, lists and booking work.
 

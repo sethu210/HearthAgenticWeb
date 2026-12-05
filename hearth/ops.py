@@ -106,6 +106,9 @@ def undo(store: Store, household_id: str, undo_id: Any) -> Result:
 
 # ---------------------------------------------------------------------- views
 
+RECENT_HOLDS = 5
+
+
 def get_overview(store: Store, household_id: str, today: date | None = None) -> Result:
     """HUB-ACT-001: household facts for the assistant. No transactions."""
     doc = _load(store, household_id)
@@ -134,6 +137,10 @@ def get_overview(store: Store, household_id: str, today: date | None = None) -> 
         "availability": doc["availability"],
         "pantry": doc["pantry"],
         "budgets": {key: money_label(value) for key, value in budgets.items()},
+        # T-804: what became of the latest holds, so "did that get booked?" has a true answer
+        "recentHolds": [{"partnerName": partner_name(w["partner"]), "summary": w["summary"],
+                         "status": w["status"], **({"ref": w["ref"]} if w.get("ref") else {})}
+                        for w in store.watches(household_id, limit=RECENT_HOLDS)],
         "version": doc["version"],
     }
 
